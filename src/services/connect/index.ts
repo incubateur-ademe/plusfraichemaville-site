@@ -88,7 +88,11 @@ export const connectBatchSync = async (
     try {
       const connectResult = await createConnectContact(contact, CONNECT_BATCH_MAX_ATTEMPTS);
       if (!connectResult?.success) {
-        errors.push({ email: contact.email, error: `${connectResult?.message} - ${connectResult?.errorMessage}` });
+        errors.push({
+          email: contact.email,
+          error: `${connectResult?.errodDetails?.code} - ${connectResult?.errodDetails?.error} 
+          - ${connectResult?.errodDetails?.message}`,
+        });
       } else {
         createdContactsCount++;
       }
@@ -105,7 +109,11 @@ export const connectBatchSync = async (
     try {
       const connectResult = await createConnectProjet(projet, CONNECT_BATCH_MAX_ATTEMPTS);
       if (!connectResult?.success) {
-        errors.push({ idProjet: projet.idProjet, error: `${connectResult?.message} - ${connectResult?.errorMessage}` });
+        errors.push({
+          idProjet: projet.idProjet,
+          error: `${connectResult?.errodDetails?.code} - ${connectResult?.errodDetails?.error} 
+          - ${connectResult?.errodDetails?.message}`,
+        });
       } else {
         createdProjetsCount++;
       }
