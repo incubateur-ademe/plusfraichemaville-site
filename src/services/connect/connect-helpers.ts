@@ -31,6 +31,7 @@ export const mapProjetToConnectProjet = (projet: ProjetWithAdminUser): ConnectPr
   idProjet: `${projet.id}`,
   typeProjet: PFMV_SOURCE,
   nomProjet: projet.nom,
+  etape: "",
   dateCloture: dateToStringWithoutTime(projet.date_echeance, "iso") ?? "2100-01-01",
   codeCommuneInsee: mapCodeInseeForConnect(projet.collectivite.code_insee),
   typeEspace: selectEspaceLabelByCode(projet.type_espace) ?? "",
