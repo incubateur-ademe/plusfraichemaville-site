@@ -19,6 +19,7 @@ export type ConnectProjet = {
   codeCommuneInsee: string;
   typeEspace: string;
   projetVisible: boolean;
+  etape: string;
   localisation?: string | null;
   projetTest?: boolean;
   projetAnnule?: boolean;
@@ -30,6 +31,10 @@ export type ConnectResponse = {
   success: boolean;
   timestamp: string;
   message: string;
-  errorMessage?: string;
   mail: string;
+  errodDetails?: {
+    code: string;
+    error: string;
+    message: string;
+  };
 };
