@@ -33,6 +33,22 @@ export const GenericSaveButtonElement = ({
       </div>
     );
   }
+  if (variant === "secondary-square") {
+    return (
+      <div className={clsx(className, "relative z-[1]")}>
+        <Button
+          onClick={update}
+          className="w-full justify-center"
+          iconId={isSaved ? "fr-icon-check-line" : "fr-icon-add-line"}
+          iconPosition="right"
+          priority={isSaved ? "primary" : "secondary"}
+          size="small"
+        >
+          {isSaved ? labels?.saved || "Ajoutée au projet" : labels?.notSaved || "Ajouter au projet"}
+        </Button>
+      </div>
+    );
+  }
   return (
     <div className={clsx(className, "relative z-[1]")}>
       {isSaved ? (
