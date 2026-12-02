@@ -49,7 +49,7 @@ export const FicheDiagnosticBlocRetourExperience = ({ ficheDiagnostic }: { fiche
                   <SplideSlide key={index}>
                     <RetourExperienceDiagCard
                       rex={r.retour_experience_diagnostic}
-                      className="h-full !w-[27rem]"
+                      className="h-full !w-[20rem]"
                       key={index}
                     />
                   </SplideSlide>

@@ -20,9 +20,14 @@ import { DiagnosticBadge } from "@/src/components/fiche-diagnostic/diagnostic-ba
 type FicheDiagnosticCardProps = {
   ficheDiagnostic: FicheDiagnostic;
   displayAllInfos?: boolean;
+  openModalOnClick?: boolean;
 };
 
-export const FicheDiagnosticCard = ({ ficheDiagnostic, displayAllInfos = true }: FicheDiagnosticCardProps) => {
+export const FicheDiagnosticCard = ({
+  ficheDiagnostic,
+  displayAllInfos = true,
+  openModalOnClick = false,
+}: FicheDiagnosticCardProps) => {
   const currentProjetId = useProjetsStore((state) => state.currentProjetId);
   const setCurrentFicheDiagnostic = useModalStore((state) => state.setCurrentFicheDiagnostic);
   const { cout_min: coutMin, cout_max: coutMax, delai_min: delaiMin, delai_max: delaiMax } = ficheDiagnostic;
@@ -34,8 +39,8 @@ export const FicheDiagnosticCard = ({ ficheDiagnostic, displayAllInfos = true }:
     ...getEchellesSpatialesByFicheDiagnostic(ficheDiagnostic),
   ];
 
-  const openModalInsideProjet = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (currentProjetId) {
+  const onClickCard = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (openModalOnClick && currentProjetId) {
       e.preventDefault();
       setCurrentFicheDiagnostic(ficheDiagnostic);
     }
@@ -44,7 +49,7 @@ export const FicheDiagnosticCard = ({ ficheDiagnostic, displayAllInfos = true }:
   return (
     <div className="relative h-auto w-72">
       <Card
-        badge={(<DiagnosticBadge/>)}
+        badge={<DiagnosticBadge />}
         className="h-full"
         size="small"
         enlargeLink
@@ -53,7 +58,7 @@ export const FicheDiagnosticCard = ({ ficheDiagnostic, displayAllInfos = true }:
           href: currentProjetId
             ? PFMV_ROUTES.ESPACE_PROJET_FICHE_DIAGNOSTIC(currentProjetId, ficheDiagnostic.slug)
             : PFMV_ROUTES.SURCHAUFFE_URBAINE_FICHE_DIAGNOSTIC(ficheDiagnostic.slug),
-          onClick: openModalInsideProjet,
+          onClick: onClickCard,
         }}
         imageComponent={
           <Image
