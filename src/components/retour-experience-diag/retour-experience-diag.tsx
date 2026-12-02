@@ -2,6 +2,7 @@ import { getStrapiImageUrl, STRAPI_IMAGE_KEY_SIZE } from "@/src/lib/strapi/strap
 import { RetourExperienceDiagnostic } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
 import { ImageLoader } from "../common/image-loader";
 import CmsRichText from "../common/CmsRichText";
+import { CreditsComponent } from "../common/credits-component";
 import { RetourExperienceDiagInformations } from "./retour-experience-diag-informations";
 import { RetourExperienceDiagContacts } from "./retour-experience-diag-contacts";
 import { RetourExperienceDiagContactsIncentive } from "./retour-experience-diag-contacts-incentive";
@@ -113,15 +114,7 @@ export const RetourExperienceDiag = ({ rex, showContacts }: RetourExperienceDiag
             <CmsRichText label={apres} className="fr-mb-6w" />
           </>
         )}
-        {!!credits && (
-          <div className="text-center italic">
-            <span className="">Crédits : </span>
-            <CmsRichText
-              label={credits}
-              className="inline [&>*]:!mx-auto [&>*]:!justify-items-center [&_p:first-child]:inline"
-            />
-          </div>
-        )}
+        {!!credits && <CreditsComponent label="Crédits" credits={credits} />}
       </section>
     </div>
   );

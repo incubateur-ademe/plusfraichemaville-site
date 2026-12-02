@@ -7,6 +7,7 @@ import { FicheDiagnosticBlocRetourExperience } from "@/src/components/fiches-dia
 import { getCreditsImageForFicheDiagnostic } from "@/src/helpers/credits-image";
 import { FicheDiagnosticCard } from "@/src/components/fiches-diagnostic/fiche-diagnostic-card";
 import { isEmpty } from "@/src/helpers/listUtils";
+import { CreditsComponent } from "@/src/components/common/credits-component";
 
 type FicheDiagnosticBlocsProps = {
   ficheDiagnostic: FicheDiagnostic;
@@ -26,19 +27,17 @@ export const FicheDiagnosticBlocs = ({ ficheDiagnostic }: FicheDiagnosticBlocsPr
       </div>
       <div className="fr-container">
         {!!attributes.en_savoir_plus_description && (
-          <FicheDiagnosticBlocText title="En savoir plus" text={attributes.en_savoir_plus_description} />
+          <FicheDiagnosticBlocText
+            title="En savoir plus"
+            text={attributes.en_savoir_plus_description}
+            classname="fr-mb-7w"
+          />
         )}
         {!!attributes.partenaire && (
-          <div className="fr-mt-7w pb-12">
-            <FicheDiagnosticBlocText title="Crédits" text={attributes.partenaire} />
-          </div>
+          <CreditsComponent label="Crédits" credits={attributes.partenaire} className="fr-mb-6w" />
         )}
         {creditsImage.length > 0 && (
-          <>
-            <FicheDiagnosticBlocText title="Crédits images" />
-            <div>{creditsImage.join(", ")}</div>
-            <Separator className="my-10 !h-[1px] !opacity-100" />
-          </>
+          <CreditsComponent label="Crédits images" credits={creditsImage.join(", ")} className="fr-mb-6w" />
         )}
       </div>
       {!isEmpty(attributes.fiches_diagnostics_associees) && (
