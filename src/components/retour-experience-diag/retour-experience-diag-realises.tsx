@@ -31,7 +31,7 @@ export const RetourExperienceDiagRealises = ({ lienRexDiagnostics }: RetourExper
               />
             )}
             <div className="flex w-80 flex-col items-center gap-6">
-              <FicheDiagnosticCard ficheDiagnostic={lienRexDiagnostic.fiche_diagnostic!} />
+              <FicheDiagnosticCard ficheDiagnostic={lienRexDiagnostic.fiche_diagnostic!} displayAllInfos={false} />
               {lienRexDiagnostic.description && <CmsRichText label={lienRexDiagnostic.description} />}
             </div>
           </Fragment>

@@ -59,10 +59,6 @@
   background: #fff !important;
 }
 
-.pfmv-flat-card {
-  border-radius: 0.9375rem;
-}
-
 .pfmv-strong-card {
   border-radius: 10px;
   background: #fff !important;
@@ -360,7 +356,7 @@
 }
 
 .fiche-diagnostic-modal .fr-modal__body {
-  @apply bg-dsfr-background-alt-red-marianne;
+  @apply bg-dsfr-background-alt-yellow-tournesol;
 }
 
 .fr-consent-banner {
@@ -528,12 +524,6 @@ ul.arrow-list li::before {
   box-shadow: 4px 4px 10px 0 rgba(0, 0, 145, 0.15);
   border-radius: 5px;
   background: #fff;
-}
-
-.fiche-diagnostic-icone {
-  background-image: url("/images/fiches-diagnostic/diag-icone-bg.svg");
-  background-size: contain;
-  background-repeat: no-repeat;
 }
 
 .fiche-diagnostic-icone-thick {

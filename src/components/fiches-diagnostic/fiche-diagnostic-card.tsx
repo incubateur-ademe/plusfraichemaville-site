@@ -15,12 +15,14 @@ import { getEchellesThermiquesByFicheDiagnostic } from "@/src/helpers/ficheDiagn
 import { useProjetsStore } from "@/src/stores/projets/provider";
 import { PFMV_ROUTES } from "@/src/helpers/routes";
 import { FicheDiagnosticCardInfoRow } from "./fiche-diagnostic-card-info-row";
+import { DiagnosticBadge } from "@/src/components/fiche-diagnostic/diagnostic-badge";
 
 type FicheDiagnosticCardProps = {
   ficheDiagnostic: FicheDiagnostic;
+  displayAllInfos?: boolean;
 };
 
-export const FicheDiagnosticCard = ({ ficheDiagnostic }: FicheDiagnosticCardProps) => {
+export const FicheDiagnosticCard = ({ ficheDiagnostic, displayAllInfos = true }: FicheDiagnosticCardProps) => {
   const currentProjetId = useProjetsStore((state) => state.currentProjetId);
   const setCurrentFicheDiagnostic = useModalStore((state) => state.setCurrentFicheDiagnostic);
   const { cout_min: coutMin, cout_max: coutMax, delai_min: delaiMin, delai_max: delaiMax } = ficheDiagnostic;
@@ -42,6 +44,7 @@ export const FicheDiagnosticCard = ({ ficheDiagnostic }: FicheDiagnosticCardProp
   return (
     <div className="relative h-auto w-72">
       <Card
+        badge={(<DiagnosticBadge/>)}
         className="h-full"
         size="small"
         enlargeLink
@@ -58,7 +61,7 @@ export const FicheDiagnosticCard = ({ ficheDiagnostic }: FicheDiagnosticCardProp
             alt=""
             width={130}
             height={130}
-            className="!aspect-auto !size-32 !object-contain"
+            className="!aspect-auto !size-28 !object-contain"
             unoptimized
           />
         }
@@ -75,18 +78,20 @@ export const FicheDiagnosticCard = ({ ficheDiagnostic }: FicheDiagnosticCardProp
         }
         desc={ficheDiagnostic.nom_scientifique}
         end={
-          <>
-            <FicheDiagnosticCardInfoRow
-              label="Durée du diagnostic"
-              value={`de ${delaiMin} à ${delaiMax} mois`}
-              icons={delai?.icons(ICON_COLOR_FICHE_DIAGNOSTIC)}
-            />
-            <FicheDiagnosticCardInfoRow
-              label="Coût"
-              value={`de ${formatNumberWithSpaces(coutMin)} à ${formatNumberWithSpaces(coutMax)} €`}
-              icons={cout?.icons(ICON_COLOR_FICHE_DIAGNOSTIC)}
-            />
-          </>
+          displayAllInfos && (
+            <>
+              <FicheDiagnosticCardInfoRow
+                label="Durée du diagnostic"
+                value={`de ${delaiMin} à ${delaiMax} mois`}
+                icons={delai?.icons(ICON_COLOR_FICHE_DIAGNOSTIC)}
+              />
+              <FicheDiagnosticCardInfoRow
+                label="Coût"
+                value={`de ${formatNumberWithSpaces(coutMin)} à ${formatNumberWithSpaces(coutMax)} €`}
+                icons={cout?.icons(ICON_COLOR_FICHE_DIAGNOSTIC)}
+              />
+            </>
+          )
         }
         classes={{
           root: "fr-card--no-icon",

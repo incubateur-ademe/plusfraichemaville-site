@@ -23,7 +23,7 @@ export const SplideController = ({ arrow, className }: SplideControllerProps) =>
   return (
     <button
       className={clsx(
-        "splide__arrows group flex items-center justify-center rounded-full bg-black",
+        "splide__arrows group flex items-center justify-center bg-black",
         arrow === "left" ? "splide__arrow splide__arrow--prev" : "splide__arrow splide__arrow--next",
         arrow === "left" && "rotate-180",
         "cursor-pointer transition-[background] duration-300 hover:bg-white hover:text-black",

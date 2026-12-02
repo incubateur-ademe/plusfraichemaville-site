@@ -7,7 +7,6 @@ import { RetourExperienceDiagInformations } from "./retour-experience-diag-infor
 import { RetourExperienceDiagContacts } from "./retour-experience-diag-contacts";
 import { RetourExperienceDiagContactsIncentive } from "./retour-experience-diag-contacts-incentive";
 import CustomDSFRQuote from "../common/CustomDSFRQuote";
-import { RetourExperienceDiagCombinaison } from "./retour-experience-diag-combinaison";
 import { RetourExperienceDiagPdf } from "./retour-experience-diag-pdf";
 import { RetourExperienceDiagPrincipauxResultats } from "./retour-experience-diag-principaux-resultats";
 import { PropsWithChildren } from "react";

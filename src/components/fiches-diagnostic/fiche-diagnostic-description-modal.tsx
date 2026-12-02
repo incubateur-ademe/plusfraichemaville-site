@@ -93,7 +93,8 @@ export const FicheDiagnosticDescriptionModal = () => {
                 )}
                 <div
                   className={clsx(
-                    "fiche-diagnostic-icone relative mb-4 flex size-16 items-center justify-center rounded-full",
+                    "h-16 w-20 shrink-0 items-center justify-center flex mb-4",
+                    "border border-dsfr-border-default-yellow-moutarde bg-dsfr-background-default-grey",
                   )}
                 >
                   <Image
@@ -123,14 +124,14 @@ export const FicheDiagnosticDescriptionModal = () => {
                 <Separator className="!h-[1px] !opacity-100" />
                 <div className="mt-3 flex gap-3 uppercase">
                   {getEchellesThermiquesByFicheDiagnostic(ficheDiagnostic).map((effet) => (
-                    <Tag key={effet.label} small className="!mb-0 !rounded-sm font-bold !text-dsfr-text-mention-grey">
+                    <Tag small key={effet.label} className="mb-0 bg-dsfr-background-contrast-yellow-tournesol">
                       {effet.label}
                     </Tag>
                   ))}
                 </div>
                 <div className="mt-3 flex gap-3 uppercase">
                   {getEchellesSpatialesByFicheDiagnostic(ficheDiagnostic).map((echelle) => (
-                    <Tag key={echelle.label} small className="!rounded-sm font-bold !text-dsfr-text-mention-grey">
+                    <Tag small key={echelle.label} className="bg-dsfr-background-contrast-yellow-tournesol">
                       {echelle.label}
                     </Tag>
                   ))}
@@ -158,7 +159,7 @@ export const FicheDiagnosticDescriptionModal = () => {
                 {ficheDiagData?.slug && (
                   <div className="mt-4 flex items-center gap-4">
                     <FicheDiagLink
-                      className={clsx("fr-btn fr-btn--tertiary mt-4 rounded-3xl !text-dsfr-text-title-grey ")}
+                      className={clsx("fr-btn fr-btn--tertiary mt-4 !text-dsfr-text-title-grey ")}
                       slug={ficheDiagData.slug}
                       onClick={handleReadMethodClick}
                     >
@@ -196,14 +197,14 @@ export const FicheDiagnosticDescriptionModal = () => {
                   <SplideController
                     arrow="left"
                     className={clsx(
-                      "!left-0 top-[16rem] size-10 !bg-black/60 ",
+                      "!left-0 top-[50%] size-10 !bg-black/60 ",
                       rex.length <= 1 ? "pointer-events-none !hidden" : "",
                     )}
                   />
                   <SplideController
                     arrow="right"
                     className={clsx(
-                      "!right-0 top-[16rem] size-10 !bg-black/60 ",
+                      "!right-0 top-[50%] size-10 !bg-black/60 ",
                       rex.length <= 1 ? "pointer-events-none !hidden" : "",
                     )}
                   />
