@@ -1,8 +1,7 @@
 "use client";
 
-import clsx from "clsx";
 import React, { MouseEvent } from "react";
-import Image from "next/image";
+import Card from "@codegouvfr/react-dsfr/Card";
 
 type RetourExperienceDiagPdfProps = {
   pdf?: string;
@@ -35,25 +34,23 @@ export const RetourExperienceDiagPdf = ({ pdf }: RetourExperienceDiagPdfProps) =
   };
 
   return (
-    <>
-      <h2 className="mb-1 text-lg font-bold">Pour aller plus loin</h2>
-      <p className="mb-4 text-sm">Télécharger la version complète de ce diagnostic.</p>
-      <div className="rounded-lg bg-dsfr-contrast-grey p-4">
-        <Image src="/images/rex-diagnostic/rex-diag-pdf.jpg" alt="" width={300} height={300} />
-        <a
-          href={pdf}
-          onClick={download}
-          className={clsx(
-            "flex cursor-pointer items-center justify-start gap-2 font-bold text-pfmv-navy",
-            "mt-3 !bg-none after:content-none hover:underline",
-          )}
-        >
-          <div className="flex size-8 items-center justify-center rounded-full bg-pfmv-navy">
-            <i className="ri-download-2-line size-4 text-white before:!mb-2 before:!size-4"></i>
-          </div>
-          Télécharger
-        </a>
-      </div>
-    </>
+    <Card
+      title="Pour aller plus loin"
+      linkProps={{ href: pdf, download: true, target: "_blank", onClick: download }}
+      horizontal
+      imageUrl="/images/rex-diagnostic/rex-diag-pdf.jpg"
+      imageAlt=""
+      nativeImgProps={{ className: "object-contain" }}
+      enlargeLink
+      endDetail="PDF"
+      desc="Télécharger le diagnostic réalisé complet depuis le guide de l'Ademe."
+      classes={{
+        root: "fr-card--download",
+        desc: "!fr-text--md",
+        img: "!size-full !top-0 !left-0",
+        header: "!basis-[56%]",
+      }}
+      className="max-w-[50%] "
+    />
   );
 };

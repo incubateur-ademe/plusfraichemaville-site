@@ -15,6 +15,8 @@ import Button from "@codegouvfr/react-dsfr/Button";
 import { getFullUrl, PFMV_ROUTES } from "@/src/helpers/routes";
 import { isEmpty } from "@/src/helpers/listUtils";
 import { PublishInformation } from "@/src/components/common/publish-information";
+import { DiagnosticBadge } from "../fiche-diagnostic/diagnostic-badge";
+import { RetourExperienceDiagRealises } from "@/src/components/retour-experience-diag/retour-experience-diag-realises";
 
 type RetourExperienceDiagProps = {
   rex: RetourExperienceDiagnostic;
@@ -23,7 +25,6 @@ type RetourExperienceDiagProps = {
 
 export const RetourExperienceDiag = ({ rex, showContacts }: RetourExperienceDiagProps) => {
   const {
-    lieu,
     titre,
     description,
     citations,
@@ -42,28 +43,48 @@ export const RetourExperienceDiag = ({ rex, showContacts }: RetourExperienceDiag
   return (
     <div>
       <link rel="canonical" href={getFullUrl(PFMV_ROUTES.RETOUR_EXPERIENCE_DIAGNOSTIC(slug))} />
-      <div className="relative">
+      <div className="fr-container fr-mb-4w">
         <ImageLoader
           width={1920}
           height={415}
-          className="block max-h-40 min-h-96 w-full object-cover md:max-h-96"
+          className="max-h-[22rem] border-2 border-solid border-dsfr-yellow-moutarde-diagnostic object-cover"
           src={getStrapiImageUrl(rex.image_principale, STRAPI_IMAGE_KEY_SIZE.large)}
           alt=""
           unoptimized
         />
-        <div className="fr-container absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-2 text-white">
-          <RetourExperienceDiagLabel>
-            <i className="ri-map-pin-line mr-2 before:!mb-1 before:!size-4"></i>
-            {lieu}
-          </RetourExperienceDiagLabel>
-          <RetourExperienceDiagLabel>Diagnostics réalisés</RetourExperienceDiagLabel>
-        </div>
       </div>
+      <section className="fr-container fr-mb-7w">
+        <div className="mb-4 flex items-center gap-2 text-sm uppercase">
+          <DiagnosticBadge className="mb-0" />
+          <span className="text-dsfr-text-mention-grey">réalisé par une collectivité</span>
+        </div>
+        <h1 className="fr-h1 mb-3">{titre}</h1>
+        <PublishInformation updatedAt={updatedAt} />
+        <CmsRichText label={description} className="fr-mt-2w fr-text--lg" />
+      </section>
+      <section className="fr-container">
+        <RetourExperienceDiagInformations rex={rex} />
+        <div className={clsx("fr-mt-7w", !isEmpty(citations) && "grid gap-6 md:grid-cols-2")}>
+          <div>
+            <h2 className="fr-h2">Besoin</h2>
+            <CmsRichText label={besoin} />
+          </div>
+          {citations && citations.length > 0 && (
+            <CustomDSFRQuote key={citations[0].auteur} citation={citations[0]} className="mb-11" />
+          )}
+        </div>
+      </section>
+      {lien_rex_diagnostics?.some((lien) => !!lien.fiche_diagnostic) && (
+        <section className="fr-p-7w bg-dsfr-background-alt-yellow-tournesol">
+          <RetourExperienceDiagRealises lienRexDiagnostics={lien_rex_diagnostics} />
+        </section>
+      )}
+      <section className="fr-container fr-py-7w">
+        <RetourExperienceDiagPdf pdf={rex.guide_pdf?.url} />
+      </section>
       <div className="fr-container flex flex-col gap-24 pt-6 lg:flex-row">
         <section className="w-full lg:w-72">
-          <RetourExperienceDiagInformations rex={rex} />
           {showContacts && <RetourExperienceDiagContacts contacts={contacts} />}
-          <RetourExperienceDiagPdf pdf={rex.guide_pdf?.url} />
           {!showContacts && (
             <>
               <Separator className="my-6" />
@@ -85,15 +106,11 @@ export const RetourExperienceDiag = ({ rex, showContacts }: RetourExperienceDiag
         </section>
         <section>
           <h1 className={"!mb-3 text-3xl md:text-[2.5rem] md:leading-[3rem]"}>{titre}</h1>
-          <PublishInformation updatedAt={updatedAt} />
-          <CmsRichText label={description} className={"mb-9 mt-6 [&_p]:text-xl [&_p]:leading-8"} />
           {citations &&
             citations.length > 0 &&
             citations.map((citation) => (
               <CustomDSFRQuote key={citation.auteur} citation={citation} className="mb-11" />
             ))}
-          <h2 className="mb-4 mt-20">Besoin</h2>
-          <CmsRichText label={besoin} className="mb-20" />
           {!isEmpty(lien_rex_diagnostics) && (
             <>
               <h2 className="mb-8">Combinaison de méthodes de diagnostic utilisées</h2>

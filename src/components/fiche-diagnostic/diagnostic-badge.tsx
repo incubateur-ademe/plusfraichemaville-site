@@ -5,6 +5,6 @@ type FicheDiagnosticBadgeProps = {
   className?: string;
 };
 
-export const FicheDiagnosticBadge = ({ className }: FicheDiagnosticBadgeProps) => (
+export const DiagnosticBadge = ({ className }: FicheDiagnosticBadgeProps) => (
   <Badge className={clsx("bg-dsfr-yellow-moutarde-diagnostic text-dsfr-text-title-grey", className)}>Diagnostic</Badge>
 );

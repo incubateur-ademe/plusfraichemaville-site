@@ -1,54 +1,56 @@
+import clsx from "clsx";
 import { RetourExperienceDiagnostic } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
 import CmsRichText from "../common/CmsRichText";
+import { SeparatorY } from "@/src/components/common/separator";
 
 type RetourExperienceDiagInformationsProps = {
   rex: RetourExperienceDiagnostic;
 };
+
+type Information = {
+  title: string;
+  description?: string;
+};
+
+const InformationColumn = ({ informations }: { informations: Information[] }) => (
+  <div className="flex flex-1 flex-col gap-6">
+    {informations.map(
+      (information) =>
+        information.description && (
+          <div key={information.title} className="text-sm text-dsfr-text-title-grey">
+            <span>{information.title} : </span>
+            <CmsRichText
+              label={information.description}
+              className="inline font-bold [&_p:first-child]:inline [&_p]:mb-0 [&_p]:text-sm"
+            />
+          </div>
+        ),
+    )}
+  </div>
+);
+
 export const RetourExperienceDiagInformations = ({ rex }: RetourExperienceDiagInformationsProps) => {
-  const informations = [
-    {
-      title: "Collectivité concernée",
-      description: rex.collectivite_info,
-    },
-    {
-      title: "Climat",
-      description: (
-        <>
-          <span className="block text-sm">Actuel : {rex.climat_actuel}</span>
-          <span className="block text-sm">Futur : {rex.climat_futur}</span>
-        </>
-      ),
-    },
-    {
-      title: "Année de réalisation",
-      description: rex.annee_realisation,
-    },
-    {
-      title: "Coûts",
-      description: rex.cout_description,
-    },
-    {
-      title: "Financement",
-      description: rex.financements,
-    },
+  const leftInformations: Information[] = [
+    { title: "Collectivité concernée", description: rex.collectivite_info },
+    { title: "Climat actuel", description: rex.climat_actuel },
+    { title: "Climat futur", description: rex.climat_futur },
+  ];
+  const rightInformations: Information[] = [
+    { title: "Année de réalisation", description: rex.annee_realisation },
+    { title: "Coûts", description: rex.cout_description },
+    { title: "Financements", description: rex.financements },
   ];
 
   return (
-    <>
-      {informations.map((information, index) => (
-        <div key={index}>
-          {information.description && (
-            <div className="mb-4 w-full border-b-[1px] border-dsfr-border-default-grey pb-4 text-pfmv-navy lg:w-56">
-              <h1 className="mb-1 text-sm font-bold text-pfmv-navy">{information.title}</h1>
-              {typeof information.description === "string" ? (
-                <CmsRichText label={information.description} className="text-sm [&_p]:mb-0" />
-              ) : (
-                information.description
-              )}
-            </div>
-          )}
-        </div>
-      ))}
-    </>
+    <div
+      className={clsx(
+        "flex flex-col gap-6 lg:flex-row lg:gap-7",
+        "border border-solid border-dsfr-border-default-grey px-8 py-6",
+      )}
+    >
+      <InformationColumn informations={leftInformations} />
+      <SeparatorY/>
+      <InformationColumn informations={rightInformations} />
+    </div>
   );
 };

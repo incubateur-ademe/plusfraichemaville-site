@@ -12,7 +12,7 @@ import { PublishInformation } from "@/src/components/common/publish-information"
 import { GenericSaveFiche } from "@/src/components/common/generic-save-fiche";
 import { CopyUrlLink } from "@/src/components/common/copy-url-link";
 import { getFullUrl, PFMV_ROUTES } from "@/src/helpers/routes";
-import { FicheDiagnosticBadge } from "@/src/components/fiche-diagnostic/fiche-diagnostic-badge";
+import { DiagnosticBadge } from "@/src/components/fiche-diagnostic/diagnostic-badge";
 import Tag from "@codegouvfr/react-dsfr/Tag";
 
 export const FicheDiagnosticHeader = ({ ficheDiagnostic }: { ficheDiagnostic: FicheDiagnostic }) => {
@@ -29,7 +29,7 @@ export const FicheDiagnosticHeader = ({ ficheDiagnostic }: { ficheDiagnostic: Fi
       <div className="fr-container fr-pt-4w fr-pb-6w">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-sm uppercase">
-            <FicheDiagnosticBadge className="mb-0" />
+            <DiagnosticBadge className="mb-0" />
             <span className="text-dsfr-text-mention-grey">Fiche méthode</span>
           </div>
           <CopyUrlLink url={getFullUrl(PFMV_ROUTES.SURCHAUFFE_URBAINE_FICHE_DIAGNOSTIC(ficheDiagnostic.slug))} />
