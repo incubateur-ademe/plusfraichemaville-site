@@ -2,12 +2,14 @@
 
 import React, { MouseEvent } from "react";
 import Card from "@codegouvfr/react-dsfr/Card";
+import clsx from "clsx";
 
 type RetourExperienceDiagPdfProps = {
   pdf?: string;
+  classname?: string;
 };
 
-export const RetourExperienceDiagPdf = ({ pdf }: RetourExperienceDiagPdfProps) => {
+export const RetourExperienceDiagPdf = ({ pdf, classname }: RetourExperienceDiagPdfProps) => {
   if (!pdf) return null;
 
   const download = async (e: MouseEvent<HTMLAnchorElement>) => {
@@ -48,9 +50,9 @@ export const RetourExperienceDiagPdf = ({ pdf }: RetourExperienceDiagPdfProps) =
         root: "fr-card--download",
         desc: "!fr-text--md",
         img: "!size-full !top-0 !left-0",
-        header: "!basis-[56%]",
+        header: "!basis-[45%]",
       }}
-      className="max-w-[50%] "
+      className={clsx(classname)}
     />
   );
 };
