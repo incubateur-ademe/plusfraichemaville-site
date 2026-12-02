@@ -114,9 +114,12 @@ export const RetourExperienceDiag = ({ rex, showContacts }: RetourExperienceDiag
           </>
         )}
         {!!credits && (
-          <div className="text-center">
-            <span className="italic">Crédits : </span>
-            <CmsRichText label={credits} />
+          <div className="text-center italic">
+            <span className="">Crédits : </span>
+            <CmsRichText
+              label={credits}
+              className="inline [&>*]:!mx-auto [&>*]:!justify-items-center [&_p:first-child]:inline"
+            />
           </div>
         )}
       </section>
