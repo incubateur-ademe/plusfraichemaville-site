@@ -1,11 +1,10 @@
+import Image from "next/image";
+import clsx from "clsx";
+import Card from "@codegouvfr/react-dsfr/Card";
+import Tag from "@codegouvfr/react-dsfr/Tag";
 import { RetourExperienceDiagnostic } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
 import { getStrapiImageUrl, STRAPI_IMAGE_KEY_SIZE } from "@/src/lib/strapi/strapiClient";
-import { RetourExperienceDiagLabel } from "./retour-experience-diag";
-import clsx from "clsx";
-import { RetourExperienceDiagCardPicto } from "./retour-experience-diag-card-picto";
-import Image from "next/image";
 import { PFMV_ROUTES } from "@/src/helpers/routes";
-import LinkWithoutPrefetch from "@/src/components/common/link-without-prefetch";
 
 type RetourExperienceDiagCardSiteVitrineProps = {
   rex?: RetourExperienceDiagnostic;
@@ -18,44 +17,31 @@ export const RetourExperienceDiagCardSiteVitrine = ({ rex, className }: RetourEx
   const { titre, image_principale, lieu, slug } = rex;
 
   return (
-    <div className={clsx(className, "pfmv-card fr-enlarge-link flex w-80 flex-col bg-white")}>
-      <div className="relative mb-5 h-[12rem] ">
+    <Card
+      className={clsx("w-[19rem]", className)}
+      size="small"
+      enlargeLink
+      title={titre}
+      titleAs="h2"
+      // desc={titre || undefined}
+      linkProps={{ href: PFMV_ROUTES.RETOUR_EXPERIENCE_DIAGNOSTIC(slug) }}
+      start={
+        <Tag small iconId="ri-map-pin-2-fill" className="before:mb-1">
+          {lieu}
+        </Tag>
+      }
+      endDetail="Lire le retour d’expérience"
+      imageComponent={
         <Image
-          width={462}
-          height={267}
-          className="h-full w-full rounded-t-2xl object-cover"
           src={getStrapiImageUrl(image_principale, STRAPI_IMAGE_KEY_SIZE.medium)}
           alt=""
+          width={462}
+          height={267}
+          className="h-auto w-full object-cover"
           unoptimized
         />
-        <div className="absolute bottom-2 left-4 flex  gap-2 text-white">
-          <RetourExperienceDiagLabel>
-            <i className="ri-map-pin-line mr-2 before:!mb-1 before:!size-4"></i>
-            {lieu}
-          </RetourExperienceDiagLabel>
-        </div>
-      </div>
+      }
 
-      <div className="px-6">
-        <h2 className="mb-5 text-[1.375rem] leading-7">
-          <LinkWithoutPrefetch href={PFMV_ROUTES.RETOUR_EXPERIENCE_DIAGNOSTIC(slug)} className="bg-none">
-            {titre}
-          </LinkWithoutPrefetch>
-        </h2>
-        {rex.lien_rex_diagnostics && (
-          <div className="mb-7 flex flex-wrap items-center gap-2">
-            {rex.lien_rex_diagnostics.map(
-              (lienRex) =>
-                lienRex.fiche_diagnostic && (
-                  <RetourExperienceDiagCardPicto
-                    ficheDiagnostic={lienRex.fiche_diagnostic}
-                    key={lienRex.fiche_diagnostic.documentId}
-                  />
-                ),
-            )}
-          </div>
-        )}
-      </div>
-    </div>
+    />
   );
 };
