@@ -12,7 +12,7 @@ type RetourExperienceExtraInfoPanelProps = {
 };
 
 const columnClassName =
-  "flex flex-col justify-center gap-2 py-4 first:pt-0 last:pb-0 lg:px-10 lg:py-0 lg:first:pl-0 lg:last:pr-0";
+  "flex flex-col justify-center gap-2 py-4 px-6";
 
 export const RetourExperienceExtraInfoPanel = ({
   retourExperience,
@@ -26,12 +26,12 @@ export const RetourExperienceExtraInfoPanel = ({
     <div
       className={clsx(
         "flex flex-col divide-y divide-dsfr-border-default-grey border border-solid border-dsfr-border-default-grey",
-        "p-6 lg:flex-row lg:divide-x lg:divide-y-0 fr-text--sm",
+        "lg:flex-row lg:divide-x lg:divide-y-0 fr-text--sm",
         className,
       )}
     >
       {typesSolution.length > 0 && (
-        <div className={clsx(columnClassName, "lg:items-center [&_.fr-tag]:mb-2 min-w-40")}>
+        <div className={clsx(columnClassName, "lg:items-center [&_.fr-tag]:mb-2 min-w-44")}>
           {typesSolution.map((typeSolution) => (
             <div key={typeSolution.code}>{typeSolution.tag}</div>
           ))}

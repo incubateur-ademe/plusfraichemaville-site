@@ -20,6 +20,8 @@ import { DiagnosticBadge } from "@/src/components/fiche-diagnostic/diagnostic-ba
 import { SolutionBadge } from "@/src/components/ficheSolution/solution-badge";
 import Tag from "@codegouvfr/react-dsfr/Tag";
 import { TYPE_SOLUTION_VERTE } from "@/src/helpers/type-fiche-solution";
+import EspaceProjetIncentiveComponent
+  from "@/src/components/common/espace-projet-incentive/espace-projet-incentive-component";
 
 type RetourExperienceContentProps = {
   retourExperience: RetourExperience;
@@ -54,6 +56,18 @@ export const RetourExperienceContent = ({ retourExperience, isModal }: RetourExp
         <RetourExperienceExtraInfoPanel retourExperience={retourExperience} className="mt-12" />
       </section>
 
+      <section className="fr-container fr-my-7w grid items-center lg:grid-cols-7 gap-10">
+        {!isEmpty(retourExperience.citations) &&
+          (<CustomDSFRQuote key={retourExperience.citations[0].auteur} citation={retourExperience.citations[0]} className="lg:col-span-4" />)
+        }
+        <EspaceProjetIncentiveComponent
+          message="Obtenez vos solutions de rafraîchissement sur-mesure."
+          description="En créant votre projet de A à Z."
+          className={isEmpty(retourExperience.citations) ? "lg:col-span-7" : "lg:col-span-3"}
+          imagePath="/images/espace-projet-incentive/icons/solutions-sur-mesure.svg"
+        />
+      </section>
+
       <div className="fr-container flex flex-col md:flex-row">
         <div className="min-w-0 flex-1  md:pl-12">
           <h1 className={"!mb-3 mt-4 text-3xl md:text-[2.5rem] md:leading-[3rem]"}>{retourExperience.titre}</h1>
@@ -62,10 +76,6 @@ export const RetourExperienceContent = ({ retourExperience, isModal }: RetourExp
             label={retourExperience.description}
             className={"mt-8 text-xl leading-8 [&_p]:text-xl [&_p]:leading-8"}
           />
-          {!isEmpty(retourExperience.citations) &&
-            retourExperience.citations.map((citation) => (
-              <CustomDSFRQuote key={citation.auteur} citation={citation} className="mt-12" />
-            ))}
           <EspaceProjetIncentiveBanner
             message="Obtenez vos solutions de rafraîchissement sur-mesure."
             className="mt-10 md:mb-6"
