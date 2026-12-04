@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Absent du CSS DSFR (react-dsfr 1.36.0) : valeur reprise de la maquette Figma DSFR (Options / Illustration) */
+:root {
+  --green-bourgeon-850-200-hover: #77b645;
+}
+
 @layer base {
   input[type="number"]::-webkit-outer-spin-button,
   input[type="number"]::-webkit-inner-spin-button,
@@ -526,7 +531,7 @@ ul.arrow-list li::before {
   background: #fff;
 }
 
-.fiche-diagnostic-icone-thick {
+.fiche-diagnostic-iconetypeSolutionGreenIcon-thick {
   background-image: url("/images/fiches-diagnostic/diag-icone-bg-thick.svg");
   background-size: contain;
   background-repeat: no-repeat;

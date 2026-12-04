@@ -2,7 +2,7 @@ import { getCreditsImageForRetourExperience } from "@/src/helpers/credits-image"
 import clsx from "clsx";
 import { ImageLoader } from "../common/image-loader";
 import { getStrapiImageUrl, STRAPI_IMAGE_KEY_SIZE } from "@/src/lib/strapi/strapiClient";
-import RetourExperienceExtraInfoPanel from "../retourExperience/RetourExperienceExtraInfoPanel";
+import { RetourExperienceExtraInfoPanel } from "@/src/components/retourExperience/retour-experience-extra-info-panel";
 import CmsRichText from "../common/CmsRichText";
 import CustomDSFRQuote from "../common/CustomDSFRQuote";
 import SituationRetourExperienceCard from "../retourExperience/SituationRetourExperienceCard";
@@ -16,6 +16,10 @@ import { GenericLink } from "@/src/components/common/generic-links/generic-link"
 import EspaceProjetIncentiveBanner from "@/src/components/common/espace-projet-incentive/espace-projet-incentive-banner";
 import { PublishInformation } from "@/src/components/common/publish-information";
 import { getFullUrl, PFMV_ROUTES } from "@/src/helpers/routes";
+import { DiagnosticBadge } from "@/src/components/fiche-diagnostic/diagnostic-badge";
+import { SolutionBadge } from "@/src/components/ficheSolution/solution-badge";
+import Tag from "@codegouvfr/react-dsfr/Tag";
+import { TYPE_SOLUTION_VERTE } from "@/src/helpers/type-fiche-solution";
 
 type RetourExperienceContentProps = {
   retourExperience: RetourExperience;
@@ -29,18 +33,28 @@ export const RetourExperienceContent = ({ retourExperience, isModal }: RetourExp
   return (
     <>
       <link rel="canonical" href={getFullUrl(PFMV_ROUTES.RETOUR_EXPERIENCE_PROJET(retourExperience.slug))} />
-      <div className={clsx("h-max", isModal && "-mx-8")}>
+      <div className="fr-container fr-mb-4w">
         <ImageLoader
           width={1920}
-          height={384}
-          className="block max-h-40 min-h-96 w-full object-cover md:max-h-96"
+          height={415}
+          className="max-h-[22rem] border-2 border-solid border-dsfr-border-default-blue-cumulus object-cover"
           src={getStrapiImageUrl(retourExperience.image_principale, STRAPI_IMAGE_KEY_SIZE.large)}
           alt=""
           unoptimized
         />
       </div>
+      <section className="fr-container fr-mb-7w">
+        <div className="mb-4 flex items-center gap-2 text-sm uppercase">
+          <SolutionBadge className="mb-0" />
+          <span className="text-dsfr-text-mention-grey">mise en place par une collectivité</span>
+        </div>
+        <h1 className="fr-h1 mb-3">{retourExperience.titre}</h1>
+        <PublishInformation updatedAt={retourExperience.updatedAt} />
+        <CmsRichText label={retourExperience.description} className="fr-mt-2w fr-text--lg" />
+        <RetourExperienceExtraInfoPanel retourExperience={retourExperience} className="mt-12" />
+      </section>
+
       <div className="fr-container flex flex-col md:flex-row">
-        <RetourExperienceExtraInfoPanel retourExperience={retourExperience} />
         <div className="min-w-0 flex-1  md:pl-12">
           <h1 className={"!mb-3 mt-4 text-3xl md:text-[2.5rem] md:leading-[3rem]"}>{retourExperience.titre}</h1>
           <PublishInformation updatedAt={retourExperience.updatedAt} />
