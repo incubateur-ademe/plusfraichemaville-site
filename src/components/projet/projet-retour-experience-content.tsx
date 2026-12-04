@@ -130,7 +130,7 @@ export const RetourExperienceContent = ({ retourExperience, isModal }: RetourExp
         {!!(linkedRetourExperiences && linkedRetourExperiences.length > 0 && !isModal) && (
           <div className="fr-container fr-py-4w justify-items-center">
             <h2 className="fr-h2">Découvrir d{"'"}autres projets réalisés</h2>
-            <ul className="my-6 flex grow list-none gap-6 overflow-x-auto !p-0">
+            <ul className="my-10 flex w-full grow list-none gap-6 overflow-x-auto !p-0">
               {retourExperience.retour_experiences?.map((rex) => (
                 <li key={rex.documentId}>
                   <RetourExperienceCard retourExperience={rex} />
