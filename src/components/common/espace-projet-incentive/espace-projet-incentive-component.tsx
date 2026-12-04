@@ -30,10 +30,11 @@ export default function EspaceProjetIncentiveComponent({
       orientation="horizontal"
       enlargeLinkOrButton
       title={message}
-      titleAs="h3"
+      titleAs="h2"
       desc={description}
       linkProps={{ href }}
       imageUrl={imagePath}
+      imageAlt=""
       className={clsx(
         "hover:!bg-dsfr-background-contrast-blue-france-hover !bg-dsfr-background-contrast-info",
         className,
