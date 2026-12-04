@@ -6,7 +6,7 @@ import { RetourExperienceExtraInfoPanel } from "@/src/components/retourExperienc
 import CmsRichText from "../common/CmsRichText";
 import CustomDSFRQuote from "../common/CustomDSFRQuote";
 import SituationRetourExperienceCard from "../retourExperience/SituationRetourExperienceCard";
-import SolutionRetourExperienceCard from "../retourExperience/SolutionRetourExperienceCard";
+import { SolutionsRetourExperience } from "@/src/components/retourExperience/solutions-retour-experience";
 import CalendrierRetourExperienceAccordion from "../retourExperience/CalendrierRetourExperienceAccordion";
 import ItemRetourExperience from "../retourExperience/ItemRetourExperience";
 import RetourExperienceCard from "../retourExperience/RetourExperienceCard";
@@ -16,12 +16,10 @@ import { GenericLink } from "@/src/components/common/generic-links/generic-link"
 import EspaceProjetIncentiveBanner from "@/src/components/common/espace-projet-incentive/espace-projet-incentive-banner";
 import { PublishInformation } from "@/src/components/common/publish-information";
 import { getFullUrl, PFMV_ROUTES } from "@/src/helpers/routes";
-import { DiagnosticBadge } from "@/src/components/fiche-diagnostic/diagnostic-badge";
 import { SolutionBadge } from "@/src/components/ficheSolution/solution-badge";
-import Tag from "@codegouvfr/react-dsfr/Tag";
-import { TYPE_SOLUTION_VERTE } from "@/src/helpers/type-fiche-solution";
-import EspaceProjetIncentiveComponent
-  from "@/src/components/common/espace-projet-incentive/espace-projet-incentive-component";
+import EspaceProjetIncentiveComponent from "@/src/components/common/espace-projet-incentive/espace-projet-incentive-component";
+import CallOut from "@codegouvfr/react-dsfr/CallOut";
+import { CreditsComponent } from "@/src/components/common/credits-component";
 
 type RetourExperienceContentProps = {
   retourExperience: RetourExperience;
@@ -56,117 +54,104 @@ export const RetourExperienceContent = ({ retourExperience, isModal }: RetourExp
         <RetourExperienceExtraInfoPanel retourExperience={retourExperience} className="mt-12" />
       </section>
 
-      <section className="fr-container fr-my-7w grid items-center lg:grid-cols-7 gap-10">
-        {!isEmpty(retourExperience.citations) &&
-          (<CustomDSFRQuote key={retourExperience.citations[0].auteur} citation={retourExperience.citations[0]} className="lg:col-span-4" />)
-        }
+      <section className="fr-container fr-my-7w grid items-center gap-10 lg:grid-cols-7">
+        {!isEmpty(retourExperience.citations) && (
+          <CustomDSFRQuote
+            key={retourExperience.citations[0].auteur}
+            citation={retourExperience.citations[0]}
+            className="lg:col-span-4 lg:last:col-span-7"
+          />
+        )}
         <EspaceProjetIncentiveComponent
           message="Obtenez vos solutions de rafraîchissement sur-mesure."
           description="En créant votre projet de A à Z."
-          className={isEmpty(retourExperience.citations) ? "lg:col-span-7" : "lg:col-span-3"}
+          className="lg:col-span-3 lg:first:col-span-7"
           imagePath="/images/espace-projet-incentive/icons/solutions-sur-mesure.svg"
         />
       </section>
-
-      <div className="fr-container flex flex-col md:flex-row">
-        <div className="min-w-0 flex-1  md:pl-12">
-          <h1 className={"!mb-3 mt-4 text-3xl md:text-[2.5rem] md:leading-[3rem]"}>{retourExperience.titre}</h1>
-          <PublishInformation updatedAt={retourExperience.updatedAt} />
-          <CmsRichText
-            label={retourExperience.description}
-            className={"mt-8 text-xl leading-8 [&_p]:text-xl [&_p]:leading-8"}
-          />
-          <EspaceProjetIncentiveBanner
-            message="Obtenez vos solutions de rafraîchissement sur-mesure."
-            className="mt-10 md:mb-6"
-            imagePath="/images/espace-projet-incentive/trouver-solutions.svg"
-          />
-          <div className={clsx("mt-10 flex w-fit flex-col flex-wrap gap-6 md:flex-row")}>
-            <div className="flex-1">
-              <SituationRetourExperienceCard
-                titre="Avant le projet"
-                situation={retourExperience.situation_avant}
-                className={clsx("h-full", isModal && "w-96")}
-              />
-            </div>
-            {!isModal && (
-              <>
-                <span className="fr-icon-arrow-right-line m-auto hidden md:block" />
-                <span className="fr-icon-arrow-down-line m-auto md:hidden" />
-              </>
-            )}
-            <div className="flex-1">
-              <SituationRetourExperienceCard
-                titre="Après le projet"
-                situation={retourExperience.situation_apres}
-                className={clsx("h-full", isModal && "w-96")}
-              />
-            </div>
+      <section className="fr-container fr-my-7w grid gap-10 md:grid-cols-2">
+        <SituationRetourExperienceCard
+          titre="Avant le projet"
+          situation={retourExperience.situation_avant}
+          className={clsx("size-full", isModal && "w-96")}
+        />
+        <SituationRetourExperienceCard
+          titre="Après le projet"
+          situation={retourExperience.situation_apres}
+          className={clsx("size-full", isModal && "w-96")}
+        />
+      </section>
+      <section className="fr-my-7w bg-dsfr-background-contrast-info">
+        <SolutionsRetourExperience solutions={solutions} isModal={isModal} />
+      </section>
+      <section className="fr-container fr-my-7w">
+        {!isEmpty(retourExperience.calendrier) && !isModal && (
+          <div className="fr-accordions-group">
+            <h2 className="mb-6 mt-10 text-3xl">Calendrier</h2>
+            <CalendrierRetourExperienceAccordion etapes={retourExperience.calendrier} />
           </div>
-          {!isEmpty(solutions) && (
-            <>
-              <h2 className="mb-6 mt-10 text-3xl">Solutions réalisées</h2>
-              {solutions.map((solution) => (
-                <SolutionRetourExperienceCard
-                  solution={solution}
-                  key={solution.documentId}
-                  displayFicheSolutionCard={isModal}
-                  className={clsx("mb-4", isModal && "!mb-12 flex-col lg:flex-row")}
-                />
-              ))}
-              <GenericLink page="fichesSolution" className="text-pfmv-dark-blue">
-                Voir plus de solutions
-              </GenericLink>
-            </>
-          )}
-          {!isEmpty(retourExperience.calendrier) && !isModal && (
-            <div className="fr-accordions-group">
-              <h2 className="mb-6 mt-10 text-3xl">Calendrier</h2>
-              <CalendrierRetourExperienceAccordion etapes={retourExperience.calendrier} />
-            </div>
-          )}
-          <ItemRetourExperience title="Budget et financements" content={retourExperience.financement} level="title" />
-          {retourExperience.financement && (
-            <EspaceProjetIncentiveBanner
-              message="Découvrez tous les financements pour votre projet en vous inscrivant."
-              className="md:my-6"
-              imagePath="/images/espace-projet-incentive/euros.svg"
-            />
-          )}
+        )}
+        <ItemRetourExperience title="Budget et financements" content={retourExperience.financement} level="title" />
+        {retourExperience.financement && (
+          <EspaceProjetIncentiveBanner
+            message="Découvrez tous les financements pour votre projet en vous inscrivant."
+            className="md:my-6"
+            imagePath="/images/espace-projet-incentive/euros.svg"
+          />
+        )}
+        <CallOut
+          title="Difficultés rencontrées"
+          iconId="fr-icon-info-line"
+          titleAs="h2"
+          className="fr-my-6w"
+          classes={{
+            title: "fr-h4",
+            text: "ml-4",
+            root: "before:text-dsfr-border-default-blue-cumulus bg-dsfr-beige-galet",
+          }}
+          colorVariant="blue-cumulus"
+          bodyAs="div"
+        >
+          <CmsRichText label={retourExperience.difficultes} />
+        </CallOut>
+      </section>
 
-          <ItemRetourExperience title="Difficultés rencontrées" content={retourExperience.difficultes} level="title" />
-          {(retourExperience.partenaires || retourExperience.ressources || retourExperience.credits) && (
-            <>
-              <h2 className="mb-4 mt-10 text-3xl">Pour en savoir plus</h2>
-              <ItemRetourExperience title="Partenaires" content={retourExperience.partenaires} level="subtitle" />
-              <ItemRetourExperience title="Ressources" content={retourExperience.ressources} level="subtitle" />
-              <ItemRetourExperience title="Crédits" content={retourExperience.credits} level="subtitle" />
-            </>
-          )}
-          {!!(linkedRetourExperiences && linkedRetourExperiences.length > 0 && !isModal) && (
-            <div className="mt-12 rounded-2xl bg-dsfr-background-alt-grey p-8">
-              <h2 className="mb-3 text-3xl">Découvrir d{"'"}autres projets réalisés</h2>
-              <ul className="mb-6 flex grow list-none gap-6 overflow-x-auto !p-0">
-                {retourExperience.retour_experiences?.map((rex) => (
-                  <li key={rex.documentId}>
-                    <RetourExperienceCard retourExperience={rex} />
-                  </li>
-                ))}
-              </ul>
-              <GenericLink page="retoursExperience" className="text-pfmv-dark-blue">
+      <div className="fr-container flex-1  md:pl-12">
+        {(retourExperience.partenaires || retourExperience.ressources || retourExperience.credits) && (
+          <>
+            <h2 className="mb-4 mt-10 text-3xl">Pour en savoir plus</h2>
+            <ItemRetourExperience title="Partenaires" content={retourExperience.partenaires} level="subtitle" />
+            <ItemRetourExperience title="Ressources" content={retourExperience.ressources} level="subtitle" />
+            <CreditsComponent label="Crédits" credits={retourExperience.credits} className="mt-12" />
+          </>
+        )}
+      </div>
+      <section className="fr-my-7w bg-dsfr-background-contrast-info">
+        {!!(linkedRetourExperiences && linkedRetourExperiences.length > 0 && !isModal) && (
+          <div className="fr-container fr-py-4w justify-items-center">
+            <h2 className="fr-h2">Découvrir d{"'"}autres projets réalisés</h2>
+            <ul className="my-6 flex grow list-none gap-6 overflow-x-auto !p-0">
+              {retourExperience.retour_experiences?.map((rex) => (
+                <li key={rex.documentId}>
+                  <RetourExperienceCard retourExperience={rex} />
+                </li>
+              ))}
+            </ul>
+            <div className="text-center">
+              <GenericLink page="retoursExperience" className="fr-btn">
                 Voir plus de projets réalisés
               </GenericLink>
             </div>
-          )}
-          {creditsImage.length > 0 && (
-            <>
-              <hr className="mt-12 pb-8" />
-              <div className="mb-4 font-bold text-dsfr-text-title-grey">Crédits images</div>
-              <div>{creditsImage.join(", ")}</div>
-            </>
-          )}
-        </div>
-      </div>
+          </div>
+        )}
+        {creditsImage.length > 0 && (
+          <>
+            <hr className="mt-12 pb-8" />
+            <div className="mb-4 font-bold text-dsfr-text-title-grey">Crédits images</div>
+            <div>{creditsImage.join(", ")}</div>
+          </>
+        )}
+      </section>
     </>
   );
 };
