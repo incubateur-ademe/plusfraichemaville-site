@@ -1,7 +1,6 @@
 import { PFMV_ROUTES } from "@/src/helpers/routes";
 import Button from "@codegouvfr/react-dsfr/Button";
-import { RexInHome } from "@/src/components/retourExperience/RetourExperienceCard";
-import { HomepageInspirerDSFRCard } from "@/src/components/homepage/homepage-inspirer-dsfr-card";
+import RetourExperienceCard, { RexInHome } from "@/src/components/retourExperience/RetourExperienceCard";
 
 export const HomepageInspirer = () => {
   const rexInHome = [
@@ -57,7 +56,7 @@ export const HomepageInspirer = () => {
       <ul className="flex w-full gap-6 overflow-x-auto !p-0">
         {rexInHome.map((rex, index) => (
           <li key={index} className="flex">
-            <HomepageInspirerDSFRCard rex={rex as unknown as RexInHome} />
+            <RetourExperienceCard retourExperience={rex as unknown as RexInHome} />
           </li>
         ))}
       </ul>

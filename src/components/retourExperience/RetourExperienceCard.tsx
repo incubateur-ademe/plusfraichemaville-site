@@ -10,6 +10,7 @@ import { PFMV_ROUTES } from "@/src/helpers/routes";
 import { useParams } from "next/navigation";
 import { RetourExperience } from "@/src/lib/strapi/types/api/retour-experience";
 import clsx from "clsx";
+import { SolutionBadge } from "@/src/components/ficheSolution/solution-badge";
 
 export type RexInHome = Pick<RetourExperience, "slug" | "climat_actuel" | "climat_futur" | "titre" | "region"> & {
   image_principale: string;
@@ -37,7 +38,8 @@ export default function RetourExperienceCard({
 
   return (
     <Card
-      className={clsx("h-full w-72", className)}
+      className={clsx("h-full w-[17.625rem]", className)}
+      badge={(<SolutionBadge/>)}
       title={retourExperience.titre}
       titleAs={titleHeadingLevel}
       size="small"
