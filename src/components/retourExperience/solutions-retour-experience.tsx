@@ -41,7 +41,11 @@ export const SolutionsRetourExperience = ({ solutions, isModal, className }: Sol
                 </div>
               )}
               {!isModal && solution.fiche_solution && (
-                <FicheSolutionCard ficheSolution={solution.fiche_solution} titleHeadingLevel="h3" />
+                <FicheSolutionCard
+                  ficheSolution={solution.fiche_solution}
+                  titleHeadingLevel="h3"
+                  displayAllInfos={false}
+                />
               )}
             </div>
             <CmsRichText label={solution.description || ""} className="grow md:ml-6" />

@@ -58,6 +58,7 @@ export const FICHE_SOLUTION_SMALL_CARD_INFO_FRAGMENT = `fragment FicheSolutionSm
     ...ImageInfo
   }
   type_solution
+  description_courte
   slug
 }`;
 
