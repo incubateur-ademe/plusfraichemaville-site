@@ -34,7 +34,7 @@ export const SolutionsRetourExperience = ({
             key={solution.documentId}
             className="flex flex-col gap-6 px-0 pt-6 pb-2 first:pt-0 last:pb-0 md:flex-row md:items-center md:py-0"
           >
-            <div className="flex shrink-0 gap-5 self-center md:self-stretch">
+            <div className="flex shrink-0 gap-5">
               {!isModal && solution.fiche_solution && (
                 <FicheSolutionCard
                   ficheSolution={solution.fiche_solution}
