@@ -25,7 +25,7 @@ export type IconColorsType = {
 };
 
 export const ICON_COLOR_FICHE_SOLUTION: IconColorsType = {
-  highlightClass: "text-dsfr-text-label-blue-france",
+  highlightClass: "text-dsfr-border-default-blue-cumulus",
   fadedClass: "text-pfmv-light-grey",
 };
 

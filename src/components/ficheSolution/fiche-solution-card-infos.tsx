@@ -38,7 +38,7 @@ export const FicheSolutionCardInfos = ({ ficheSolution, className }: FicheSoluti
             <span className="font-bold">
               {getPorteeBaisseTemperatureLabelFromCode(ficheSolution.portee_baisse_temperature)}
             </span>
-            <span className="shrink-0 text-[2rem] font-bold leading-8 text-dsfr-text-label-blue-france">
+            <span className="shrink-0 text-[2rem] font-bold leading-8 text-dsfr-border-default-blue-cumulus">
               {`-${ficheSolution.baisse_temperature.toLocaleString("fr")}°C`}
             </span>
           </>

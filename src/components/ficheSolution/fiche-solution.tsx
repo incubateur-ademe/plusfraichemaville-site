@@ -14,6 +14,7 @@ import { FICHE_SOLUTION_CLIC_ONGLET } from "@/src/helpers/matomo/matomo-tags";
 import { FicheSolutionSideMenu } from "@/src/components/ficheSolution/fiche-solution-side-menu";
 import { PublishInformation } from "@/src/components/common/publish-information";
 import { customCaptureException } from "@/src/lib/sentry/sentryCustomMessage";
+import { FicheSolutionHeader } from "@/src/components/ficheSolution/fiche-solution-header";
 
 export async function FicheSolution({ params }: { params: { ficheSolutionSlug: string; projetId: string } }) {
   const ficheSolution = await getFicheSolutionBySlug(params.ficheSolutionSlug);
@@ -22,6 +23,7 @@ export async function FicheSolution({ params }: { params: { ficheSolutionSlug: s
     const typeSolution = getTypeSolutionFromCode(ficheSolution.type_solution);
     return (
       <>
+        <FicheSolutionHeader ficheSolution={ficheSolution}/>
         <div className={`relative h-48 md:h-96 ${typeSolution?.bannerClass}`}>
           <Image
             width={1200}

@@ -53,7 +53,7 @@ export const FicheDiagnosticHeader = ({ ficheDiagnostic }: { ficheDiagnostic: Fi
                 />
               </div>
               <div>
-                <h1 className="mb-6 text-2xl md:text-4xl md:leading-[3rem]">{ficheDiagnostic.titre}</h1>
+                <h1 className="mb-6 fr-h1">{ficheDiagnostic.titre}</h1>
                 {ficheDiagnostic.nom_scientifique && (
                   <p className="mb-1 md:text-lg">{ficheDiagnostic.nom_scientifique}</p>
                 )}
