@@ -41,7 +41,6 @@ export const RetourExperienceDiagCardSiteVitrine = ({ rex, className }: RetourEx
           unoptimized
         />
       }
-
     />
   );
 };

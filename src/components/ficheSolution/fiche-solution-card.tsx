@@ -53,6 +53,7 @@ export default function FicheSolutionCard({
           <Image
             width={450}
             height={300}
+            className="!h-[7rem] w-full object-cover"
             src={getStrapiImageUrl(ficheSolution.image_principale, STRAPI_IMAGE_KEY_SIZE.medium)}
             alt=""
             unoptimized
@@ -63,6 +64,8 @@ export default function FicheSolutionCard({
         classes={{
           root: "fr-card--no-icon",
           content: "!pb-20",
+          end: !displayAllInfos ? "hidden" : "",
+          title: "!fr-h6",
         }}
       />
       <div className="absolute inset-x-6 bottom-6">

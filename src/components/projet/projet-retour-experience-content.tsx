@@ -13,7 +13,6 @@ import RetourExperienceCard from "../retourExperience/RetourExperienceCard";
 import { RetourExperience } from "@/src/lib/strapi/types/api/retour-experience";
 import { isEmpty } from "@/src/helpers/listUtils";
 import { GenericLink } from "@/src/components/common/generic-links/generic-link";
-import EspaceProjetIncentiveBanner from "@/src/components/common/espace-projet-incentive/espace-projet-incentive-banner";
 import { PublishInformation } from "@/src/components/common/publish-information";
 import { getFullUrl, PFMV_ROUTES } from "@/src/helpers/routes";
 import { SolutionBadge } from "@/src/components/ficheSolution/solution-badge";
@@ -64,6 +63,7 @@ export const RetourExperienceContent = ({ retourExperience, isModal }: RetourExp
         )}
         <EspaceProjetIncentiveComponent
           message="Obtenez vos solutions de rafraîchissement sur-mesure."
+          small
           description="En créant votre projet de A à Z."
           className="lg:col-span-3 lg:first:col-span-7"
           imagePath="/images/espace-projet-incentive/icons/solutions-sur-mesure.svg"
@@ -93,10 +93,12 @@ export const RetourExperienceContent = ({ retourExperience, isModal }: RetourExp
         )}
         <ItemRetourExperience title="Budget et financements" content={retourExperience.financement} level="title" />
         {retourExperience.financement && (
-          <EspaceProjetIncentiveBanner
+          <EspaceProjetIncentiveComponent
             message="Découvrez tous les financements pour votre projet en vous inscrivant."
-            className="md:my-6"
-            imagePath="/images/espace-projet-incentive/euros.svg"
+            description="Rendez-vous sur votre espace projet"
+            className="max-w-2xl md:my-6"
+            imagePath="/images/espace-projet-incentive/icons/financement.svg"
+            small
           />
         )}
         <CallOut

@@ -52,23 +52,11 @@ export const GenericSaveButtonElement = ({
   return (
     <div className={clsx(className, "relative z-[1]")}>
       {isSaved ? (
-        <Button
-          onClick={update}
-          iconId="fr-icon-check-line"
-          iconPosition="right"
-          priority="primary"
-          size={size}
-        >
+        <Button onClick={update} iconId="fr-icon-check-line" iconPosition="right" priority="primary" size={size}>
           {labels?.saved || "Ajoutée au projet"}
         </Button>
       ) : (
-        <Button
-          onClick={update}
-          iconId="fr-icon-add-line"
-          iconPosition="right"
-          priority="secondary"
-          size={size}
-        >
+        <Button onClick={update} iconId="fr-icon-add-line" iconPosition="right" priority="secondary" size={size}>
           {labels?.notSaved || "Ajouter au projet"}
         </Button>
       )}

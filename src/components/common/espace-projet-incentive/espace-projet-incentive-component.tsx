@@ -10,6 +10,7 @@ type EspaceProjetIncentiveComponentProps = {
   description?: string;
   imagePath: string;
   className?: string;
+  small?: boolean;
 };
 
 export default function EspaceProjetIncentiveComponent({
@@ -17,6 +18,7 @@ export default function EspaceProjetIncentiveComponent({
   description,
   imagePath,
   className,
+  small = false,
 }: EspaceProjetIncentiveComponentProps) {
   const projetId = useProjetsStore((state) => state.currentProjetId);
   const status = useSession().status;
@@ -28,15 +30,16 @@ export default function EspaceProjetIncentiveComponent({
   return (
     <Tile
       orientation="horizontal"
+      small={small}
       enlargeLinkOrButton
       title={message}
       titleAs="h2"
-      desc={description}
+      detail={description}
       linkProps={{ href }}
       imageUrl={imagePath}
       imageAlt=""
       className={clsx(
-        "hover:!bg-dsfr-background-contrast-blue-france-hover !bg-dsfr-background-contrast-info",
+        "!bg-dsfr-background-contrast-info hover:!bg-dsfr-background-contrast-blue-france-hover",
         className,
       )}
     />

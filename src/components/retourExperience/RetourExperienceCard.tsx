@@ -39,7 +39,7 @@ export default function RetourExperienceCard({
   return (
     <Card
       className={clsx("h-full w-[17.625rem]", className)}
-      badge={(<SolutionBadge/>)}
+      badge={<SolutionBadge />}
       title={retourExperience.titre}
       titleAs={titleHeadingLevel}
       size="small"

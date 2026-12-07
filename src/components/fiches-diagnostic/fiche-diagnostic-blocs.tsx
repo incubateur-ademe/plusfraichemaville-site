@@ -1,7 +1,6 @@
 import { FicheDiagnosticBlocPresentation } from "./fiche-diagnostic-bloc-presentation";
 import { FicheDiagnosticMiseEnOeuvreBloc } from "./fiche-diagnostic-bloc-meo";
 import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
-import { Separator } from "../common/separator";
 import { FicheDiagnosticBlocText } from "./fiche-diagnostic-bloc-text";
 import { FicheDiagnosticBlocRetourExperience } from "@/src/components/fiches-diagnostic/fiche-diagnostic-bloc-retour-experience";
 import { getCreditsImageForFicheDiagnostic } from "@/src/helpers/credits-image";

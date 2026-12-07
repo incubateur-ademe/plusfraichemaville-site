@@ -93,7 +93,7 @@ export const FicheDiagnosticDescriptionModal = () => {
                 )}
                 <div
                   className={clsx(
-                    "h-16 w-20 shrink-0 items-center justify-center flex mb-4",
+                    "mb-4 flex h-16 w-20 shrink-0 items-center justify-center",
                     "border border-dsfr-border-default-yellow-moutarde bg-dsfr-background-default-grey",
                   )}
                 >

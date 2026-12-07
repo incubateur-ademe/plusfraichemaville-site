@@ -49,7 +49,7 @@ export const RetourExperienceDiagInformations = ({ rex }: RetourExperienceDiagIn
       )}
     >
       <InformationColumn informations={leftInformations} />
-      <SeparatorY/>
+      <SeparatorY />
       <InformationColumn informations={rightInformations} />
     </div>
   );

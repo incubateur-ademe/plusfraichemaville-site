@@ -24,7 +24,7 @@ export const RetourExperienceDiagRealises = ({ lienRexDiagnostics }: RetourExper
         className={clsx(
           "flex flex-col items-center gap-y-12",
           "md:flex-row md:flex-wrap md:items-stretch md:justify-center",
-          "md:divide-x divide-dsfr-yellow-moutarde-diagnostic divide-y md:divide-y-0",
+          "divide-y divide-dsfr-yellow-moutarde-diagnostic md:divide-x md:divide-y-0",
         )}
       >
         {liensAvecFiche.map((lienRexDiagnostic) => (
