@@ -15,6 +15,7 @@ import { FicheSolutionSideMenu } from "@/src/components/ficheSolution/fiche-solu
 import { PublishInformation } from "@/src/components/common/publish-information";
 import { customCaptureException } from "@/src/lib/sentry/sentryCustomMessage";
 import { FicheSolutionHeader } from "@/src/components/ficheSolution/fiche-solution-header";
+import CmsRichText from "@/src/components/common/CmsRichText";
 
 export async function FicheSolution({ params }: { params: { ficheSolutionSlug: string; projetId: string } }) {
   const ficheSolution = await getFicheSolutionBySlug(params.ficheSolutionSlug);
@@ -24,23 +25,26 @@ export async function FicheSolution({ params }: { params: { ficheSolutionSlug: s
     return (
       <>
         <FicheSolutionHeader ficheSolution={ficheSolution}/>
-        <div className={`relative h-48 md:h-96 ${typeSolution?.bannerClass}`}>
-          <Image
-            width={1200}
-            height={500}
-            className={"relative -z-10 h-48 w-full object-cover md:h-96 "}
-            src={getStrapiImageUrl(ficheSolution.image_principale, STRAPI_IMAGE_KEY_SIZE.large)}
-            alt=""
-            unoptimized
-          />
-          <div className="fr-container">
-            <section className="absolute bottom-0 text-white md:bottom-4 md:ml-56">
-              <h1 className={clsx("fr-h1  mb-0  font-bold text-white md:text-[2.625rem]")}>{ficheSolution.titre}</h1>
-              <PublishInformation updatedAt={ficheSolution?.updatedAt} className="!text-sm font-normal" />
-            </section>
-          </div>
+        <div className="fr-container flex flex-col gap-8 md:flex-row fr-my-7w">
+          {ficheSolution.contexte_description && (
+            <div className="basis-1/2">
+              <h2 className="fr-h2">
+                {ficheSolution.contexte_titre}
+              </h2>
+              <CmsRichText label={ficheSolution.contexte_description} className="text-dsfr-text-title-grey" />
+            </div>
+          )}
+          <hr className="mt-1 pb-1 md:hidden" />
+          {ficheSolution.rafraichissement_attendu_description && (
+            <div className="basis-1/2">
+              <h2 className="fr-h2">Rafraîchissement attendu</h2>
+              <CmsRichText
+                label={ficheSolution.rafraichissement_attendu_description}
+                className="text-dsfr-text-title-grey"
+              />
+            </div>
+          )}
         </div>
-        <div className="absolute h-14 w-full bg-dsfr-background-alt-blue-france" />
         <div className="fr-container relative flex flex-row">
           <FicheSolutionSideMenu
             ficheSolution={ficheSolution}
@@ -53,7 +57,7 @@ export async function FicheSolution({ params }: { params: { ficheSolutionSlug: s
                   label="Synthèse"
                   isSelected={true}
                   contentId="synthese-panel"
-                  className="customTab ml-1"
+                  className="ml-1"
                   matomoTrackEvent={FICHE_SOLUTION_CLIC_ONGLET("Synthese")}
                 />
               </li>
@@ -62,7 +66,7 @@ export async function FicheSolution({ params }: { params: { ficheSolutionSlug: s
                   label="Matériaux et coûts"
                   isSelected={false}
                   contentId="materiaux-panel"
-                  className="customTab"
+                  className=""
                   matomoTrackEvent={FICHE_SOLUTION_CLIC_ONGLET("Materiaux")}
                 />
               </li>

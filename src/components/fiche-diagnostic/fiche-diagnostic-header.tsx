@@ -52,16 +52,14 @@ export const FicheDiagnosticHeader = ({ ficheDiagnostic }: { ficheDiagnostic: Fi
                   unoptimized
                 />
               </div>
-              <div>
-                <h1 className="mb-6 fr-h1">{ficheDiagnostic.titre}</h1>
-                {ficheDiagnostic.nom_scientifique && (
-                  <p className="mb-1 md:text-lg">{ficheDiagnostic.nom_scientifique}</p>
-                )}
+              <hgroup>
+                <h1 className="fr-h1 mb-6">{ficheDiagnostic.titre}</h1>
+                {ficheDiagnostic.nom_scientifique && <p className="mb-1 text-xl">{ficheDiagnostic.nom_scientifique}</p>}
                 <PublishInformation
                   updatedAt={ficheDiagnostic.updatedAt}
                   className="text-sm text-dsfr-text-mention-grey"
                 />
-              </div>
+              </hgroup>
             </div>
             {!isEmpty(ficheDiagnostic.objectifs) && (
               <div className="fr-text--lg mt-8">

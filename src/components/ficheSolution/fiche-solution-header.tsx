@@ -44,17 +44,17 @@ export const FicheSolutionHeader = ({ ficheSolution }: { ficheSolution: FicheSol
                   unoptimized
                 />
               </div>
-              <div>
-                <h1 className="mb-6 fr-h1">{ficheSolution.titre}</h1>
-                {ficheSolution.description_courte && (
-                  <p className="mb-1 md:text-lg">{ficheSolution.description_courte}</p>
-                )}
-                <PublishInformation
-                  updatedAt={ficheSolution.updatedAt}
-                  className="text-sm text-dsfr-text-mention-grey"
-                />
+                <hgroup>
+                  <h1 className="fr-h1 mb-6">{ficheSolution.titre}</h1>
+                  {ficheSolution.description_courte && (
+                    <p className="mb-1 text-xl">{ficheSolution.description_courte}</p>
+                  )}
+                  <PublishInformation
+                    updatedAt={ficheSolution.updatedAt}
+                    className="text-sm text-dsfr-text-mention-grey"
+                  />
+                </hgroup>
               </div>
-            </div>
             {ficheSolution.description && (
               <CmsRichText label={ficheSolution.description} className="fr-text--lg mt-8 text-dsfr-text-title-grey" />
             )}
