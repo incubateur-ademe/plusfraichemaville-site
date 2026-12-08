@@ -4,7 +4,7 @@ import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 import { FicheDiagnosticBlocText } from "./fiche-diagnostic-bloc-text";
 import { FicheDiagnosticBlocRetourExperience } from "@/src/components/fiches-diagnostic/fiche-diagnostic-bloc-retour-experience";
 import { getCreditsImageForFicheDiagnostic } from "@/src/helpers/credits-image";
-import { FicheDiagnosticCard } from "@/src/components/fiches-diagnostic/fiche-diagnostic-card";
+import { FicheDiagnosticDiagnosticsComplementaires } from "@/src/components/fiches-diagnostic/fiche-diagnostic-diagnostics-complementaires";
 import { isEmpty } from "@/src/helpers/listUtils";
 import { CreditsComponent } from "@/src/components/common/credits-component";
 
@@ -20,7 +20,9 @@ export const FicheDiagnosticBlocs = ({ ficheDiagnostic }: FicheDiagnosticBlocsPr
       <div className="fr-container fr-mb-7w">
         <FicheDiagnosticBlocPresentation ficheDiagnostic={ficheDiagnostic} />
       </div>
-      <FicheDiagnosticBlocRetourExperience ficheDiagnostic={ficheDiagnostic} />
+      <section className="fr-py-7w bg-dsfr-background-alt-yellow-tournesol">
+        <FicheDiagnosticBlocRetourExperience ficheDiagnostic={ficheDiagnostic} />
+      </section>
       <div className="fr-container fr-my-7w">
         <FicheDiagnosticMiseEnOeuvreBloc attributes={attributes} />
       </div>
@@ -40,20 +42,11 @@ export const FicheDiagnosticBlocs = ({ ficheDiagnostic }: FicheDiagnosticBlocsPr
         )}
       </div>
       {!isEmpty(attributes.fiches_diagnostics_associees) && (
-        <div className="fr-p-7w bg-dsfr-background-alt-yellow-tournesol">
-          <div className="fr-container flex flex-col items-center">
-            <h2 className="fr-h2 !mb-0">
-              {attributes.fiches_diagnostics_associees.length > 1
-                ? `${attributes.fiches_diagnostics_associees.length} diagnostics associés`
-                : "Diagnostic associé"}
-            </h2>
-            <div className="fr-my-6w flex flex-wrap gap-6">
-              {attributes.fiches_diagnostics_associees?.map((ficheDiagnostic) => (
-                <FicheDiagnosticCard ficheDiagnostic={ficheDiagnostic} key={ficheDiagnostic.documentId} />
-              ))}
-            </div>
-          </div>
-        </div>
+        <section className="fr-py-7w bg-dsfr-background-alt-yellow-tournesol">
+          <FicheDiagnosticDiagnosticsComplementaires
+            fichesDiagnosticsAssociees={attributes.fiches_diagnostics_associees}
+          />
+        </section>
       )}
     </div>
   );

@@ -95,71 +95,7 @@ export default function FicheSolutionTabSynthese({
         className="md:my-10"
         imagePath="/images/espace-projet-incentive/trouver-solutions.svg"
       />
-      {!!ficheAttributes.en_savoir_plus && (
-        <>
-          <hr className="mt-6 pb-6 md:pb-8 " />
-          <h2 className="mb-4 text-[1.375rem] font-bold text-dsfr-text-title-grey">En savoir plus</h2>
-          <CmsRichText label={ficheAttributes.en_savoir_plus} className="text-dsfr-text-title-grey" />
-        </>
-      )}
-      {uniqueRetourExperienceList.length > 0 && (
-        <div className="mt-12 rounded-2xl bg-dsfr-background-alt-grey pb-10 pl-4 pt-6">
-          <h2 className="mb-4 ml-2 text-[1.375rem] font-bold text-dsfr-text-title-grey">
-            Découvrir les projets réalisés
-          </h2>
-          <div className="ml-2 text-dsfr-text-title-grey">
-            Consultez les retours d’expériences de collectivités qui ont mis en place cette solution.
-          </div>
-          <div className="flex flex-row gap-6 overflow-x-auto pl-2">
-            {uniqueRetourExperienceList.map((rex) => (
-              <RetourExperienceCard
-                key={rex.retour_experience?.documentId}
-                retourExperience={rex.retour_experience as RetourExperience}
-                className={"mb-10 mt-8 w-72 flex-none"}
-              />
-            ))}
-          </div>
-          <GenericLink page="retoursExperience" className="ml-2 text-pfmv-dark-blue">
-            Voir plus de projets réalisés
-          </GenericLink>
-        </div>
-      )}
-      <EspaceProjetIncentiveBanner
-        message="Vous ne savez pas par où commencer ? Créez votre compte et laissez-vous guider !"
-        className="md:my-10"
-        imagePath="/images/espace-projet-incentive/guide.svg"
-      />
-      {!!ficheAttributes.fiches_solutions_complementaires?.length &&
-        ficheAttributes.fiches_solutions_complementaires.length > 0 && (
-          <div className="mt-12 rounded-2xl bg-dsfr-background-alt-blue-france pb-10 pl-4 pt-6">
-            <h2 className="mb-4 ml-2 text-[1.375rem] font-bold text-dsfr-text-title-grey">Solutions complémentaires</h2>
-            <div className="ml-2 text-dsfr-text-title-grey">
-              Les solutions complémentaires sont des solutions pour améliorer l’efficacité globale de rafraîchissement
-            </div>
-            <div className="flex flex-row gap-6 overflow-x-auto pl-2">
-              {ficheAttributes.fiches_solutions_complementaires.map((fs) => (
-                <FicheSolutionCard ficheSolution={fs} key={fs.documentId} className={"mb-10 mt-8 flex-none"} />
-              ))}
-            </div>
-            <GenericLink page="fichesSolution" className="ml-2 text-pfmv-dark-blue">
-              Voir plus de solutions complémentaires
-            </GenericLink>
-          </div>
-        )}
-      {!!ficheAttributes.credits && (
-        <>
-          <hr className="mt-12 pb-8" />
-          <h2 className="mb-4 text-[1.375rem] font-bold text-dsfr-text-title-grey">Crédits</h2>
-          <CmsRichText label={ficheAttributes.credits} className="text-dsfr-text-title-grey" />
-        </>
-      )}
-      {creditsImage.length > 0 && (
-        <>
-          <hr className="mt-12 pb-8" />
-          <h2 className="mb-4 font-bold text-dsfr-text-title-grey">Crédits images</h2>
-          <div>{creditsImage.join(", ")}</div>
-        </>
-      )}
+
     </div>
   );
 }

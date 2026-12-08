@@ -3,7 +3,10 @@ import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
 import { Media } from "@/src/lib/strapi/types/common/Media";
 import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 
-export const getCreditsImageForFicheSolution = (ficheSolution: FicheSolution) => {
+export const getCreditsImageForFicheSolution = (ficheSolution: FicheSolution | null) => {
+  if (!ficheSolution){
+    return [];
+  }
   const credits = new Set<string>();
   addImageCreditToSet(credits, ficheSolution.image_principale);
   ficheSolution.materiaux?.map((materiau) => addImageCreditToSet(credits, materiau.image));

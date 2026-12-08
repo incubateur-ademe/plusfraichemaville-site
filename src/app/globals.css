@@ -218,6 +218,40 @@
   border-color: #a6a6a6;
 }
 
+/* Onglets au style "navigation tertiaire" DSFR (pas encore disponible dans react-dsfr) */
+.tertiaryNavTabList {
+  display: flex;
+  justify-content: safe center;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: auto;
+  box-shadow: inset 0 -2px 0 0 var(--border-default-grey);
+}
+
+.tertiaryNavTab {
+  margin: 0;
+  height: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  white-space: nowrap;
+  color: var(--text-default-grey);
+  background-color: transparent;
+}
+
+.tertiaryNavTab:hover {
+  background-color: var(--background-default-grey-hover);
+}
+
+.tertiaryNavTab[aria-selected="true"] {
+  color: var(--text-active-blue-france);
+  box-shadow: inset 0 -2px 0 0 var(--border-active-blue-france);
+}
+
+.tertiaryNavTab:focus-visible {
+  outline-offset: -2px;
+}
+
 .customPanel {
   padding: 3rem 0 3rem 0 !important;
 }
