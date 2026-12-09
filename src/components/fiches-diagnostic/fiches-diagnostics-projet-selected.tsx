@@ -52,7 +52,7 @@ export const FichesDiagnosticsProjetSelected = () => {
           <FichesDiagnosticsProjetEmpty />
         ) : (
           fichesDiagnostic?.map((ficheDiagnostic, index) => (
-            <FicheDiagnosticCard ficheDiagnostic={ficheDiagnostic} key={index} openModalOnClick />
+            <FicheDiagnosticCard ficheDiagnostic={ficheDiagnostic} key={index} />
           ))
         )}
 

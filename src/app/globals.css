@@ -394,10 +394,6 @@
   @apply mb-0;
 }
 
-.fiche-diagnostic-modal .fr-modal__body {
-  @apply bg-dsfr-background-alt-yellow-tournesol;
-}
-
 .fr-consent-banner {
   border-radius: 1.5rem;
   max-width: 32rem !important;

@@ -58,7 +58,7 @@ export const FicheDiagnosticChoixWithFilters = ({
       </div>
       <div className="flex flex-wrap gap-6 pb-10">
         {filteredFichesDiagnostics.map((fd) => (
-          <FicheDiagnosticCard key={fd.documentId} ficheDiagnostic={fd} openModalOnClick />
+          <FicheDiagnosticCard key={fd.documentId} ficheDiagnostic={fd} />
         ))}
       </div>
     </>

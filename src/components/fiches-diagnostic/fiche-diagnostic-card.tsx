@@ -1,5 +1,4 @@
 "use client";
-import { MouseEvent } from "react";
 import Image from "next/image";
 import Card from "@codegouvfr/react-dsfr/Card";
 import Tag from "@codegouvfr/react-dsfr/Tag";
@@ -9,7 +8,6 @@ import { getCoutFiche } from "@/src/helpers/cout/cout-fiche-solution";
 import { formatNumberWithSpaces, ICON_COLOR_FICHE_DIAGNOSTIC, TypeFiche } from "@/src/helpers/common";
 import { GenericSaveFiche } from "../common/generic-save-fiche";
 import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
-import { useModalStore } from "@/src/stores/modal/provider";
 import { getEchellesSpatialesByFicheDiagnostic } from "@/src/helpers/ficheDiagnostic/echelle-spatiale-diagnostic";
 import { getEchellesThermiquesByFicheDiagnostic } from "@/src/helpers/ficheDiagnostic/echelle-thermique-diagnostic";
 import { useProjetsStore } from "@/src/stores/projets/provider";
@@ -20,16 +18,10 @@ import { DiagnosticBadge } from "@/src/components/fiche-diagnostic/diagnostic-ba
 type FicheDiagnosticCardProps = {
   ficheDiagnostic: FicheDiagnostic;
   displayAllInfos?: boolean;
-  openModalOnClick?: boolean;
 };
 
-export const FicheDiagnosticCard = ({
-  ficheDiagnostic,
-  displayAllInfos = true,
-  openModalOnClick = false,
-}: FicheDiagnosticCardProps) => {
+export const FicheDiagnosticCard = ({ ficheDiagnostic, displayAllInfos = true }: FicheDiagnosticCardProps) => {
   const currentProjetId = useProjetsStore((state) => state.currentProjetId);
-  const setCurrentFicheDiagnostic = useModalStore((state) => state.setCurrentFicheDiagnostic);
   const { cout_min: coutMin, cout_max: coutMax, delai_min: delaiMin, delai_max: delaiMax } = ficheDiagnostic;
 
   const delai = getDelaiTravauxFiche(TypeFiche.diagnostic, delaiMin, delaiMax);
@@ -38,13 +30,6 @@ export const FicheDiagnosticCard = ({
     ...getEchellesThermiquesByFicheDiagnostic(ficheDiagnostic),
     ...getEchellesSpatialesByFicheDiagnostic(ficheDiagnostic),
   ];
-
-  const onClickCard = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (openModalOnClick && currentProjetId) {
-      e.preventDefault();
-      setCurrentFicheDiagnostic(ficheDiagnostic);
-    }
-  };
 
   return (
     <div className="relative h-auto w-[17.5rem]">
@@ -58,7 +43,6 @@ export const FicheDiagnosticCard = ({
           href: currentProjetId
             ? PFMV_ROUTES.ESPACE_PROJET_FICHE_DIAGNOSTIC(currentProjetId, ficheDiagnostic.slug)
             : PFMV_ROUTES.SURCHAUFFE_URBAINE_FICHE_DIAGNOSTIC(ficheDiagnostic.slug),
-          onClick: onClickCard,
         }}
         imageComponent={
           <Image

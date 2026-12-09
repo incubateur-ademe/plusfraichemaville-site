@@ -38,7 +38,7 @@ export const FicheSolutionHeader = ({ ficheSolution }: { ficheSolution: FicheSol
                 <Image
                   fill
                   sizes="10rem"
-                  src={getStrapiImageUrl(ficheSolution.image_principale, STRAPI_IMAGE_KEY_SIZE.medium)}
+                  src={getStrapiImageUrl(ficheSolution.image_principale, STRAPI_IMAGE_KEY_SIZE.small)}
                   alt=""
                   className="object-cover"
                   unoptimized
