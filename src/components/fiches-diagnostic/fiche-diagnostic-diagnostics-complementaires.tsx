@@ -2,6 +2,7 @@ import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 import { FicheDiagnosticCard } from "@/src/components/fiches-diagnostic/fiche-diagnostic-card";
 import { isEmpty } from "@/src/helpers/listUtils";
 import clsx from "clsx";
+import { FicheDiagnosticVoirToutesButton } from "@/src/components/fiches-diagnostic/fiche-diagnostic-voir-toutes-button";
 
 type FicheDiagnosticDiagnosticsComplementairesProps = {
   fichesDiagnosticsAssociees?: FicheDiagnostic[];
@@ -36,6 +37,7 @@ export const FicheDiagnosticDiagnosticsComplementaires = ({
           </li>
         ))}
       </ul>
+      <FicheDiagnosticVoirToutesButton />
     </div>
   );
 };

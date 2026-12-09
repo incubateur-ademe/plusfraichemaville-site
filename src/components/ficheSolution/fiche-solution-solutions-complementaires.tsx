@@ -1,6 +1,7 @@
 import FicheSolutionCard from "@/src/components/ficheSolution/fiche-solution-card";
 import { GenericLink } from "@/src/components/common/generic-links/generic-link";
 import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import clsx from "clsx";
 
 type FicheSolutionSolutionsComplementairesProps = {
   fichesSolutionsComplementaires?: FicheSolution[];
@@ -27,7 +28,12 @@ export const FicheSolutionSolutionsComplementaires = ({
         </p>
       </hgroup>
 
-      <ul className="m-0 flex w-full list-none flex-row gap-6 overflow-x-auto pb-4 p-1 !pl-0 [justify-content:safe_center]">
+      <ul
+        className={clsx(
+          "m-0 flex w-full list-none flex-row gap-6 overflow-x-auto",
+          "p-1 !pl-0 pb-4 [justify-content:safe_center]",
+        )}
+      >
         {fichesSolutionsComplementaires.map((fs) => (
           <li key={fs.documentId} className="flex p-0">
             <FicheSolutionCard ficheSolution={fs} />

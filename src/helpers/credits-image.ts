@@ -4,7 +4,7 @@ import { Media } from "@/src/lib/strapi/types/common/Media";
 import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 
 export const getCreditsImageForFicheSolution = (ficheSolution: FicheSolution | null) => {
-  if (!ficheSolution){
+  if (!ficheSolution) {
     return [];
   }
   const credits = new Set<string>();

@@ -2,8 +2,7 @@ import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 import { RetourExperienceDiagCard } from "../retour-experience-diag/retour-experience-diag-card";
 import { isEmpty } from "@/src/helpers/listUtils";
 import clsx from "clsx";
-import Button from "@codegouvfr/react-dsfr/Button";
-import { PFMV_ROUTES } from "@/src/helpers/routes";
+import { FicheDiagnosticVoirPlusRexButton } from "@/src/components/fiches-diagnostic/fiche-diagnostic-voir-plus-rex-button";
 
 export const FicheDiagnosticBlocRetourExperience = ({ ficheDiagnostic }: { ficheDiagnostic: FicheDiagnostic }) => {
   const rex = ficheDiagnostic.lien_rex_diagnostics ?? [];
@@ -36,9 +35,7 @@ export const FicheDiagnosticBlocRetourExperience = ({ ficheDiagnostic }: { fiche
           </li>
         ))}
       </ul>
-      <Button className="mt-6" linkProps={{ href: PFMV_ROUTES.RETOURS_EXPERIENCE_DIAGNOSTIC }}>
-        Voir plus de diagnostics réalisés
-      </Button>
+      <FicheDiagnosticVoirPlusRexButton />
     </div>
   );
 };

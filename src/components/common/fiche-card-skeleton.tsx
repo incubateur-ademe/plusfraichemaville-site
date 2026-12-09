@@ -3,7 +3,10 @@ import clsx from "clsx";
 export const FicheCardSkeleton = ({ horizontal }: { horizontal?: boolean }) => {
   return (
     <div
-      className={clsx("pfmv-card  bg-white", horizontal ? "h-52 lg:w-full lg:max-w-[53rem]" : "h-[40.3125rem] w-[17.5rem]")}
+      className={clsx(
+        "pfmv-card  bg-white",
+        horizontal ? "h-52 lg:w-full lg:max-w-[53rem]" : "h-[40.3125rem] w-[17.5rem]",
+      )}
     >
       <div className={clsx("animate-pulse", horizontal && "flex")}>
         <div
