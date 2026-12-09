@@ -23,7 +23,12 @@ export default function FicheSolutionTabMiseEnOeuvre({ ficheAttributes }: { fich
           </Accordion>
         )}
         {meoStepToShow && (
-          <Accordion label="Étapes de mise en œuvre" defaultExpanded={!diagStepToShow} classes={{ collapse: "!px-0" }} titleAs="h3">
+          <Accordion
+            label="Étapes de mise en œuvre"
+            defaultExpanded={!diagStepToShow}
+            classes={{ collapse: "!px-0" }}
+            titleAs="h3"
+          >
             <div className="flex flex-col gap-8 bg-dsfr-background-contrast-info px-12 py-10">
               {ficheAttributes.etapes_mise_en_oeuvre?.map((etapeMeo) => (
                 <CustomTodoStep key={etapeMeo.titre} title={etapeMeo.titre} label={etapeMeo.description} />
@@ -55,7 +60,7 @@ export default function FicheSolutionTabMiseEnOeuvre({ ficheAttributes }: { fich
           id="points-de-vigilance"
           title="Points de vigilance"
           iconId="ri-alert-line"
-          titleAs="h2"
+          titleAs="h3"
           className="fr-my-6w"
           classes={{
             title: "fr-h4",

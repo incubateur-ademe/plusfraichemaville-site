@@ -9,6 +9,7 @@ import { getCreditsImageForFicheSolution } from "@/src/helpers/credits-image";
 import { FicheSolutionEspaceProjetIncentive } from "@/src/components/ficheSolution/fiche-solution-espace-projet-incentive";
 import { FicheSolutionTabs } from "@/src/components/ficheSolution/tabs/fiche-solution-tabs";
 import { CreditsComponent } from "@/src/components/common/credits-component";
+import { SeparatorY } from "@/src/components/common/separator";
 
 export async function FicheSolution({ params }: { params: { ficheSolutionSlug: string; projetId: string } }) {
   const ficheSolution = await getFicheSolutionBySlug(params.ficheSolutionSlug);
@@ -18,13 +19,14 @@ export async function FicheSolution({ params }: { params: { ficheSolutionSlug: s
     return (
       <>
         <FicheSolutionHeader ficheSolution={ficheSolution} />
-        <div className="fr-container fr-my-7w flex flex-col gap-8 md:flex-row">
+        <div className="fr-container fr-my-7w flex flex-col gap-12 md:flex-row">
           {ficheSolution.contexte_description && (
             <div className="basis-1/2">
               <h2 className="fr-h2">{ficheSolution.contexte_titre}</h2>
               <CmsRichText label={ficheSolution.contexte_description} className="text-dsfr-text-title-grey" />
             </div>
           )}
+          <SeparatorY className="hidden md:block" />
           <hr className="mt-1 pb-1 md:hidden" />
           {ficheSolution.rafraichissement_attendu_description && (
             <div className="basis-1/2">
@@ -58,11 +60,9 @@ export async function FicheSolution({ params }: { params: { ficheSolutionSlug: s
         </section>
         <section className="fr-container">
           {!!ficheSolution.credits && (
-            <CreditsComponent credits={ficheSolution.credits} label="Crédits" className="fr-my-5w"/>
+            <CreditsComponent credits={ficheSolution.credits} label="Crédits" className="fr-my-5w" />
           )}
-          {creditsImage.length > 0 && (
-            <CreditsComponent credits={creditsImage.join(", ")} label="Crédits images"/>
-          )}
+          {creditsImage.length > 0 && <CreditsComponent credits={creditsImage.join(", ")} label="Crédits images" />}
         </section>
       </>
     );

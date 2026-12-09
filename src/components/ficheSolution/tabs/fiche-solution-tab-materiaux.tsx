@@ -61,7 +61,7 @@ export default function FicheSolutionTabMateriaux({ ficheSolution: ficheSolution
       )}
       {displayEntretienPanel && (
         <>
-          <div className={"flex flex-col justify-between gap-1 md:flex-row md:gap-8 mt-10"}>
+          <div className={"mt-10 flex flex-col justify-between gap-1 md:flex-row md:gap-8"}>
             <div className="relative hidden h-28 w-28 flex-none md:flex">
               <Image fill src={entretienIcon} alt="" sizes="80vw" />
             </div>

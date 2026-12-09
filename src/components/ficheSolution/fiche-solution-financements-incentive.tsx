@@ -17,7 +17,6 @@ import { FINANCEMENT_TO_ESPACE_PROJET } from "@/src/helpers/matomo/matomo-tags";
 import Tile from "@codegouvfr/react-dsfr/Tile";
 
 export default function FicheSolutionFinancementsIncentive({ ficheId, nbAides }: { ficheId: string; nbAides: number }) {
-  console.log("nbAides", nbAides);
   const { status } = useSession();
   const currentProjetId = useProjetsStore((state) => state.currentProjetId);
   const addOrUpdateProjet = useProjetsStore((state) => state.addOrUpdateProjet);
@@ -78,7 +77,7 @@ export default function FicheSolutionFinancementsIncentive({ ficheId, nbAides }:
         orientation="horizontal"
         enlargeLinkOrButton
         title={tileTitle}
-        titleAs="h2"
+        titleAs="h3"
         detail="Découvrir les aides pour mon projet"
         buttonProps={{ onClick: handleClick }}
         disabled={isSubmitting}

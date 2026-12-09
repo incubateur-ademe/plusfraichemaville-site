@@ -62,13 +62,13 @@ export default function FicheSolutionMateriauxEstimationIncentive({ ficheId }: {
         small
         enlargeLinkOrButton
         title="Estimez le coût des solutions choisies pour votre projet directement dans votre espace"
-        titleAs="h2"
+        titleAs="h3"
         detail="Estimer le budget pour mon projet"
         buttonProps={{ onClick: handleEstimerClick }}
         disabled={isSubmitting}
         imageUrl="/images/espace-projet-incentive/icons/estimation.svg"
         imageAlt=""
-        classes={{button: "hover:!bg-dsfr-background-contrast-blue-france-hover"}}
+        classes={{ button: "hover:!bg-dsfr-background-contrast-blue-france-hover" }}
         className={clsx(
           "!bg-dsfr-background-contrast-info hover:!bg-dsfr-background-contrast-blue-france-hover",
           "mt-8 max-w-2xl",

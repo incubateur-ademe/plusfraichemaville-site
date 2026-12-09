@@ -39,7 +39,7 @@ export default function FicheSolutionTabOups({ ficheAttributes }: { ficheAttribu
           <CmsRichText label={oups.description} className="mt-8" />
           {!!oups.solutions_reparatrices?.length && oups.solutions_reparatrices.length > 0 && (
             <>
-              <h2 className="mb-4 mt-8 text-[1.375rem] font-bold">Fiches associées</h2>
+              <h3 className="mb-4 mt-8 text-[1.375rem] font-bold">Fiches associées</h3>
               <ul className="flex list-none flex-wrap justify-center gap-6 pl-2 md:justify-start">
                 {oups.solutions_reparatrices.slice(0, 2).map((fs) => (
                   <li key={fs.documentId} className="flex">
