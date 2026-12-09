@@ -20,9 +20,11 @@ export const FicheDiagnosticBlocs = ({ ficheDiagnostic }: FicheDiagnosticBlocsPr
       <div className="fr-container fr-mb-7w">
         <FicheDiagnosticBlocPresentation ficheDiagnostic={ficheDiagnostic} />
       </div>
-      <section className="fr-py-7w bg-dsfr-background-alt-yellow-tournesol">
-        <FicheDiagnosticBlocRetourExperience ficheDiagnostic={ficheDiagnostic} />
-      </section>
+      {!isEmpty(ficheDiagnostic.lien_rex_diagnostics ?? []) && (
+        <section className="fr-py-7w bg-dsfr-background-alt-yellow-tournesol">
+          <FicheDiagnosticBlocRetourExperience ficheDiagnostic={ficheDiagnostic} />
+        </section>
+      )}
       <div className="fr-container fr-my-7w">
         <FicheDiagnosticMiseEnOeuvreBloc attributes={attributes} />
       </div>

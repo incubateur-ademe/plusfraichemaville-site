@@ -10,6 +10,7 @@ import { FicheSolutionEspaceProjetIncentive } from "@/src/components/ficheSoluti
 import { FicheSolutionTabs } from "@/src/components/ficheSolution/tabs/fiche-solution-tabs";
 import { CreditsComponent } from "@/src/components/common/credits-component";
 import { SeparatorY } from "@/src/components/common/separator";
+import { isEmpty } from "@/src/helpers/listUtils";
 
 export async function FicheSolution({ params }: { params: { ficheSolutionSlug: string; projetId: string } }) {
   const ficheSolution = await getFicheSolutionBySlug(params.ficheSolutionSlug);
@@ -41,9 +42,11 @@ export async function FicheSolution({ params }: { params: { ficheSolutionSlug: s
         <section className="fr-container">
           <FicheSolutionTabs ficheSolution={ficheSolution} />
         </section>
-        <section className="fr-py-7w bg-dsfr-background-contrast-cumuls">
-          <FicheSolutionProjetsRealises solutionRetourExperiences={ficheSolution.solution_retour_experiences} />
-        </section>
+        {!isEmpty(ficheSolution.solution_retour_experiences) && (
+          <section className="fr-py-7w bg-dsfr-background-contrast-cumuls">
+            <FicheSolutionProjetsRealises solutionRetourExperiences={ficheSolution.solution_retour_experiences} />
+          </section>
+        )}
         <section className="fr-container fr-py-7w flex flex-col items-start gap-12 md:flex-row">
           {!!ficheSolution.en_savoir_plus && (
             <div className="max-w-[41rem] basis-[60%]">
@@ -53,11 +56,13 @@ export async function FicheSolution({ params }: { params: { ficheSolutionSlug: s
           )}
           <FicheSolutionEspaceProjetIncentive />
         </section>
-        <section className="fr-py-7w bg-dsfr-background-contrast-cumuls">
-          <FicheSolutionSolutionsComplementaires
-            fichesSolutionsComplementaires={ficheSolution.fiches_solutions_complementaires}
-          />
-        </section>
+        {!isEmpty(ficheSolution.fiches_solutions_complementaires) && (
+          <section className="fr-py-7w bg-dsfr-background-contrast-cumuls">
+            <FicheSolutionSolutionsComplementaires
+              fichesSolutionsComplementaires={ficheSolution.fiches_solutions_complementaires}
+            />
+          </section>
+        )}
         <section className="fr-container">
           {!!ficheSolution.credits && (
             <CreditsComponent credits={ficheSolution.credits} label="Crédits" className="fr-my-5w" />

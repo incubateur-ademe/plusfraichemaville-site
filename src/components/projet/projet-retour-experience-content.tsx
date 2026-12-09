@@ -72,17 +72,19 @@ export const RetourExperienceContent = ({ retourExperience, isModal }: RetourExp
         <SituationRetourExperienceCard
           titre="Avant le projet"
           situation={retourExperience.situation_avant}
-          className={clsx("size-full", isModal && "w-96")}
+          className={clsx("size-full")}
         />
         <SituationRetourExperienceCard
           titre="Après le projet"
           situation={retourExperience.situation_apres}
-          className={clsx("size-full", isModal && "w-96")}
+          className={clsx("size-full")}
         />
       </section>
-      <section className="fr-my-7w bg-dsfr-background-contrast-info">
-        <SolutionsRetourExperience solutions={solutions} isModal={isModal} />
-      </section>
+      {!isEmpty(solutions) && (
+        <section className="fr-my-7w bg-dsfr-background-contrast-info">
+          <SolutionsRetourExperience solutions={solutions} isModal={isModal} />
+        </section>
+      )}
       <section className="fr-container fr-my-7w">
         {!isEmpty(retourExperience.calendrier) && !isModal && (
           <div className="fr-accordions-group">
@@ -118,25 +120,26 @@ export const RetourExperienceContent = ({ retourExperience, isModal }: RetourExp
       </section>
 
       <div className="fr-container flex-1  md:pl-12">
-        {(retourExperience.partenaires || retourExperience.ressources || retourExperience.credits) && (
+        {(retourExperience.partenaires ||
+          retourExperience.ressources ||
+          retourExperience.credits ||
+          creditsImage.length > 0) && (
           <>
             <h2 className="mb-4 mt-10 text-3xl">Pour en savoir plus</h2>
             <ItemRetourExperience title="Partenaires" content={retourExperience.partenaires} level="subtitle" />
             <ItemRetourExperience title="Ressources" content={retourExperience.ressources} level="subtitle" />
             <CreditsComponent label="Crédits" credits={retourExperience.credits} className="mt-12" />
+            {creditsImage.length > 0 && (
+              <CreditsComponent label="Crédits images" credits={creditsImage.join(", ")} className="fr-mb-6w" />
+            )}
           </>
         )}
       </div>
-      <section className="fr-my-7w fr-py-7w bg-dsfr-background-contrast-info">
-        {!isModal && <ProjetRetourExperienceProjetsLies retourExperiences={linkedRetourExperiences} />}
-        {creditsImage.length > 0 && (
-          <>
-            <hr className="mt-12 pb-8" />
-            <div className="mb-4 font-bold text-dsfr-text-title-grey">Crédits images</div>
-            <div>{creditsImage.join(", ")}</div>
-          </>
-        )}
-      </section>
+      {!isModal && !isEmpty(linkedRetourExperiences) && (
+        <section className="fr-my-7w fr-py-7w bg-dsfr-background-contrast-info">
+          <ProjetRetourExperienceProjetsLies retourExperiences={linkedRetourExperiences} />
+        </section>
+      )}
     </>
   );
 };

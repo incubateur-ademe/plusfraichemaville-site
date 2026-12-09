@@ -50,11 +50,13 @@ export const SolutionsRetourExperience = ({
           </li>
         ))}
       </ul>
-      <div className="mt-12 text-center">
-        <GenericLink page="fichesSolution" className="fr-btn">
-          Voir plus de solutions
-        </GenericLink>
-      </div>
+      {!isModal && (
+        <div className="mt-12 text-center">
+          <GenericLink page="fichesSolution" className="fr-btn">
+            Voir plus de solutions
+          </GenericLink>
+        </div>
+      )}
     </div>
   );
 };
