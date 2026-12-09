@@ -11,6 +11,8 @@ import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 import { getEchellesSpatialesByFicheDiagnostic } from "@/src/helpers/ficheDiagnostic/echelle-spatiale-diagnostic";
 import { getEchellesThermiquesByFicheDiagnostic } from "@/src/helpers/ficheDiagnostic/echelle-thermique-diagnostic";
 import { useProjetsStore } from "@/src/stores/projets/provider";
+import { useUserStore } from "@/src/stores/user/provider";
+import { addFicheDiagnosticSeenAction } from "@/src/actions/userProjet/add-fiche-diagnostic-seen-action";
 import { PFMV_ROUTES } from "@/src/helpers/routes";
 import { FicheDiagnosticCardInfoRow } from "./fiche-diagnostic-card-info-row";
 import { DiagnosticBadge } from "@/src/components/fiche-diagnostic/diagnostic-badge";
@@ -22,6 +24,7 @@ type FicheDiagnosticCardProps = {
 
 export const FicheDiagnosticCard = ({ ficheDiagnostic, displayAllInfos = true }: FicheDiagnosticCardProps) => {
   const currentProjetId = useProjetsStore((state) => state.currentProjetId);
+  const userId = useUserStore((state) => state.userInfos?.id);
   const { cout_min: coutMin, cout_max: coutMax, delai_min: delaiMin, delai_max: delaiMax } = ficheDiagnostic;
 
   const delai = getDelaiTravauxFiche(TypeFiche.diagnostic, delaiMin, delaiMax);
@@ -30,6 +33,12 @@ export const FicheDiagnosticCard = ({ ficheDiagnostic, displayAllInfos = true }:
     ...getEchellesThermiquesByFicheDiagnostic(ficheDiagnostic),
     ...getEchellesSpatialesByFicheDiagnostic(ficheDiagnostic),
   ];
+
+  const onClickCard = () => {
+    if (userId && currentProjetId) {
+      void addFicheDiagnosticSeenAction(userId, currentProjetId, ficheDiagnostic.documentId);
+    }
+  };
 
   return (
     <div className="relative h-auto w-[17.5rem]">
@@ -43,6 +52,7 @@ export const FicheDiagnosticCard = ({ ficheDiagnostic, displayAllInfos = true }:
           href: currentProjetId
             ? PFMV_ROUTES.ESPACE_PROJET_FICHE_DIAGNOSTIC(currentProjetId, ficheDiagnostic.slug)
             : PFMV_ROUTES.SURCHAUFFE_URBAINE_FICHE_DIAGNOSTIC(ficheDiagnostic.slug),
+          onClick: onClickCard,
         }}
         imageComponent={
           <Image
