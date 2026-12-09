@@ -2,6 +2,7 @@ import clsx from "clsx";
 import { LienRexDiagnostic } from "@/src/lib/strapi/types/api/lien-rex-diagnostic";
 import CmsRichText from "../common/CmsRichText";
 import { FicheDiagnosticCard } from "@/src/components/fiches-diagnostic/fiche-diagnostic-card";
+import { RetourExperienceDiagEspaceProjetButton } from "@/src/components/retour-experience-diag/retour-experience-diag-espace-projet-button";
 
 type RetourExperienceDiagRealisesProps = {
   lienRexDiagnostics: LienRexDiagnostic[];
@@ -30,13 +31,14 @@ export const RetourExperienceDiagRealises = ({ lienRexDiagnostics }: RetourExper
         {liensAvecFiche.map((lienRexDiagnostic) => (
           <div
             key={lienRexDiagnostic.documentId}
-            className="flex w-80 flex-col items-center gap-6 pt-12 first:pt-0 md:box-content md:px-10 md:pt-0"
+            className="flex w-[18rem] flex-col items-center gap-6 pt-12 first:pt-0 md:box-content md:px-10 md:pt-0"
           >
             <FicheDiagnosticCard ficheDiagnostic={lienRexDiagnostic.fiche_diagnostic!} displayAllInfos={false} />
             {lienRexDiagnostic.description && <CmsRichText label={lienRexDiagnostic.description} />}
           </div>
         ))}
       </div>
+      <RetourExperienceDiagEspaceProjetButton />
     </div>
   );
 };

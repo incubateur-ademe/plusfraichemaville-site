@@ -47,7 +47,7 @@ export const FicheDiagnosticCard = ({
   };
 
   return (
-    <div className="relative h-auto w-72">
+    <div className="relative h-auto w-[17.5rem]">
       <Card
         badge={<DiagnosticBadge />}
         className="h-full"

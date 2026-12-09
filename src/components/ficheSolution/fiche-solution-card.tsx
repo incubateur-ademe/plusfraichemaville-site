@@ -39,7 +39,7 @@ export default function FicheSolutionCard({
   url = extraUrlParams ? url + "?" + extraUrlParams.map((param) => `${param.param}=${param.value}`).join("&") : url;
 
   return (
-    <div className={clsx("relative h-auto w-72", className)}>
+    <div className={clsx("relative h-auto w-[17.5rem]", className)}>
       <Card
         className="h-full"
         badge={<SolutionBadge />}
@@ -53,7 +53,7 @@ export default function FicheSolutionCard({
           <Image
             width={450}
             height={300}
-            className="!h-[7rem] w-full object-cover"
+            className="!h-[8rem] w-full object-cover"
             src={getStrapiImageUrl(ficheSolution.image_principale, STRAPI_IMAGE_KEY_SIZE.medium)}
             alt=""
             unoptimized

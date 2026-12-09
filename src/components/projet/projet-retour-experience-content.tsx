@@ -9,16 +9,15 @@ import SituationRetourExperienceCard from "../retourExperience/SituationRetourEx
 import { SolutionsRetourExperience } from "@/src/components/retourExperience/solutions-retour-experience";
 import CalendrierRetourExperienceAccordion from "../retourExperience/CalendrierRetourExperienceAccordion";
 import ItemRetourExperience from "../retourExperience/ItemRetourExperience";
-import RetourExperienceCard from "../retourExperience/RetourExperienceCard";
 import { RetourExperience } from "@/src/lib/strapi/types/api/retour-experience";
 import { isEmpty } from "@/src/helpers/listUtils";
-import { GenericLink } from "@/src/components/common/generic-links/generic-link";
 import { PublishInformation } from "@/src/components/common/publish-information";
 import { getFullUrl, PFMV_ROUTES } from "@/src/helpers/routes";
 import { SolutionBadge } from "@/src/components/ficheSolution/solution-badge";
 import EspaceProjetIncentiveComponent from "@/src/components/common/espace-projet-incentive/espace-projet-incentive-component";
 import CallOut from "@codegouvfr/react-dsfr/CallOut";
 import { CreditsComponent } from "@/src/components/common/credits-component";
+import { ProjetRetourExperienceProjetsLies } from "@/src/components/projet/projet-retour-experience-projets-lies";
 
 type RetourExperienceContentProps = {
   retourExperience: RetourExperience;
@@ -128,24 +127,8 @@ export const RetourExperienceContent = ({ retourExperience, isModal }: RetourExp
           </>
         )}
       </div>
-      <section className="fr-my-7w bg-dsfr-background-contrast-info">
-        {!!(linkedRetourExperiences && linkedRetourExperiences.length > 0 && !isModal) && (
-          <div className="fr-container fr-py-4w justify-items-center">
-            <h2 className="fr-h2">Découvrir d{"'"}autres projets réalisés</h2>
-            <ul className="my-10 flex w-full grow list-none gap-6 overflow-x-auto !p-0">
-              {retourExperience.retour_experiences?.map((rex) => (
-                <li key={rex.documentId}>
-                  <RetourExperienceCard retourExperience={rex} />
-                </li>
-              ))}
-            </ul>
-            <div className="text-center">
-              <GenericLink page="retoursExperience" className="fr-btn">
-                Voir plus de projets réalisés
-              </GenericLink>
-            </div>
-          </div>
-        )}
+      <section className="fr-my-7w fr-py-7w bg-dsfr-background-contrast-info">
+        {!isModal && <ProjetRetourExperienceProjetsLies retourExperiences={linkedRetourExperiences} />}
         {creditsImage.length > 0 && (
           <>
             <hr className="mt-12 pb-8" />

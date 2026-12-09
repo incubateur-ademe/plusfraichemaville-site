@@ -27,7 +27,7 @@ export const FicheSolutionSolutionsComplementaires = ({
         </p>
       </hgroup>
 
-      <ul className="m-0 flex w-full list-none flex-row gap-6 overflow-x-auto p-1 pb-4 [justify-content:safe_center]">
+      <ul className="m-0 flex w-full list-none flex-row gap-6 overflow-x-auto pb-4 p-1 !pl-0 [justify-content:safe_center]">
         {fichesSolutionsComplementaires.map((fs) => (
           <li key={fs.documentId} className="flex p-0">
             <FicheSolutionCard ficheSolution={fs} />
