@@ -19,7 +19,7 @@ export default function FicheSolutionTabMateriaux({ ficheSolution: ficheSolution
           {ficheAttributes.materiaux.map((mat) => (
             <li key={mat.titre}>
               <div className={"flex flex-col justify-between gap-1 md:flex-row md:gap-8"}>
-                <div className="relative hidden h-28 w-28 flex-none md:flex">
+                <div className="relative hidden min-h-28 w-28 flex-none self-stretch md:flex">
                   <Image
                     fill
                     sizes="30vw"
