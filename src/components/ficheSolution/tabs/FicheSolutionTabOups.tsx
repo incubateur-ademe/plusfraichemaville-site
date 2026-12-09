@@ -1,4 +1,4 @@
-import oupsImage from "../../../public/images/fiches-solutions/oups.svg";
+import oupsImage from "../../../../public/images/fiches-solutions/oups.svg";
 import Image from "next/image";
 import Highlight from "@codegouvfr/react-dsfr/Highlight";
 import CmsRichText from "@/src/components/common/CmsRichText";
@@ -9,8 +9,7 @@ import LinkWithoutPrefetch from "@/src/components/common/link-without-prefetch";
 export default function FicheSolutionTabOups({ ficheAttributes }: { ficheAttributes: FicheSolution }) {
   return (
     <div className="text-dsfr-text-title-grey">
-      <h2 className="mb-8 text-[1.75rem] font-bold">Oups !</h2>
-      <div className="mt-10 rounded-2xl bg-dsfr-background-action-low-blue-france p-6 md:p-0">
+      <div className="bg-dsfr-background-contrast-cumuls p-6 md:p-0">
         <div className="flex flex-row gap-6">
           <div className="ml-8 hidden w-56 rounded-xl md:flex">
             <Image src={oupsImage} alt="" width={300} height={300} />

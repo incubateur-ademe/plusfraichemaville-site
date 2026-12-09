@@ -1,8 +1,8 @@
 import CustomTabButton from "@/src/components/common/CustomTabButton";
 import FicheSolutionTabMateriaux from "@/src/components/ficheSolution/tabs/fiche-solution-tab-materiaux";
-import FicheSolutionTabMiseEnOeuvre from "@/src/components/ficheSolution/FicheSolutionTabMiseEnOeuvre";
-import FicheSolutionTabFinancements from "@/src/components/ficheSolution/FicheSolutionTabFinancements";
-import FicheSolutionTabOups from "@/src/components/ficheSolution/FicheSolutionTabOups";
+import FicheSolutionTabMiseEnOeuvre from "@/src/components/ficheSolution/tabs/fiche-solution-tab-mise-en-oeuvre";
+import FicheSolutionTabFinancements from "@/src/components/ficheSolution/tabs/fiche-solution-tab-financements";
+import FicheSolutionTabOups from "@/src/components/ficheSolution/tabs/FicheSolutionTabOups";
 import { FICHE_SOLUTION_CLIC_ONGLET } from "@/src/helpers/matomo/matomo-tags";
 import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
 

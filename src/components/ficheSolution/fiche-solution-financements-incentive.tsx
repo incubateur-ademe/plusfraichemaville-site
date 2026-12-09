@@ -1,6 +1,5 @@
 "use client";
 import { PFMV_ROUTES } from "@/src/helpers/routes";
-import Button from "@codegouvfr/react-dsfr/Button";
 import { useSession } from "next-auth/react";
 import { useProjetsStore } from "@/src/stores/projets/provider";
 import { updateFichesProjetAction } from "@/src/actions/projets/update-fiches-projet-action";
@@ -15,8 +14,10 @@ import apercuModuleAides from "../../../public/images/espace-projet-incentive/ap
 import clsx from "clsx";
 import { trackEvent } from "@/src/helpers/matomo/track-matomo";
 import { FINANCEMENT_TO_ESPACE_PROJET } from "@/src/helpers/matomo/matomo-tags";
+import Tile from "@codegouvfr/react-dsfr/Tile";
 
 export default function FicheSolutionFinancementsIncentive({ ficheId, nbAides }: { ficheId: string; nbAides: number }) {
+  console.log("nbAides", nbAides);
   const { status } = useSession();
   const currentProjetId = useProjetsStore((state) => state.currentProjetId);
   const addOrUpdateProjet = useProjetsStore((state) => state.addOrUpdateProjet);
@@ -57,38 +58,39 @@ export default function FicheSolutionFinancementsIncentive({ ficheId, nbAides }:
     }
   };
 
-  const buttonLabel = "Découvrir les aides pour mon projet";
+  const getTileTitle = () => {
+    if (status === "authenticated") {
+      return "Découvrez les aides financières mobilisables pour votre projet !";
+    }
+    if (nbAides) {
+      return (
+        `${nbAides} ${nbAides > 1 ? "aides financières correspondent" : "aide financière correspond"} ` +
+        "à cette solution ! Créez votre projet pour découvrir celles qui sont mobilisables dans votre cas."
+      );
+    }
+    return "Créez votre projet pour découvrir les aides que vous pourrez mobiliser.";
+  };
+  const tileTitle = getTileTitle();
 
   return (
     <>
-      {status === "authenticated" ? (
-        <p>Découvrez les aides financières mobilisables pour votre projet !</p>
-      ) : (
-        <>
-          {nbAides ? (
-            <>
-              <p>
-                {nbAides} {nbAides > 1 ? "aides financières correspondent" : "aide financière correspond"} à cette
-                solution !
-              </p>
-              <p className="font-bold">
-                Créez votre projet pour découvrir celles qui sont mobilisables dans votre cas.
-              </p>
-            </>
-          ) : (
-            <p className="font-bold">Créez votre projet pour découvrir les aides que vous pourrez mobiliser.</p>
-          )}
-        </>
-      )}
-      <div className="flex justify-center">
-        <Button className="mb-8" onClick={handleClick} disabled={isSubmitting}>
-          {buttonLabel}
-        </Button>
-      </div>
+      <Tile
+        orientation="horizontal"
+        enlargeLinkOrButton
+        title={tileTitle}
+        titleAs="h2"
+        detail="Découvrir les aides pour mon projet"
+        buttonProps={{ onClick: handleClick }}
+        disabled={isSubmitting}
+        imageUrl="/images/espace-projet-incentive/icons/financement.svg"
+        imageAlt=""
+        classes={{ button: "hover:!bg-dsfr-background-contrast-blue-france-hover", detail: "fr-text--md" }}
+        className={clsx("!bg-dsfr-background-contrast-info hover:!bg-dsfr-background-contrast-blue-france-hover")}
+      />
 
       <div
         className={clsx(
-          "mt-6 flex flex-col items-center gap-8 rounded-2xl bg-dsfr-background-alt-blue-france",
+          "mt-6 flex flex-col items-center gap-8 bg-dsfr-background-alt-blue-france",
           "p-6 text-dsfr-text-title-grey md:flex-row md:p-10",
         )}
       >

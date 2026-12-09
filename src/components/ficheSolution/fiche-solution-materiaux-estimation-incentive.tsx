@@ -66,7 +66,7 @@ export default function FicheSolutionMateriauxEstimationIncentive({ ficheId }: {
         detail="Estimer le budget pour mon projet"
         buttonProps={{ onClick: handleEstimerClick }}
         disabled={isSubmitting}
-        imageUrl="/images/espace-projet-incentive/icons/financement.svg"
+        imageUrl="/images/espace-projet-incentive/icons/estimation.svg"
         imageAlt=""
         classes={{button: "hover:!bg-dsfr-background-contrast-blue-france-hover"}}
         className={clsx(
