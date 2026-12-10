@@ -28296,10 +28296,14 @@ export namespace Prisma {
 
   export type CommuneAvgAggregateOutputType = {
     population: number | null
+    latitude: number | null
+    longitude: number | null
   }
 
   export type CommuneSumAggregateOutputType = {
     population: number | null
+    latitude: number | null
+    longitude: number | null
   }
 
   export type CommuneMinAggregateOutputType = {
@@ -28310,6 +28314,8 @@ export namespace Prisma {
     nom: string | null
     population: number | null
     created_at: Date | null
+    latitude: number | null
+    longitude: number | null
   }
 
   export type CommuneMaxAggregateOutputType = {
@@ -28320,6 +28326,8 @@ export namespace Prisma {
     nom: string | null
     population: number | null
     created_at: Date | null
+    latitude: number | null
+    longitude: number | null
   }
 
   export type CommuneCountAggregateOutputType = {
@@ -28330,16 +28338,22 @@ export namespace Prisma {
     nom: number
     population: number
     created_at: number
+    latitude: number
+    longitude: number
     _all: number
   }
 
 
   export type CommuneAvgAggregateInputType = {
     population?: true
+    latitude?: true
+    longitude?: true
   }
 
   export type CommuneSumAggregateInputType = {
     population?: true
+    latitude?: true
+    longitude?: true
   }
 
   export type CommuneMinAggregateInputType = {
@@ -28350,6 +28364,8 @@ export namespace Prisma {
     nom?: true
     population?: true
     created_at?: true
+    latitude?: true
+    longitude?: true
   }
 
   export type CommuneMaxAggregateInputType = {
@@ -28360,6 +28376,8 @@ export namespace Prisma {
     nom?: true
     population?: true
     created_at?: true
+    latitude?: true
+    longitude?: true
   }
 
   export type CommuneCountAggregateInputType = {
@@ -28370,6 +28388,8 @@ export namespace Prisma {
     nom?: true
     population?: true
     created_at?: true
+    latitude?: true
+    longitude?: true
     _all?: true
   }
 
@@ -28467,6 +28487,8 @@ export namespace Prisma {
     nom: string
     population: number
     created_at: Date
+    latitude: number | null
+    longitude: number | null
     _count: CommuneCountAggregateOutputType | null
     _avg: CommuneAvgAggregateOutputType | null
     _sum: CommuneSumAggregateOutputType | null
@@ -28496,6 +28518,8 @@ export namespace Prisma {
     nom?: boolean
     population?: boolean
     created_at?: boolean
+    latitude?: boolean
+    longitude?: boolean
     epci?: boolean | epciDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["commune"]>
 
@@ -28507,6 +28531,8 @@ export namespace Prisma {
     nom?: boolean
     population?: boolean
     created_at?: boolean
+    latitude?: boolean
+    longitude?: boolean
     epci?: boolean | epciDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["commune"]>
 
@@ -28518,6 +28544,8 @@ export namespace Prisma {
     nom?: boolean
     population?: boolean
     created_at?: boolean
+    latitude?: boolean
+    longitude?: boolean
     epci?: boolean | epciDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["commune"]>
 
@@ -28529,9 +28557,11 @@ export namespace Prisma {
     nom?: boolean
     population?: boolean
     created_at?: boolean
+    latitude?: boolean
+    longitude?: boolean
   }
 
-  export type communeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "insee" | "siren" | "epci_id" | "nom" | "population" | "created_at", ExtArgs["result"]["commune"]>
+  export type communeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "insee" | "siren" | "epci_id" | "nom" | "population" | "created_at" | "latitude" | "longitude", ExtArgs["result"]["commune"]>
   export type communeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     epci?: boolean | epciDefaultArgs<ExtArgs>
   }
@@ -28555,6 +28585,8 @@ export namespace Prisma {
       nom: string
       population: number
       created_at: Date
+      latitude: number | null
+      longitude: number | null
     }, ExtArgs["result"]["commune"]>
     composites: {}
   }
@@ -28986,6 +29018,8 @@ export namespace Prisma {
     readonly nom: FieldRef<"commune", 'String'>
     readonly population: FieldRef<"commune", 'Int'>
     readonly created_at: FieldRef<"commune", 'DateTime'>
+    readonly latitude: FieldRef<"commune", 'Float'>
+    readonly longitude: FieldRef<"commune", 'Float'>
   }
     
 
@@ -29741,7 +29775,9 @@ export namespace Prisma {
     epci_id: 'epci_id',
     nom: 'nom',
     population: 'population',
-    created_at: 'created_at'
+    created_at: 'created_at',
+    latitude: 'latitude',
+    longitude: 'longitude'
   };
 
   export type CommuneScalarFieldEnum = (typeof CommuneScalarFieldEnum)[keyof typeof CommuneScalarFieldEnum]
@@ -32051,6 +32087,8 @@ export namespace Prisma {
     nom?: StringFilter<"commune"> | string
     population?: IntFilter<"commune"> | number
     created_at?: DateTimeFilter<"commune"> | Date | string
+    latitude?: FloatNullableFilter<"commune"> | number | null
+    longitude?: FloatNullableFilter<"commune"> | number | null
     epci?: XOR<EpciScalarRelationFilter, epciWhereInput>
   }
 
@@ -32062,6 +32100,8 @@ export namespace Prisma {
     nom?: SortOrder
     population?: SortOrder
     created_at?: SortOrder
+    latitude?: SortOrderInput | SortOrder
+    longitude?: SortOrderInput | SortOrder
     epci?: epciOrderByWithRelationInput
     _relevance?: communeOrderByRelevanceInput
   }
@@ -32077,6 +32117,8 @@ export namespace Prisma {
     nom?: StringFilter<"commune"> | string
     population?: IntFilter<"commune"> | number
     created_at?: DateTimeFilter<"commune"> | Date | string
+    latitude?: FloatNullableFilter<"commune"> | number | null
+    longitude?: FloatNullableFilter<"commune"> | number | null
     epci?: XOR<EpciScalarRelationFilter, epciWhereInput>
   }, "id" | "insee" | "siren">
 
@@ -32088,6 +32130,8 @@ export namespace Prisma {
     nom?: SortOrder
     population?: SortOrder
     created_at?: SortOrder
+    latitude?: SortOrderInput | SortOrder
+    longitude?: SortOrderInput | SortOrder
     _count?: communeCountOrderByAggregateInput
     _avg?: communeAvgOrderByAggregateInput
     _max?: communeMaxOrderByAggregateInput
@@ -32106,6 +32150,8 @@ export namespace Prisma {
     nom?: StringWithAggregatesFilter<"commune"> | string
     population?: IntWithAggregatesFilter<"commune"> | number
     created_at?: DateTimeWithAggregatesFilter<"commune"> | Date | string
+    latitude?: FloatNullableWithAggregatesFilter<"commune"> | number | null
+    longitude?: FloatNullableWithAggregatesFilter<"commune"> | number | null
   }
 
   export type AccountCreateInput = {
@@ -33990,6 +34036,8 @@ export namespace Prisma {
     nom: string
     population: number
     created_at?: Date | string
+    latitude?: number | null
+    longitude?: number | null
     epci: epciCreateNestedOneWithoutCommunesInput
   }
 
@@ -34001,6 +34049,8 @@ export namespace Prisma {
     nom: string
     population: number
     created_at?: Date | string
+    latitude?: number | null
+    longitude?: number | null
   }
 
   export type communeUpdateInput = {
@@ -34010,6 +34060,8 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     population?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     epci?: epciUpdateOneRequiredWithoutCommunesNestedInput
   }
 
@@ -34021,6 +34073,8 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     population?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type communeCreateManyInput = {
@@ -34031,6 +34085,8 @@ export namespace Prisma {
     nom: string
     population: number
     created_at?: Date | string
+    latitude?: number | null
+    longitude?: number | null
   }
 
   export type communeUpdateManyMutationInput = {
@@ -34040,6 +34096,8 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     population?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type communeUncheckedUpdateManyInput = {
@@ -34050,6 +34108,8 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     population?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -35950,10 +36010,14 @@ export namespace Prisma {
     nom?: SortOrder
     population?: SortOrder
     created_at?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
   }
 
   export type communeAvgOrderByAggregateInput = {
     population?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
   }
 
   export type communeMaxOrderByAggregateInput = {
@@ -35964,6 +36028,8 @@ export namespace Prisma {
     nom?: SortOrder
     population?: SortOrder
     created_at?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
   }
 
   export type communeMinOrderByAggregateInput = {
@@ -35974,10 +36040,14 @@ export namespace Prisma {
     nom?: SortOrder
     population?: SortOrder
     created_at?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
   }
 
   export type communeSumOrderByAggregateInput = {
     population?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
   }
 
   export type UserCreateNestedOneWithoutAccountsInput = {
@@ -44086,6 +44156,8 @@ export namespace Prisma {
     nom: string
     population: number
     created_at?: Date | string
+    latitude?: number | null
+    longitude?: number | null
   }
 
   export type communeUncheckedCreateWithoutEpciInput = {
@@ -44095,6 +44167,8 @@ export namespace Prisma {
     nom: string
     population: number
     created_at?: Date | string
+    latitude?: number | null
+    longitude?: number | null
   }
 
   export type communeCreateOrConnectWithoutEpciInput = {
@@ -44134,6 +44208,8 @@ export namespace Prisma {
     nom?: StringFilter<"commune"> | string
     population?: IntFilter<"commune"> | number
     created_at?: DateTimeFilter<"commune"> | Date | string
+    latitude?: FloatNullableFilter<"commune"> | number | null
+    longitude?: FloatNullableFilter<"commune"> | number | null
   }
 
   export type epciCreateWithoutCommunesInput = {
@@ -45555,6 +45631,8 @@ export namespace Prisma {
     nom: string
     population: number
     created_at?: Date | string
+    latitude?: number | null
+    longitude?: number | null
   }
 
   export type communeUpdateWithoutEpciInput = {
@@ -45564,6 +45642,8 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     population?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type communeUncheckedUpdateWithoutEpciInput = {
@@ -45573,6 +45653,8 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     population?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type communeUncheckedUpdateManyWithoutEpciInput = {
@@ -45582,6 +45664,8 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     population?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
 
