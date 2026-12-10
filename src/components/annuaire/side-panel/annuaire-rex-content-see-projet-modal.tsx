@@ -22,6 +22,12 @@ export const AnnuaireRexContentSeeProjetModal = () => {
     }
   }, [currentAnnuaireRexProjet]);
 
+  // Quand on quitte la page avec la modale ouverte (ex. clic sur un lien dans la modale), onConceal n'est pas
+  // appelé : on reset le store pour ne pas rouvrir la modale au retour, avant l'initialisation du DSFR.
+  useEffect(() => {
+    return () => setCurrentAnnuaireRexProjet(null);
+  }, [setCurrentAnnuaireRexProjet]);
+
   useIsModalOpen(modal, {
     onConceal: () => setCurrentAnnuaireRexProjet(null),
   });

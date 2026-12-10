@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { TypeSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import Tag from "@codegouvfr/react-dsfr/Tag";
 
 export type TypeFicheSolutionExample = { slug: string; title: string };
 
@@ -13,6 +14,7 @@ export type TypeFicheSolution = {
   cardImage: string;
   icon: (_?: string) => ReactNode;
   coloredIcon: (_?: string) => ReactNode;
+  tag: ReactNode;
   exampleCards: TypeFicheSolutionExample[];
   textButton: string;
   searchKeywords?: string;
@@ -37,6 +39,15 @@ export const TYPE_SOLUTION_VERTE: TypeFicheSolution = {
   ],
   textButton: "Voir les solutions vertes",
   searchKeywords: "végétalisation renaturation",
+  tag: (
+    <Tag
+      small
+      iconId="fr-icon-leaf-fill"
+      className="bg-dsfr-background-alt-green-emeraude text-dsfr-text-title-grey before:text-dsfr-leaf-green-solution"
+    >
+      Solution verte
+    </Tag>
+  ),
 };
 
 export const TYPE_SOLUTION_BLEUE: TypeFicheSolution = {
@@ -57,6 +68,15 @@ export const TYPE_SOLUTION_BLEUE: TypeFicheSolution = {
     { title: "Jeux d'eau", slug: "jeux-eau" },
   ],
   textButton: "Voir les solutions bleues",
+  tag: (
+    <Tag
+      small
+      iconId="fr-icon-leaf-fill"
+      className="bg-dsfr-background-alt-blue-cumulus text-dsfr-text-title-grey before:text-dsfr-background-flat-info"
+    >
+      Solution bleue
+    </Tag>
+  ),
 };
 
 export const TYPE_SOLUTION_GRISE: TypeFicheSolution = {
@@ -77,6 +97,15 @@ export const TYPE_SOLUTION_GRISE: TypeFicheSolution = {
     { title: "Structure d'ombrage", slug: "structure-ombrage" },
   ],
   textButton: "Voir les solutions grises",
+  tag: (
+    <Tag
+      small
+      iconId="fr-icon-leaf-fill"
+      className="bg-dsfr-background-alt-grey text-dsfr-text-title-grey before:text-dsfr-border-contrast-grey"
+    >
+      Solution grise
+    </Tag>
+  ),
 };
 
 export const TYPE_SOLUTION_DOUCE: TypeFicheSolution = {
@@ -96,6 +125,16 @@ export const TYPE_SOLUTION_DOUCE: TypeFicheSolution = {
     { title: "Comportements collectifs face à la chaleur", slug: "comportements-collectifs" },
   ],
   textButton: "Voir les solutions douces",
+  tag: (
+    <Tag
+      small
+      iconId="fr-icon-leaf-fill"
+      className="bg-dsfr-background-alt-brown-cafe-creme text-dsfr-text-title-grey
+      before:text-dsfr-border-action-low-brown-cafe-creme"
+    >
+      Solution douce
+    </Tag>
+  ),
 };
 
 export const ALL_TYPES_SOLUTION: TypeFicheSolution[] = [

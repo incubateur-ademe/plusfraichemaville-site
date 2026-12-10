@@ -25,7 +25,7 @@ export const AllSolutionsBoard = () => {
 
 export const HomeSolutionExplanationCard = ({ typeSolution }: { typeSolution: TypeFicheSolution }) => {
   return (
-    <div className="flex w-72 flex-col items-center rounded-2xl bg-dsfr-background-default-grey">
+    <div className="flex w-[17.5rem] flex-col items-center rounded-2xl bg-dsfr-background-default-grey">
       <div className="flex h-40 w-full">
         <Image
           width={450}

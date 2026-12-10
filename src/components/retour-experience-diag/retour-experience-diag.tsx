@@ -2,19 +2,21 @@ import { getStrapiImageUrl, STRAPI_IMAGE_KEY_SIZE } from "@/src/lib/strapi/strap
 import { RetourExperienceDiagnostic } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
 import { ImageLoader } from "../common/image-loader";
 import CmsRichText from "../common/CmsRichText";
+import { CreditsComponent } from "../common/credits-component";
 import { RetourExperienceDiagInformations } from "./retour-experience-diag-informations";
 import { RetourExperienceDiagContacts } from "./retour-experience-diag-contacts";
+import { RetourExperienceDiagContactsIncentive } from "./retour-experience-diag-contacts-incentive";
 import CustomDSFRQuote from "../common/CustomDSFRQuote";
-import { RetourExperienceDiagCombinaison } from "./retour-experience-diag-combinaison";
 import { RetourExperienceDiagPdf } from "./retour-experience-diag-pdf";
 import { RetourExperienceDiagPrincipauxResultats } from "./retour-experience-diag-principaux-resultats";
 import { PropsWithChildren } from "react";
 import clsx from "clsx";
-import { Separator } from "@/src/components/common/separator";
-import Button from "@codegouvfr/react-dsfr/Button";
 import { getFullUrl, PFMV_ROUTES } from "@/src/helpers/routes";
 import { isEmpty } from "@/src/helpers/listUtils";
 import { PublishInformation } from "@/src/components/common/publish-information";
+import { DiagnosticBadge } from "../fiche-diagnostic/diagnostic-badge";
+import { RetourExperienceDiagRealises } from "@/src/components/retour-experience-diag/retour-experience-diag-realises";
+import CallOut from "@codegouvfr/react-dsfr/CallOut";
 
 type RetourExperienceDiagProps = {
   rex: RetourExperienceDiagnostic;
@@ -23,7 +25,6 @@ type RetourExperienceDiagProps = {
 
 export const RetourExperienceDiag = ({ rex, showContacts }: RetourExperienceDiagProps) => {
   const {
-    lieu,
     titre,
     description,
     citations,
@@ -42,85 +43,78 @@ export const RetourExperienceDiag = ({ rex, showContacts }: RetourExperienceDiag
   return (
     <div>
       <link rel="canonical" href={getFullUrl(PFMV_ROUTES.RETOUR_EXPERIENCE_DIAGNOSTIC(slug))} />
-      <div className="relative">
+      <div className="fr-container fr-mb-4w">
         <ImageLoader
           width={1920}
           height={415}
-          className="block max-h-40 min-h-96 w-full object-cover md:max-h-96"
+          className="max-h-[22rem] border-2 border-solid border-dsfr-yellow-moutarde-diagnostic object-cover"
           src={getStrapiImageUrl(rex.image_principale, STRAPI_IMAGE_KEY_SIZE.large)}
           alt=""
           unoptimized
         />
-        <div className="fr-container absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-2 text-white">
-          <RetourExperienceDiagLabel>
-            <i className="ri-map-pin-line mr-2 before:!mb-1 before:!size-4"></i>
-            {lieu}
-          </RetourExperienceDiagLabel>
-          <RetourExperienceDiagLabel>Diagnostics réalisés</RetourExperienceDiagLabel>
+      </div>
+      <section className="fr-container fr-mb-7w">
+        <div className="mb-4 flex items-center gap-2 text-sm uppercase">
+          <DiagnosticBadge className="mb-0" />
+          <span className="text-dsfr-text-mention-grey">réalisé par une collectivité</span>
         </div>
-      </div>
-      <div className="fr-container flex flex-col gap-24 pt-6 lg:flex-row">
-        <section className="w-full lg:w-72">
-          <RetourExperienceDiagInformations rex={rex} />
-          {showContacts && <RetourExperienceDiagContacts contacts={contacts} />}
-          <RetourExperienceDiagPdf pdf={rex.guide_pdf?.url} />
-          {!showContacts && (
-            <>
-              <Separator className="my-6" />
-              <div className={clsx("rounded-lg bg-dsfr-background-alt-blue-france p-4")}>
-                <div>
-                  Rendez-vous sur l’espace projet pour avoir le contact de la collectivité et des prestataires de ce
-                  diagnostic
-                </div>
-                <Button
-                  linkProps={{ href: PFMV_ROUTES.ESPACE_PROJET }}
-                  className="mt-4 text-center"
-                  priority="secondary"
-                >
-                  {"Démarrer sur l'espace projet !"}
-                </Button>
-              </div>
-            </>
+        <h1 className="fr-h1 mb-3">{titre}</h1>
+        <PublishInformation updatedAt={updatedAt} />
+        <CmsRichText label={description} className="fr-mt-2w fr-text--lg" />
+      </section>
+      <section className="fr-container fr-my-7w">
+        <RetourExperienceDiagInformations rex={rex} />
+        <div className={clsx("fr-mt-7w", !isEmpty(citations) && "grid gap-6 md:grid-cols-2")}>
+          <div>
+            <h2 className="fr-h2">Besoin</h2>
+            <CmsRichText label={besoin} />
+          </div>
+          {citations && citations.length > 0 && (
+            <CustomDSFRQuote key={citations[0].auteur} citation={citations[0]} className="mb-11" />
           )}
+        </div>
+      </section>
+      {lien_rex_diagnostics?.some((lien) => !!lien.fiche_diagnostic) && (
+        <section className="fr-p-7w bg-dsfr-background-alt-yellow-tournesol">
+          <RetourExperienceDiagRealises lienRexDiagnostics={lien_rex_diagnostics} />
         </section>
-        <section>
-          <h1 className={"!mb-3 text-3xl md:text-[2.5rem] md:leading-[3rem]"}>{titre}</h1>
-          <PublishInformation updatedAt={updatedAt} />
-          <CmsRichText label={description} className={"mb-9 mt-6 [&_p]:text-xl [&_p]:leading-8"} />
-          {citations &&
-            citations.length > 0 &&
-            citations.map((citation) => (
-              <CustomDSFRQuote key={citation.auteur} citation={citation} className="mb-11" />
-            ))}
-          <h2 className="mb-4 mt-20">Besoin</h2>
-          <CmsRichText label={besoin} className="mb-20" />
-          {!isEmpty(lien_rex_diagnostics) && (
-            <>
-              <h2 className="mb-8">Combinaison de méthodes de diagnostic utilisées</h2>
-              <RetourExperienceDiagCombinaison lienRexDiagnostics={lien_rex_diagnostics} />
-            </>
-          )}
-          <RetourExperienceDiagPrincipauxResultats content={resultats} images={resultats_images} />
-          {!!points_vigilance && (
-            <>
-              <h2 className="mb-4">Points de vigilance</h2>
-              <CmsRichText label={points_vigilance} className="mb-20" />
-            </>
-          )}
-          {!!apres && (
-            <>
-              <h2 className="mb-4">Et après ?</h2>
-              <CmsRichText label={apres} className="mb-20" />
-            </>
-          )}
-          {!!credits && (
-            <>
-              <h2 className="mb-4">Crédits</h2>
-              <CmsRichText label={credits} />
-            </>
-          )}
-        </section>
-      </div>
+      )}
+      <section className="fr-container fr-py-7w flex flex-col items-start gap-12 md:flex-row">
+        <RetourExperienceDiagPdf pdf={rex.guide_pdf?.url} classname="basis-[60%] max-w-[41rem]" />
+        {showContacts ? (
+          <RetourExperienceDiagContacts contacts={contacts} />
+        ) : (
+          <RetourExperienceDiagContactsIncentive />
+        )}
+      </section>
+      <section className="fr-container fr-py-4w">
+        <RetourExperienceDiagPrincipauxResultats content={resultats} images={resultats_images} />
+        {!!points_vigilance && (
+          <CallOut
+            id="points-de-vigilance"
+            title="Points de vigilance"
+            iconId="ri-alert-line"
+            titleAs="h2"
+            className="fr-my-6w"
+            classes={{
+              title: "fr-h4",
+              text: "ml-4",
+              root: "before:text-dsfr-border-default-blue-cumulus bg-dsfr-beige-galet",
+            }}
+            colorVariant="blue-cumulus"
+            bodyAs="div"
+          >
+            <CmsRichText label={points_vigilance} />
+          </CallOut>
+        )}
+        {!!apres && (
+          <>
+            <h2 className="fr-h2">Et après ?</h2>
+            <CmsRichText label={apres} className="fr-mb-6w" />
+          </>
+        )}
+        {!!credits && <CreditsComponent label="Crédits" credits={credits} />}
+      </section>
     </div>
   );
 };

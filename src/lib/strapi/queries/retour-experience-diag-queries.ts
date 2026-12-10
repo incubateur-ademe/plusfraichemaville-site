@@ -94,6 +94,11 @@ const GET_RETOUR_EXPERIENCE_DIAG_COMPLETE_DATA = (strapiFilter: StrapiFilter) =>
           titre
           nom_scientifique
           echelle_thermique
+          echelle_spatiale
+          delai_min
+          delai_max
+          cout_min
+          cout_max
           slug
           image_icone {
             ...ImageInfo

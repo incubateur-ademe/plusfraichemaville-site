@@ -12,8 +12,6 @@ export default function FicheSolutionTabFinancements({
 }) {
   return (
     <div className="text-dsfr-text-title-grey">
-      <h2 className="mb-8 text-[1.75rem] font-bold">Financements</h2>
-
       <div className="mb-10">
         <Suspense fallback={<FicheSolutionFinancementsIncentive ficheId={ficheId} nbAides={0} />}>
           <FicheSolutionNbAidesLoader ficheId={ficheId} ficheAttributes={ficheAttributes} />
