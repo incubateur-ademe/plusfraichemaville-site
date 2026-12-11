@@ -50,7 +50,7 @@ export const FicheDiagnosticChoixWithFilters = ({
             options={ECHELLE_THERMIQUE_OPTIONS}
             isSelected={isSelected("echelleThermique")}
             onToggle={toggle("echelleThermique")}
-            className="!w-56"
+            className="!w-64"
           />
           <CheckboxFilterDropdown
             label="Durée du diagnostic"

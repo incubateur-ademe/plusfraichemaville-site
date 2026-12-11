@@ -23,19 +23,26 @@ export const CheckboxFilterDropdown = ({
   onToggle,
   className,
   contentClassName,
-}: CheckboxFilterDropdownProps) => (
-  <FilterDropdown label={label} iconId={iconId} className={className}>
-    <Checkbox
-      className={contentClassName}
-      classes={{ root: "!mb-0", inputGroup: "hover:bg-dsfr-background-default-grey-hover" }}
-      options={options.map((option) => ({
-        label: option.label,
-        nativeInputProps: {
-          value: option.value,
-          onChange: () => onToggle(option.value),
-          checked: isSelected(option.value),
-        },
-      }))}
-    />
-  </FilterDropdown>
-);
+}: CheckboxFilterDropdownProps) => {
+  const selectedCount = options.filter((option) => isSelected(option.value)).length;
+  return (
+    <FilterDropdown
+      label={selectedCount > 0 ? `${label} (${selectedCount})` : label}
+      iconId={iconId}
+      className={className}
+    >
+      <Checkbox
+        className={contentClassName}
+        classes={{ root: "!mb-0", inputGroup: "hover:bg-dsfr-background-default-grey-hover" }}
+        options={options.map((option) => ({
+          label: option.label,
+          nativeInputProps: {
+            value: option.value,
+            onChange: () => onToggle(option.value),
+            checked: isSelected(option.value),
+          },
+        }))}
+      />
+    </FilterDropdown>
+  );
+};
