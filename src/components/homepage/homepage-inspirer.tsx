@@ -1,6 +1,6 @@
 import { PFMV_ROUTES } from "@/src/helpers/routes";
 import Button from "@codegouvfr/react-dsfr/Button";
-import RetourExperienceCard, { RexInHome } from "@/src/components/retourExperience/RetourExperienceCard";
+import RetourExperienceCard, { RexInHome } from "@/src/components/retourExperience/retour-experience-card";
 
 export const HomepageInspirer = () => {
   const rexInHome = [

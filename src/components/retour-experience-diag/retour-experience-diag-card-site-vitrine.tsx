@@ -23,7 +23,6 @@ export const RetourExperienceDiagCardSiteVitrine = ({ rex, className }: RetourEx
       enlargeLink
       title={titre}
       titleAs="h2"
-      // desc={titre || undefined}
       linkProps={{ href: PFMV_ROUTES.RETOUR_EXPERIENCE_DIAGNOSTIC(slug) }}
       start={
         <Tag small iconId="ri-map-pin-2-fill" className="before:mb-1">

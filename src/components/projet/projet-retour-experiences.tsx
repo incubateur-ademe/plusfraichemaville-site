@@ -1,5 +1,5 @@
 import RegionFilter from "@/src/components/filters/RegionFilter";
-import RetourExperienceCard from "@/src/components/retourExperience/RetourExperienceCard";
+import RetourExperienceCard from "@/src/components/retourExperience/retour-experience-card";
 import { getRetoursExperiences } from "@/src/lib/strapi/queries/retoursExperienceQueries";
 import TypeEspaceFilter from "../filters/type-espace-filter-component";
 import { getFullUrl, PFMV_ROUTES } from "@/src/helpers/routes";

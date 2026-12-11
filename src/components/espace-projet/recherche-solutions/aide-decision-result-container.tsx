@@ -2,7 +2,7 @@
 import FicheSolutionCard from "@/src/components/ficheSolution/fiche-solution-card";
 import AideDecisionSortFilter from "@/src/components/filters/AideDecisionSortFilter";
 import { getAideDecisionSortFieldFromCode } from "@/src/helpers/aideDecisionSortFilter";
-import RetourExperienceCard from "@/src/components/retourExperience/RetourExperienceCard";
+import RetourExperienceCard from "@/src/components/retourExperience/retour-experience-card";
 import { notEmpty } from "@/src/helpers/listUtils";
 import { AideDecisionEtape } from "@/src/lib/strapi/types/api/aide-decision-etape";
 import { AideDecisionEtapeHistory } from "@/src/lib/strapi/queries/commonStrapiFilters";

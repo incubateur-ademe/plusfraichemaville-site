@@ -38,7 +38,7 @@ export default function RetourExperienceCard({
 
   return (
     <Card
-      className={clsx("h-full w-[17.625rem]", className)}
+      className={clsx("h-full w-[17.5rem]", className)}
       badge={<SolutionBadge />}
       title={retourExperience.titre}
       titleAs={titleHeadingLevel}
@@ -55,7 +55,7 @@ export default function RetourExperienceCard({
           Climat futur : {getClimatLabelFromCode(retourExperience.climat_futur)}
         </>
       }
-      endDetail="En savoir plus sur le projet"
+      endDetail="Lire le retour d'expérience"
       imageComponent={
         <Image
           src={imageUrl}
