@@ -40,7 +40,8 @@ export const FilterDropdown = ({ label, iconId, children, className }: FilterDro
           </>
         }
       >
-        {children}
+        {/* DSFR removes the accordion content padding on mobile */}
+        <div className="px-4 md:px-0">{children}</div>
       </Accordion>
     </div>
   );
