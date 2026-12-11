@@ -110,6 +110,9 @@ export const getFullUrl = (route: string): string => `${process.env.NEXT_PUBLIC_
 export const GET_AIDES_TERRITOIRES_BY_AIDE_ID_URL = (aideId: number) =>
   `/api/get-aides-territoires-aide-by-aide-id?aideId=${aideId}`;
 
+export const GET_AIDES_TERRITOIRES_BY_AIDE_TERRITOIRE_ID_URL = (aideTerritoireId: number) =>
+  `/api/get-aides-territoires-aide-by-aide-territoire-id?aideTerritoireId=${aideTerritoireId}`;
+
 export const SEARCH_AIDE_FOR_PROJET_URL = (
   projetId: number,
   ficheSolutionIds?: string[],
