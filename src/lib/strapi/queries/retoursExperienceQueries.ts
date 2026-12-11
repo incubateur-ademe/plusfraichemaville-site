@@ -90,6 +90,8 @@ const GET_RETOUR_EXPERIENCE_CARD_DATA = (
 ) => ` ${STRAPI_IMAGE_FRAGMENT} ${RETOUR_EXPERIENCE_CARD_INFO_FRAGMENT} query {
     retourExperiences ${strapiFilter.wholeFilterString()} {
       ...RetourExperienceCardInfo
+      temporalite
+      cout_euro
     }
 }`;
 

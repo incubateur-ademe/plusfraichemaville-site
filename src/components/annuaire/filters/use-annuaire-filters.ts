@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BUDGET_RANGES, BudgetRangeKey } from "../helpers";
+import { BUDGET_RANGES, BudgetRangeKey } from "@/src/helpers/budget-ranges";
 import { CustomMarker, CustomMarkerType, ZoomLevelKey } from "../types";
 import { TypeEspaceCode } from "@/src/helpers/type-espace-filter";
 import { LatLngTuple } from "@/src/types/global";
