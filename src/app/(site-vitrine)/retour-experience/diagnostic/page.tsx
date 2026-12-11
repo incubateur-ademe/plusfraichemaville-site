@@ -15,8 +15,8 @@ export default async function SurchauffeUrbaineListeRetourExperiencePage() {
       <div className=" text-lg">
         Découvrez les retours d’expérience des collectivités qui ont réalisé des diagnostics
       </div>
-      <div className="mt-12 px-4">
-        <ul className="flex grow list-none flex-wrap justify-center gap-6 p-0 md:justify-normal">
+      <div className="mt-12">
+        <ul className="flex grow list-none flex-wrap justify-center gap-6 p-0 md:justify-normal !pl-0">
           {allRetoursExperiences.map((retourExperience) => (
             <li key={retourExperience.documentId} className="flex">
               <RetourExperienceDiagCard rex={retourExperience} className="w-80" flatStyle={false} />

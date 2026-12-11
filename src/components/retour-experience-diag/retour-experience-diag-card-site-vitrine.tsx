@@ -18,7 +18,7 @@ export const RetourExperienceDiagCardSiteVitrine = ({ rex, className }: RetourEx
 
   return (
     <Card
-      className={clsx("w-[19rem]", className)}
+      className={clsx("w-[17.5rem]", className)}
       size="small"
       enlargeLink
       title={titre}
