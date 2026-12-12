@@ -19,7 +19,7 @@ export default function AideDecisionIncentiveBanner({ className }: { className?:
   return (
     <div
       className={clsx(
-        "rounded-2xl bg-dsfr-background-contrast-info py-6",
+        "bg-dsfr-background-contrast-info py-6",
         "flex gap-4 md:flex-row md:gap-16 ",
         className,
       )}

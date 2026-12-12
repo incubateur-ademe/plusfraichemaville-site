@@ -8,14 +8,10 @@ import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
 import { AideDecisionContainer } from "@/src/components/espace-projet/recherche-solutions/aide-decision-container";
 import { PFMV_ROUTES } from "@/src/helpers/routes";
 import { useEffect } from "react";
+import { FicheSolutionSearchParams } from "@/src/components/ficheSolution/filters/fiche-solution-filters-helpers";
 
 type RechercheSolutionsProps = {
-  searchParams: {
-    espaceFilter: string | undefined;
-    typeSolutionFilter: string | undefined;
-    baisseTemperatureFilter: string | undefined;
-    defaultTab?: SolutionTabIdType;
-  };
+  searchParams: FicheSolutionSearchParams & { defaultTab?: SolutionTabIdType };
   allFichesSolutions: FicheSolution[];
 };
 
