@@ -34,7 +34,7 @@ export const RetourExperienceDiagCardEspaceProjet = ({
           width={462}
           height={267}
           className="h-full w-full rounded-t-2xl object-cover"
-          src={getStrapiImageUrl(image_principale, STRAPI_IMAGE_KEY_SIZE.small)}
+          src={getStrapiImageUrl(image_principale, STRAPI_IMAGE_KEY_SIZE.medium)}
           alt=""
           unoptimized
         />

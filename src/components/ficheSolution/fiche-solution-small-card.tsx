@@ -31,7 +31,7 @@ export function FicheSolutionSmallCard({
         <Image
           width={450}
           height={300}
-          src={getStrapiImageUrl(ficheSolution.image_principale, STRAPI_IMAGE_KEY_SIZE.small)}
+          src={getStrapiImageUrl(ficheSolution.image_principale, STRAPI_IMAGE_KEY_SIZE.medium)}
           alt=""
           className={"h-full w-full rounded-t-2xl object-cover"}
           unoptimized

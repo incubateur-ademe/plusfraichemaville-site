@@ -54,7 +54,7 @@ export default function FicheSolutionCard({
             width={450}
             height={300}
             className="!h-[8rem] w-full object-cover"
-            src={getStrapiImageUrl(ficheSolution.image_principale, STRAPI_IMAGE_KEY_SIZE.small)}
+            src={getStrapiImageUrl(ficheSolution.image_principale, STRAPI_IMAGE_KEY_SIZE.medium)}
             alt=""
             unoptimized
           />
