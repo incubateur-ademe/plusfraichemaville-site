@@ -23,7 +23,7 @@ export default async function SurchauffeUrbaineListeRetourExperiencePage() {
             </li>
           ))}
         </ul>
-        <div className="mb-4 mt-10 max-w-[38rem] text-lg font-bold">
+        <div className="mb-4 mt-10 text-lg font-bold">
           Rendez-vous sur l’espace projet pour avoir le contact des collectivités et des prestataires de ces diagnostics
         </div>
         <EspaceProjetIncentiveComponent

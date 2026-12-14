@@ -59,7 +59,7 @@ export default function FicheSolutionFinancementsIncentive({ ficheId, nbAides }:
 
   const getTileTitle = () => {
     if (status === "authenticated") {
-      return "Découvrez les aides financières mobilisables pour votre projet !";
+      return "Plusieurs aides financières correspondent à cette solution";
     }
     if (nbAides) {
       return (

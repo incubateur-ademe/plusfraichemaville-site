@@ -15,7 +15,7 @@ export default function CalendrierRetourExperienceAccordion({
       key={index}
       label={
         <div className="flex">
-          <div className="w-32 flex-none">{etape.date}</div>
+          <div className="w-44 flex-none">{etape.date}</div>
           <div className="flex-1">{etape.titre}</div>
         </div>
       }
