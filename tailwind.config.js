@@ -87,6 +87,7 @@ module.exports = {
       "coeff-rafraichissement-urbain": "var(--background-active-blue-france)",
       "dsfr-beige-galet": "var(--background-alt-beige-gris-galet)",
       "dsfr-background-contrast-cumuls": "var(--background-contrast-blue-cumulus)",
+      "dsfr-background-contrast-cumulus-hover": "var(--background-contrast-blue-cumulus-hover)",
       "dsfr-artwork-minor-blue-cumulus": "var(--artwork-minor-blue-cumulus)",
       "dsfr-border-default-blue-cumulus": "var(--border-default-blue-cumulus)",
       "dsfr-border-action-low-blue-cumulus": "var(--border-action-low-blue-cumulus)",

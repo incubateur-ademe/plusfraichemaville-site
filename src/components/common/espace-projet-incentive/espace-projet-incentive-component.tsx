@@ -39,7 +39,8 @@ export default function EspaceProjetIncentiveComponent({
       imageUrl={imagePath}
       imageAlt=""
       className={clsx(
-        "!bg-dsfr-background-contrast-info hover:!bg-dsfr-background-contrast-blue-france-hover",
+        "!bg-dsfr-background-contrast-cumuls hover:!bg-dsfr-background-contrast-cumulus-hover",
+        "[&_a:active]:!bg-dsfr-background-contrast-cumulus-hover",
         className,
       )}
     />

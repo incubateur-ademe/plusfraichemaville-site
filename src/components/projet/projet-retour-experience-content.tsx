@@ -81,27 +81,32 @@ export const RetourExperienceContent = ({ retourExperience, isModal }: RetourExp
         />
       </section>
       {!isEmpty(solutions) && (
-        <section className="fr-my-7w bg-dsfr-background-contrast-info">
+        <section className="fr-my-7w bg-dsfr-background-contrast-cumuls">
           <SolutionsRetourExperience solutions={solutions} isModal={isModal} />
         </section>
       )}
       <section className="fr-container fr-my-7w">
         {!isEmpty(retourExperience.calendrier) && !isModal && (
           <div className="fr-accordions-group">
-            <h2 className="mb-6 mt-10 text-3xl">Calendrier</h2>
+            <h2 className="fr-h2 mt-10">Calendrier</h2>
             <CalendrierRetourExperienceAccordion etapes={retourExperience.calendrier} />
           </div>
         )}
-        <ItemRetourExperience title="Budget et financements" content={retourExperience.financement} level="title" />
-        {retourExperience.financement && (
-          <EspaceProjetIncentiveComponent
-            message="Découvrez tous les financements pour votre projet en vous inscrivant."
-            description="Rendez-vous sur votre espace projet"
-            className="max-w-2xl md:my-6"
-            imagePath="/images/espace-projet-incentive/icons/financement.svg"
-            small
-          />
-        )}
+        <section className="fr-container fr-my-7w">
+          <h2 className="fr-h2 mt-10">Budget et financements</h2>
+          <div className="grid items-start gap-10 lg:grid-cols-7">
+            <CmsRichText label={retourExperience.financement} className="lg:col-span-4 lg:last:col-span-7" />
+            {retourExperience.financement && (
+              <EspaceProjetIncentiveComponent
+                message="Découvrez tous les financements pour votre projet en vous inscrivant."
+                description="Rendez-vous sur votre espace projet"
+                className="max-w-2xl lg:col-span-3 lg:first:col-span-7"
+                imagePath="/images/espace-projet-incentive/icons/financement.svg"
+                small
+              />
+            )}
+          </div>
+        </section>
         <CallOut
           title="Difficultés rencontrées"
           iconId="fr-icon-info-line"
@@ -136,7 +141,7 @@ export const RetourExperienceContent = ({ retourExperience, isModal }: RetourExp
         )}
       </div>
       {!isModal && !isEmpty(linkedRetourExperiences) && (
-        <section className="fr-my-7w fr-py-7w bg-dsfr-background-contrast-info">
+        <section className="fr-my-7w fr-py-7w bg-dsfr-background-contrast-cumuls">
           <ProjetRetourExperienceProjetsLies retourExperiences={linkedRetourExperiences} />
         </section>
       )}
