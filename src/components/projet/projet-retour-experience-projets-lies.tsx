@@ -1,4 +1,4 @@
-import RetourExperienceCard from "@/src/components/retourExperience/RetourExperienceCard";
+import RetourExperienceCard from "@/src/components/retourExperience/retour-experience-card";
 import { GenericLink } from "@/src/components/common/generic-links/generic-link";
 import { RetourExperience } from "@/src/lib/strapi/types/api/retour-experience";
 import { isEmpty } from "@/src/helpers/listUtils";

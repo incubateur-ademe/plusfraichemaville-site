@@ -18,12 +18,11 @@ export const RetourExperienceDiagCardSiteVitrine = ({ rex, className }: RetourEx
 
   return (
     <Card
-      className={clsx("w-[19rem]", className)}
+      className={clsx("w-[17.5rem]", className)}
       size="small"
       enlargeLink
       title={titre}
       titleAs="h2"
-      // desc={titre || undefined}
       linkProps={{ href: PFMV_ROUTES.RETOUR_EXPERIENCE_DIAGNOSTIC(slug) }}
       start={
         <Tag small iconId="ri-map-pin-2-fill" className="before:mb-1">

@@ -2,7 +2,7 @@
 import { SearchResult } from "@/src/components/recherche/recherche-types";
 import { FicheDiagnosticCard } from "@/src/components/fiches-diagnostic/fiche-diagnostic-card";
 import FicheSolutionCard from "@/src/components/ficheSolution/fiche-solution-card";
-import RetourExperienceCard from "@/src/components/retourExperience/RetourExperienceCard";
+import RetourExperienceCard from "@/src/components/retourExperience/retour-experience-card";
 import Tabs from "@codegouvfr/react-dsfr/Tabs";
 import { RetourExperienceDiagCard } from "@/src/components/retour-experience-diag/retour-experience-diag-card";
 import { WebinaireCard } from "@/src/components/webinaires/webinaire-card";
