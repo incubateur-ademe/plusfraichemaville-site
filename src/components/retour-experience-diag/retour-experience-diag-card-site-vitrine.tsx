@@ -32,7 +32,7 @@ export const RetourExperienceDiagCardSiteVitrine = ({ rex, className }: RetourEx
       endDetail="Lire le retour d’expérience"
       imageComponent={
         <Image
-          src={getStrapiImageUrl(image_principale, STRAPI_IMAGE_KEY_SIZE.medium)}
+          src={getStrapiImageUrl(image_principale, STRAPI_IMAGE_KEY_SIZE.small)}
           alt=""
           width={462}
           height={267}

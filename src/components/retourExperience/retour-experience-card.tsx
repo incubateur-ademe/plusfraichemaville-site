@@ -34,7 +34,7 @@ export default function RetourExperienceCard({
   const imageUrl =
     typeof retourExperience.image_principale === "string"
       ? retourExperience.image_principale
-      : getStrapiImageUrl(retourExperience.image_principale, STRAPI_IMAGE_KEY_SIZE.medium);
+      : getStrapiImageUrl(retourExperience.image_principale, STRAPI_IMAGE_KEY_SIZE.small);
 
   return (
     <Card
