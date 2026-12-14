@@ -87,7 +87,7 @@ export const RetourExperienceDiag = ({ rex, showContacts }: RetourExperienceDiag
           <RetourExperienceDiagContactsIncentive />
         )}
       </section>
-      <section className="fr-container fr-py-4w">
+      <section className="fr-container fr-pb-4w">
         <RetourExperienceDiagPrincipauxResultats content={resultats} images={resultats_images} />
         {!!points_vigilance && (
           <CallOut
