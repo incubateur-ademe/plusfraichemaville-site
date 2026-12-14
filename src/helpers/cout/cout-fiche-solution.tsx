@@ -10,7 +10,7 @@ type CoutFicheSolution = {
   icons: (_: IconColorsType) => ReactNode;
 };
 
-const COUT_CHEAP: CoutFicheSolution = {
+export const COUT_CHEAP: CoutFicheSolution = {
   coutMax: (typeFiche) => (typeFiche === TypeFiche.solution ? 400 : 5000),
   shortLabel: "Peu coûteux",
   icons: ({ highlightClass, fadedClass }) => (
@@ -22,7 +22,7 @@ const COUT_CHEAP: CoutFicheSolution = {
   ),
 };
 
-const COUT_AVERAGE: CoutFicheSolution = {
+export const COUT_AVERAGE: CoutFicheSolution = {
   coutMax: (typeFiche) => (typeFiche === TypeFiche.solution ? 1000 : 15000),
   shortLabel: "Peu coûteux",
   icons: ({ highlightClass, fadedClass }) => (
@@ -34,7 +34,7 @@ const COUT_AVERAGE: CoutFicheSolution = {
   ),
 };
 
-const COUT_EXPENSIVE: CoutFicheSolution = {
+export const COUT_EXPENSIVE: CoutFicheSolution = {
   coutMax: (_) => Number.MAX_SAFE_INTEGER,
   shortLabel: "Coûteux",
   icons: ({ highlightClass }) => (

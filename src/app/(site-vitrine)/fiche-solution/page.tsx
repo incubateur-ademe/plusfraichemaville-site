@@ -4,7 +4,6 @@ import { Metadata } from "next";
 import { computeMetadata } from "@/src/helpers/metadata/helpers";
 import { getAllFichesSolutions } from "@/src/lib/strapi/queries/fichesSolutionsQueries";
 import AideDecisionIncentiveBanner from "@/src/components/common/espace-projet-incentive/aide-decision-incentive-banner";
-import EspaceProjetIncentiveComponent from "@/src/components/common/espace-projet-incentive/espace-projet-incentive-component";
 
 export const metadata: Metadata = computeMetadata(
   "Trouvez les solutions les plus adaptées à votre espace à rafraîchir",

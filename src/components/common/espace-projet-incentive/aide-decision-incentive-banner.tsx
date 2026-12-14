@@ -17,13 +17,7 @@ export default function AideDecisionIncentiveBanner({ className }: { className?:
   });
 
   return (
-    <div
-      className={clsx(
-        "bg-dsfr-background-contrast-info py-6",
-        "flex gap-4 md:flex-row md:gap-16 ",
-        className,
-      )}
-    >
+    <div className={clsx("bg-dsfr-background-contrast-info py-6", "flex gap-4 md:flex-row md:gap-16 ", className)}>
       <div className="my-auto md:ml-8">
         <Image
           src="/images/espace-projet-incentive/apercu-aide-decision.png"

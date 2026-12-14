@@ -1,12 +1,15 @@
 import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
 import { TYPE_SOLUTION_FILTER_NAME } from "@/src/helpers/routes";
 import { getBaisseTemperatureFicheSolutionFromTemperature } from "@/src/helpers/baisseTemperatureFicheSolution";
+import { COUT_AVERAGE, COUT_CHEAP, COUT_EXPENSIVE, getCoutFiche } from "@/src/helpers/cout/cout-fiche-solution";
+import { TypeFiche } from "@/src/helpers/common";
 
 export const FICHE_SOLUTION_FILTER_NAMES = {
   espace: "espaceFilter",
   typeSolution: TYPE_SOLUTION_FILTER_NAME,
   baisseTemperature: "baisseTemperatureFilter",
   delaiTravaux: "delaiTravauxFilter",
+  budget: "budgetFilter",
 } as const;
 
 export type FicheSolutionSearchParams = Partial<
@@ -34,6 +37,25 @@ type DelaiTravauxKey = keyof typeof DELAIS_TRAVAUX;
 
 export const DELAI_TRAVAUX_OPTIONS = Object.entries(DELAIS_TRAVAUX).map(([value, { label }]) => ({ label, value }));
 
+// Same thresholds as the cost icons displayed on fiche solution cards
+const BUDGETS = {
+  FAIBLE: { label: "Faible", cout: COUT_CHEAP },
+  MOYEN: { label: "Moyen", cout: COUT_AVERAGE },
+  ELEVE: { label: "Élevé", cout: COUT_EXPENSIVE },
+};
+
+type BudgetKey = keyof typeof BUDGETS;
+
+export const BUDGET_OPTIONS = Object.entries(BUDGETS).map(([value, { label }]) => ({ label, value }));
+
+const budgetMatch = (key: string, fs: FicheSolution) => {
+  if (!(key in BUDGETS)) {
+    return false;
+  }
+  const cout = getCoutFiche(TypeFiche.solution, fs.cout_minimum, fs.cout_maximum, fs.cout_unite);
+  return cout != null && cout === BUDGETS[key as BudgetKey].cout;
+};
+
 const splitParam = (param?: string) => (param ? param.split(",").filter(Boolean) : []);
 
 export const filterFichesSolutions = (fichesSolutions: FicheSolution[], searchParams: FicheSolutionSearchParams) => {
@@ -41,6 +63,7 @@ export const filterFichesSolutions = (fichesSolutions: FicheSolution[], searchPa
   const typesSolution = splitParam(searchParams.typeSolutionFilter);
   const baissesTemperature = splitParam(searchParams.baisseTemperatureFilter);
   const delaisTravaux = splitParam(searchParams.delaiTravauxFilter);
+  const budgets = splitParam(searchParams.budgetFilter);
 
   return fichesSolutions.filter(
     (fs) =>
@@ -51,6 +74,7 @@ export const filterFichesSolutions = (fichesSolutions: FicheSolution[], searchPa
           getBaisseTemperatureFicheSolutionFromTemperature(fs.baisse_temperature || 0).code,
         )) &&
       (delaisTravaux.length === 0 ||
-        delaisTravaux.some((key) => key in DELAIS_TRAVAUX && DELAIS_TRAVAUX[key as DelaiTravauxKey].match(fs))),
+        delaisTravaux.some((key) => key in DELAIS_TRAVAUX && DELAIS_TRAVAUX[key as DelaiTravauxKey].match(fs))) &&
+      (budgets.length === 0 || budgets.some((key) => budgetMatch(key, fs))),
   );
 };
