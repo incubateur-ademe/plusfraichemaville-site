@@ -88,6 +88,7 @@ module.exports = {
       "dsfr-beige-galet": "var(--background-alt-beige-gris-galet)",
       "dsfr-background-contrast-cumuls": "var(--background-contrast-blue-cumulus)",
       "dsfr-background-contrast-cumulus-hover": "var(--background-contrast-blue-cumulus-hover)",
+      "dsfr-background-alt-blue-cumulus-active": "var(--background-contrast-blue-cumulus-active)",
       "dsfr-artwork-minor-blue-cumulus": "var(--artwork-minor-blue-cumulus)",
       "dsfr-border-default-blue-cumulus": "var(--border-default-blue-cumulus)",
       "dsfr-border-action-low-blue-cumulus": "var(--border-action-low-blue-cumulus)",

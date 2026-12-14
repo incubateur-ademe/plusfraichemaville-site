@@ -68,9 +68,13 @@ export default function FicheSolutionMateriauxEstimationIncentive({ ficheId }: {
         disabled={isSubmitting}
         imageUrl="/images/espace-projet-incentive/icons/estimation.svg"
         imageAlt=""
-        classes={{ button: "hover:!bg-dsfr-background-contrast-blue-france-hover" }}
+        classes={{
+          button:
+            "hover:!bg-dsfr-background-contrast-blue-france-hover active:!bg-dsfr-background-alt-blue-cumulus-active",
+        }}
         className={clsx(
           "!bg-dsfr-background-contrast-info hover:!bg-dsfr-background-contrast-blue-france-hover",
+          "active:!bg-dsfr-background-alt-blue-cumulus-active",
           "mt-8 max-w-2xl",
         )}
       />

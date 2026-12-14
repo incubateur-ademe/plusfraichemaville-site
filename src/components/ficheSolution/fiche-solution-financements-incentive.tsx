@@ -84,7 +84,11 @@ export default function FicheSolutionFinancementsIncentive({ ficheId, nbAides }:
         imageUrl="/images/espace-projet-incentive/icons/financement.svg"
         imageAlt=""
         classes={{ button: "hover:!bg-dsfr-background-contrast-blue-france-hover", detail: "fr-text--md" }}
-        className={clsx("!bg-dsfr-background-contrast-info hover:!bg-dsfr-background-contrast-blue-france-hover")}
+        className={clsx(
+          "!bg-dsfr-background-contrast-info hover:!bg-dsfr-background-contrast-blue-france-hover",
+          "active:!bg-dsfr-background-alt-blue-cumulus-active",
+          "[&_button:active]:!bg-dsfr-background-alt-blue-cumulus-active",
+        )}
       />
 
       <div
