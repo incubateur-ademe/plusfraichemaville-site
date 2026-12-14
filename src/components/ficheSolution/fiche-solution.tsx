@@ -49,7 +49,7 @@ export async function FicheSolution({ params }: { params: { ficheSolutionSlug: s
         )}
         <section className="fr-container fr-py-7w flex flex-col items-start gap-12 md:flex-row">
           {!!ficheSolution.en_savoir_plus && (
-            <div className="max-w-[41rem] basis-[60%]">
+            <div className="max-w-[41rem] basis-[60%] only:max-w-none only:basis-full">
               <h2 className="fr-h2">En savoir plus</h2>
               <CmsRichText label={ficheSolution.en_savoir_plus} className="text-dsfr-text-title-grey" />
             </div>

@@ -14,8 +14,8 @@ export default function FicheSolutionTabMiseEnOeuvre({ ficheAttributes }: { fich
     <div>
       <div className="fr-accordions-group">
         {diagStepToShow && (
-          <Accordion label="Diagnostic en amont" defaultExpanded classes={{ collapse: "!px-0" }} titleAs="h3">
-            <div className="flex flex-col gap-8 bg-dsfr-background-contrast-info px-12 py-10">
+          <Accordion label="Diagnostic en amont" defaultExpanded classes={{ collapse: "!px-0 !pt-0" }} titleAs="h3">
+            <div className="!mt-0 flex flex-col gap-8 bg-dsfr-background-contrast-info px-12 py-10">
               {ficheAttributes.etapes_diagnostic?.map((diag) => (
                 <CustomTodoStep key={diag.titre} title={diag.titre} label={diag.description} />
               ))}
@@ -26,7 +26,7 @@ export default function FicheSolutionTabMiseEnOeuvre({ ficheAttributes }: { fich
           <Accordion
             label="Étapes de mise en œuvre"
             defaultExpanded={!diagStepToShow}
-            classes={{ collapse: "!px-0" }}
+            classes={{ collapse: "!px-0 !pt-0" }}
             titleAs="h3"
           >
             <div className="flex flex-col gap-8 bg-dsfr-background-contrast-info px-12 py-10">
@@ -40,7 +40,7 @@ export default function FicheSolutionTabMiseEnOeuvre({ ficheAttributes }: { fich
           <Accordion
             label="Entretien"
             defaultExpanded={!diagStepToShow && !meoStepToShow}
-            classes={{ collapse: "!px-0" }}
+            classes={{ collapse: "!px-0 !pt-0" }}
             titleAs="h3"
           >
             <div className="flex flex-col gap-8 bg-dsfr-background-contrast-info px-12 py-10">

@@ -6,6 +6,7 @@ import { getUniteCoutFromCode } from "@/src/helpers/cout/cout-common";
 import { formatNumberWithSpaces } from "@/src/helpers/common";
 import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
 import FicheSolutionMateriauxEstimationIncentive from "@/src/components/ficheSolution/fiche-solution-materiaux-estimation-incentive";
+import clsx from "clsx";
 
 export default function FicheSolutionTabMateriaux({ ficheSolution: ficheSolution }: { ficheSolution: FicheSolution }) {
   const ficheAttributes = ficheSolution;
@@ -18,7 +19,7 @@ export default function FicheSolutionTabMateriaux({ ficheSolution: ficheSolution
         <ul className="flex list-none flex-col gap-10 !pl-0">
           {ficheAttributes.materiaux.map((mat) => (
             <li key={mat.titre}>
-              <div className={"flex flex-col justify-between gap-1 md:flex-row md:gap-8"}>
+              <div className={"items flex flex-col justify-between gap-1 md:flex-row md:gap-8"}>
                 <div className="relative hidden min-h-28 w-28 flex-none self-stretch md:flex">
                   <Image
                     fill
@@ -34,9 +35,10 @@ export default function FicheSolutionTabMateriaux({ ficheSolution: ficheSolution
                   <CmsRichText label={mat.description} className="text-sm" />
                 </div>
                 <div
-                  className={
-                    "flex flex-none flex-col bg-dsfr-background-contrast-cumuls p-6 text-dsfr-text-mention-grey md:w-60"
-                  }
+                  className={clsx(
+                    "flex flex-none flex-col justify-center bg-dsfr-background-contrast-cumuls p-6",
+                    "text-dsfr-text-mention-grey md:w-60",
+                  )}
                 >
                   {mat.cout_minimum_fourniture != null && mat.cout_maximum_fourniture != null ? (
                     <>
