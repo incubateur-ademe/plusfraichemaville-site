@@ -43,7 +43,7 @@ export default async function RootLayout(props: PropsWithChildren) {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   return (
-    <html {...getHtmlAttributes({ lang })}>
+    <html {...getHtmlAttributes({ lang })} data-scroll-behavior="smooth">
       <head>
         <MatomoScript />
         <DsfrHead
