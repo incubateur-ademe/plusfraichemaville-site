@@ -4616,6 +4616,7 @@ export namespace Prisma {
     nom: string | null
     prenom: string | null
     poste: string | null
+    fonction_principale: string | null
     nom_etablissement: string | null
     siren: string | null
     created_at: Date | null
@@ -4637,6 +4638,7 @@ export namespace Prisma {
     nom: string | null
     prenom: string | null
     poste: string | null
+    fonction_principale: string | null
     nom_etablissement: string | null
     siren: string | null
     created_at: Date | null
@@ -4659,6 +4661,7 @@ export namespace Prisma {
     nom: number
     prenom: number
     poste: number
+    fonction_principale: number
     nom_etablissement: number
     siren: number
     siren_info: number
@@ -4684,6 +4687,7 @@ export namespace Prisma {
     nom?: true
     prenom?: true
     poste?: true
+    fonction_principale?: true
     nom_etablissement?: true
     siren?: true
     created_at?: true
@@ -4705,6 +4709,7 @@ export namespace Prisma {
     nom?: true
     prenom?: true
     poste?: true
+    fonction_principale?: true
     nom_etablissement?: true
     siren?: true
     created_at?: true
@@ -4727,6 +4732,7 @@ export namespace Prisma {
     nom?: true
     prenom?: true
     poste?: true
+    fonction_principale?: true
     nom_etablissement?: true
     siren?: true
     siren_info?: true
@@ -4824,6 +4830,7 @@ export namespace Prisma {
     nom: string | null
     prenom: string | null
     poste: string | null
+    fonction_principale: string | null
     nom_etablissement: string | null
     siren: string | null
     siren_info: JsonValue | null
@@ -4865,6 +4872,7 @@ export namespace Prisma {
     nom?: boolean
     prenom?: boolean
     poste?: boolean
+    fonction_principale?: boolean
     nom_etablissement?: boolean
     siren?: boolean
     siren_info?: boolean
@@ -4906,6 +4914,7 @@ export namespace Prisma {
     nom?: boolean
     prenom?: boolean
     poste?: boolean
+    fonction_principale?: boolean
     nom_etablissement?: boolean
     siren?: boolean
     siren_info?: boolean
@@ -4930,6 +4939,7 @@ export namespace Prisma {
     nom?: boolean
     prenom?: boolean
     poste?: boolean
+    fonction_principale?: boolean
     nom_etablissement?: boolean
     siren?: boolean
     siren_info?: boolean
@@ -4954,6 +4964,7 @@ export namespace Prisma {
     nom?: boolean
     prenom?: boolean
     poste?: boolean
+    fonction_principale?: boolean
     nom_etablissement?: boolean
     siren?: boolean
     siren_info?: boolean
@@ -4969,7 +4980,7 @@ export namespace Prisma {
     is_agent_public?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "emailVerified" | "image" | "agentconnect_info" | "nom" | "prenom" | "poste" | "nom_etablissement" | "siren" | "siren_info" | "created_at" | "updated_at" | "canal_acquisition" | "discardedInformation" | "accept_communication_produit" | "accept_communication_suivi_projet" | "statut" | "statut_updated_at" | "last_browsing_date" | "is_agent_public", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "emailVerified" | "image" | "agentconnect_info" | "nom" | "prenom" | "poste" | "fonction_principale" | "nom_etablissement" | "siren" | "siren_info" | "created_at" | "updated_at" | "canal_acquisition" | "discardedInformation" | "accept_communication_produit" | "accept_communication_suivi_projet" | "statut" | "statut_updated_at" | "last_browsing_date" | "is_agent_public", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     accounts?: boolean | User$accountsArgs<ExtArgs>
     collectivites_created?: boolean | User$collectivites_createdArgs<ExtArgs>
@@ -5021,6 +5032,7 @@ export namespace Prisma {
       nom: string | null
       prenom: string | null
       poste: string | null
+      fonction_principale: string | null
       nom_etablissement: string | null
       siren: string | null
       siren_info: Prisma.JsonValue | null
@@ -5481,6 +5493,7 @@ export namespace Prisma {
     readonly nom: FieldRef<"User", 'String'>
     readonly prenom: FieldRef<"User", 'String'>
     readonly poste: FieldRef<"User", 'String'>
+    readonly fonction_principale: FieldRef<"User", 'String'>
     readonly nom_etablissement: FieldRef<"User", 'String'>
     readonly siren: FieldRef<"User", 'String'>
     readonly siren_info: FieldRef<"User", 'Json'>
@@ -29475,6 +29488,7 @@ export namespace Prisma {
     nom: 'nom',
     prenom: 'prenom',
     poste: 'poste',
+    fonction_principale: 'fonction_principale',
     nom_etablissement: 'nom_etablissement',
     siren: 'siren',
     siren_info: 'siren_info',
@@ -29855,6 +29869,7 @@ export namespace Prisma {
     nom: 'nom',
     prenom: 'prenom',
     poste: 'poste',
+    fonction_principale: 'fonction_principale',
     nom_etablissement: 'nom_etablissement',
     siren: 'siren',
     canal_acquisition: 'canal_acquisition',
@@ -30406,6 +30421,7 @@ export namespace Prisma {
     nom?: StringNullableFilter<"User"> | string | null
     prenom?: StringNullableFilter<"User"> | string | null
     poste?: StringNullableFilter<"User"> | string | null
+    fonction_principale?: StringNullableFilter<"User"> | string | null
     nom_etablissement?: StringNullableFilter<"User"> | string | null
     siren?: StringNullableFilter<"User"> | string | null
     siren_info?: JsonNullableFilter<"User">
@@ -30446,6 +30462,7 @@ export namespace Prisma {
     nom?: SortOrderInput | SortOrder
     prenom?: SortOrderInput | SortOrder
     poste?: SortOrderInput | SortOrder
+    fonction_principale?: SortOrderInput | SortOrder
     nom_etablissement?: SortOrderInput | SortOrder
     siren?: SortOrderInput | SortOrder
     siren_info?: SortOrderInput | SortOrder
@@ -30490,6 +30507,7 @@ export namespace Prisma {
     nom?: StringNullableFilter<"User"> | string | null
     prenom?: StringNullableFilter<"User"> | string | null
     poste?: StringNullableFilter<"User"> | string | null
+    fonction_principale?: StringNullableFilter<"User"> | string | null
     nom_etablissement?: StringNullableFilter<"User"> | string | null
     siren?: StringNullableFilter<"User"> | string | null
     siren_info?: JsonNullableFilter<"User">
@@ -30530,6 +30548,7 @@ export namespace Prisma {
     nom?: SortOrderInput | SortOrder
     prenom?: SortOrderInput | SortOrder
     poste?: SortOrderInput | SortOrder
+    fonction_principale?: SortOrderInput | SortOrder
     nom_etablissement?: SortOrderInput | SortOrder
     siren?: SortOrderInput | SortOrder
     siren_info?: SortOrderInput | SortOrder
@@ -30560,6 +30579,7 @@ export namespace Prisma {
     nom?: StringNullableWithAggregatesFilter<"User"> | string | null
     prenom?: StringNullableWithAggregatesFilter<"User"> | string | null
     poste?: StringNullableWithAggregatesFilter<"User"> | string | null
+    fonction_principale?: StringNullableWithAggregatesFilter<"User"> | string | null
     nom_etablissement?: StringNullableWithAggregatesFilter<"User"> | string | null
     siren?: StringNullableWithAggregatesFilter<"User"> | string | null
     siren_info?: JsonNullableWithAggregatesFilter<"User">
@@ -32267,6 +32287,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -32307,6 +32328,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -32347,6 +32369,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -32387,6 +32410,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -32427,6 +32451,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -32451,6 +32476,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -32475,6 +32501,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -34493,6 +34520,7 @@ export namespace Prisma {
     nom?: SortOrder
     prenom?: SortOrder
     poste?: SortOrder
+    fonction_principale?: SortOrder
     nom_etablissement?: SortOrder
     siren?: SortOrder
     siren_info?: SortOrder
@@ -34516,6 +34544,7 @@ export namespace Prisma {
     nom?: SortOrder
     prenom?: SortOrder
     poste?: SortOrder
+    fonction_principale?: SortOrder
     nom_etablissement?: SortOrder
     siren?: SortOrder
     created_at?: SortOrder
@@ -34537,6 +34566,7 @@ export namespace Prisma {
     nom?: SortOrder
     prenom?: SortOrder
     poste?: SortOrder
+    fonction_principale?: SortOrder
     nom_etablissement?: SortOrder
     siren?: SortOrder
     created_at?: SortOrder
@@ -38442,6 +38472,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -38481,6 +38512,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -38536,6 +38568,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -38575,6 +38608,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -39660,6 +39694,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -39699,6 +39734,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -39834,6 +39870,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -39873,6 +39910,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -39987,6 +40025,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -40026,6 +40065,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -40070,6 +40110,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -40109,6 +40150,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -40284,6 +40326,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -40323,6 +40366,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -40373,6 +40417,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -40412,6 +40457,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -40531,6 +40577,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -40570,6 +40617,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -40679,6 +40727,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -40718,6 +40767,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -40757,6 +40807,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -40796,6 +40847,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -40886,6 +40938,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -40925,6 +40978,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -41005,6 +41059,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -41044,6 +41099,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -41153,6 +41209,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -41192,6 +41249,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -41400,6 +41458,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -41439,6 +41498,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -41546,6 +41606,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -41585,6 +41646,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -41763,6 +41825,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -41802,6 +41865,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -41922,6 +41986,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -41961,6 +42026,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -42107,6 +42173,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -42146,6 +42213,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -42320,6 +42388,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -42359,6 +42428,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -42398,6 +42468,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -42437,6 +42508,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -42540,6 +42612,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -42579,6 +42652,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -42674,6 +42748,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -42713,6 +42788,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -42828,6 +42904,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -42867,6 +42944,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -43061,6 +43139,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -43100,6 +43179,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -43248,6 +43328,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -43287,6 +43368,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -43518,6 +43600,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -43557,6 +43640,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -43612,6 +43696,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -43651,6 +43736,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -43749,6 +43835,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -43788,6 +43875,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -43908,6 +43996,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -43947,6 +44036,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -43986,6 +44076,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -44025,6 +44116,7 @@ export namespace Prisma {
     nom?: string | null
     prenom?: string | null
     poste?: string | null
+    fonction_principale?: string | null
     nom_etablissement?: string | null
     siren?: string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -44080,6 +44172,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue
@@ -44119,6 +44212,7 @@ export namespace Prisma {
     nom?: NullableStringFieldUpdateOperationsInput | string | null
     prenom?: NullableStringFieldUpdateOperationsInput | string | null
     poste?: NullableStringFieldUpdateOperationsInput | string | null
+    fonction_principale?: NullableStringFieldUpdateOperationsInput | string | null
     nom_etablissement?: NullableStringFieldUpdateOperationsInput | string | null
     siren?: NullableStringFieldUpdateOperationsInput | string | null
     siren_info?: NullableJsonNullValueInput | InputJsonValue

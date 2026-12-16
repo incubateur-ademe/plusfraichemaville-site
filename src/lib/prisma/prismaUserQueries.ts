@@ -34,6 +34,7 @@ export const updateUser = async ({
   userNom,
   userPrenom,
   userPoste,
+  fonctionPrincipale,
   canalAcquisition,
   nomEtablissement,
   acceptCommunicationProduit,
@@ -43,6 +44,7 @@ export const updateUser = async ({
   userNom: string;
   userPrenom: string;
   userPoste: string;
+  fonctionPrincipale: string;
   acceptCommunicationProduit: boolean;
   acceptCommunicationSuiviProjet: boolean;
   canalAcquisition?: string;
@@ -56,6 +58,7 @@ export const updateUser = async ({
       nom: userNom,
       prenom: userPrenom,
       poste: userPoste,
+      fonction_principale: fonctionPrincipale,
       accept_communication_produit: acceptCommunicationProduit,
       accept_communication_suivi_projet: acceptCommunicationSuiviProjet,
       canal_acquisition: canalAcquisition,
