@@ -53,7 +53,7 @@ const cspMiddleware = (request: NextRequest) => {
   return response;
 };
 
-export default function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const privatePathnameRegex = RegExp(`^(${privatePages.join("|")})/?$`, "i");
   const isPrivatePage = privatePathnameRegex.test(request.nextUrl.pathname);
 
