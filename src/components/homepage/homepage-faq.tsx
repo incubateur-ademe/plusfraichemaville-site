@@ -12,14 +12,14 @@ export const HomepageFAQ = () => {
         <>
           <p>
             Plus fraîche ma ville est un service numérique public et gratuit de l’ADEME, créé en 2022, et soutenu par
-            l’Association des maires de France (AMF). Il apporte une aide à la décision pour les élus et agents des
+            l’Association des maires de France (AMF). Il apporte une aide à la décision pour les élus et agents de
             collectivités de toute taille qui souhaitent rafraîchir durablement leur territoire.
           </p>
           <p>
             La plateforme est pensée par et pour les collectivités qui agissent : co-construite au quotidien avec le
-            concours d’agents et élus de collectivités, elle leur permet d’accéder en autonomie à des outils d’analyse e
-            diagnostic de la surchauffe urbaine, des solutions de rafraîchissement éprouvées et illustrées par des
-            retours d’expérience, ainsi qu’à des aides mobilisables.
+            concours d’agents et d’élus de collectivités, elle leur permet d’accéder en autonomie à des outils d’analyse
+            et de diagnostic de la surchauffe urbaine, à des solutions de rafraîchissement éprouvées et illustrées par
+            des retours d’expérience, ainsi qu’à des aides mobilisables.
           </p>
         </>
       ),

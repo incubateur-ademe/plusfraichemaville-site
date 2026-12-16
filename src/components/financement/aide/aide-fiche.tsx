@@ -11,6 +11,7 @@ import { useCanEditProjet } from "@/src/hooks/use-can-edit-projet";
 import { AideCardSaveButtonProjet } from "@/src/components/financement/aide/aide-card-save-button-projet";
 import { addAideMoreInfoClickedAction } from "@/src/actions/userProjet/add-aide-more-info-clicked-action";
 import { useUserStore } from "@/src/stores/user/provider";
+import { AideFicheEligibility } from "@/src/components/financement/aide/aide-fiche-eligibility";
 
 type AideFicheProps = {
   aide: AidesTerritoiresAide;
@@ -76,12 +77,7 @@ export const AideFiche = ({ aide }: AideFicheProps) => {
           )}
         </div>
         <div className="mb-8">{aide.description && <CmsRichText label={aide.description} />}</div>
-        {aide.eligibility && (
-          <hgroup className="mb-8">
-            <h2 className="mb-2 text-xl text-dsfr-background-flat-info">{"Critères d'éligibilité"}</h2>
-            <CmsRichText label={aide.eligibility} />
-          </hgroup>
-        )}
+        {aide.eligibility && <AideFicheEligibility aideTerritoireId={aide.id} fallbackEligibility={aide.eligibility} />}
         {aide.contact && (
           <hgroup className="mb-8">
             <h2 className="mb-2 text-xl text-dsfr-background-flat-info">Contact</h2>

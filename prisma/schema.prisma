@@ -466,6 +466,8 @@ model commune {
   nom        String
   population Int
   created_at DateTime @default(now())
+  latitude   Float?
+  longitude  Float?
   epci       epci     @relation(fields: [epci_id], references: [id])
 
   @@index([epci_id])

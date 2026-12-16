@@ -385,7 +385,9 @@ exports.Prisma.CommuneScalarFieldEnum = {
   epci_id: 'epci_id',
   nom: 'nom',
   population: 'population',
-  created_at: 'created_at'
+  created_at: 'created_at',
+  latitude: 'latitude',
+  longitude: 'longitude'
 };
 
 exports.Prisma.SortOrder = {

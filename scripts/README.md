@@ -24,6 +24,13 @@ Lancé par Cron toutes les nuits.
 Ces scripts ont été lancés pour effectuer des traitements ou récupérer des données à un instant t.  
 Ils sont conservés au cas où ils auraient à être relancés.
 
+### [fill-commune-coordinates.ts](fill-commune-coordinates.ts)
+
+Remplit les colonnes `latitude` / `longitude` de la table "commune" avec le centre de chaque commune, récupéré via l'API Découpage administratif ([geo.api.gouv.fr](https://geo.api.gouv.fr/decoupage-administratif)).
+Les communes sont rapprochées par code INSEE. Option `--only-missing` pour ne traiter que les communes sans coordonnées.
+
+`pnpm run fill-commune-coordinates`
+
 ### [fill-climadiag-tables.tsx](archive/fill-climadiag-tables.tsx)
 
 Récupère les fichiers climadiag fournis par Météo France, et remplit la table "climadiag" avec leur données.
