@@ -2,7 +2,6 @@ import { getServerSession, NextAuthOptions } from "next-auth";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { GetServerSidePropsContext, NextApiRequest, NextApiResponse } from "next";
 import { PFMV_ROUTES } from "@/src/helpers/routes";
-import { v4 as uuidv4 } from "uuid";
 import { prismaClient } from "@/src/lib/prisma/prismaClient";
 import { fetchEntrepriseFromSirenApi } from "@/src/lib/siren/fetch";
 import { getOrCreateCollectivite } from "@/src/lib/prisma/prismaCollectiviteQueries";
@@ -95,8 +94,7 @@ export const authOptions: NextAuthOptions = {
           scope: "openid uid given_name usual_name email siret roles",
           acr_values: "eidas1",
           redirect_uri: process.env.NEXT_PUBLIC_URL_SITE + "/api/auth/callback/agentconnect",
-          nonce: uuidv4(),
-          state: uuidv4(),
+          // nonce and state are generated per sign-in by next-auth through `checks`
         },
       },
       client: {
