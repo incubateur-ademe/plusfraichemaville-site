@@ -8,6 +8,7 @@ import { RetourExperienceDiagCardPicto } from "./retour-experience-diag-card-pic
 import { PFMV_ROUTES } from "@/src/helpers/routes";
 import Image from "next/image";
 import { CopyField } from "@/src/components/common/copy-field";
+import { DiagnosticBadge } from "@/src/components/fiche-diagnostic/diagnostic-badge";
 
 type RetourExperienceDiagCardEspaceProjetProps = {
   rex?: RetourExperienceDiagnostic;
@@ -38,6 +39,7 @@ export const RetourExperienceDiagCardEspaceProjet = ({
           alt=""
           unoptimized
         />
+        <DiagnosticBadge className="fr-badge--sm absolute left-4 top-4" />
         <div className="absolute bottom-2 left-4 flex  gap-2 text-white">
           <RetourExperienceDiagLabel>
             <i className="ri-map-pin-line mr-2 before:!mb-1 before:!size-4"></i>
