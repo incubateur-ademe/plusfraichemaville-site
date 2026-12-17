@@ -8,7 +8,6 @@ import { getCoutFiche } from "@/src/helpers/cout/cout-fiche-solution";
 import { formatNumberWithSpaces, ICON_COLOR_FICHE_DIAGNOSTIC, TypeFiche } from "@/src/helpers/common";
 import { GenericSaveFiche } from "../common/generic-save-fiche";
 import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
-import { getEchellesSpatialesByFicheDiagnostic } from "@/src/helpers/ficheDiagnostic/echelle-spatiale-diagnostic";
 import { getEchellesThermiquesByFicheDiagnostic } from "@/src/helpers/ficheDiagnostic/echelle-thermique-diagnostic";
 import { useProjetsStore } from "@/src/stores/projets/provider";
 import { useUserStore } from "@/src/stores/user/provider";
@@ -29,10 +28,7 @@ export const FicheDiagnosticCard = ({ ficheDiagnostic, displayAllInfos = true }:
 
   const delai = getDelaiTravauxFiche(TypeFiche.diagnostic, delaiMin, delaiMax);
   const cout = getCoutFiche(TypeFiche.diagnostic, coutMin, coutMax);
-  const tags = [
-    ...getEchellesThermiquesByFicheDiagnostic(ficheDiagnostic),
-    ...getEchellesSpatialesByFicheDiagnostic(ficheDiagnostic),
-  ];
+  const tags = getEchellesThermiquesByFicheDiagnostic(ficheDiagnostic);
 
   const onClickCard = () => {
     if (userId && currentProjetId) {

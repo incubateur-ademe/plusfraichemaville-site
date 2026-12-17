@@ -50,7 +50,6 @@ export const GET_FICHE_DIAGNOSTIC_COMPLETE_DATA = async (
     nom_scientifique
     type_livrables
     echelle_thermique
-    echelle_spatiale
     objectifs {
       description
     }

@@ -13,7 +13,6 @@ import { getTypeSolutionFromCode } from "@/src/helpers/type-fiche-solution";
 import { getClimatLabelFromCode } from "@/src/helpers/retourExperience/climatRetourExperience";
 import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 import { getEchellesThermiquesByFicheDiagnostic } from "@/src/helpers/ficheDiagnostic/echelle-thermique-diagnostic";
-import { getEchellesSpatialesByFicheDiagnostic } from "@/src/helpers/ficheDiagnostic/echelle-spatiale-diagnostic";
 import { RetourExperienceDiagnostic } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
 import { Webinaire } from "@/src/lib/strapi/types/api/webinaire";
 
@@ -53,9 +52,6 @@ export const mapFicheDiagnosticToSearchableFD = (ficheDiagnostic: FicheDiagnosti
       "fiche méthode de diagnostic",
       ficheDiagnostic.titre,
       ficheDiagnostic.nom_scientifique,
-      getEchellesSpatialesByFicheDiagnostic(ficheDiagnostic)
-        .map((es) => es.label)
-        .flat(),
       getEchellesThermiquesByFicheDiagnostic(ficheDiagnostic)
         .map((et) => [et.label, et.searchKeywords])
         .flat(),

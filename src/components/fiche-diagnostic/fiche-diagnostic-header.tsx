@@ -6,7 +6,6 @@ import { getCoutFiche } from "@/src/helpers/cout/cout-fiche-solution";
 import { formatNumberWithSpaces, ICON_COLOR_FICHE_DIAGNOSTIC, TypeFiche } from "@/src/helpers/common";
 import clsx from "clsx";
 import { isEmpty } from "@/src/helpers/listUtils";
-import { getEchellesSpatialesByFicheDiagnostic } from "@/src/helpers/ficheDiagnostic/echelle-spatiale-diagnostic";
 import { getEchellesThermiquesByFicheDiagnostic } from "@/src/helpers/ficheDiagnostic/echelle-thermique-diagnostic";
 import { PublishInformation } from "@/src/components/common/publish-information";
 import { GenericSaveFiche } from "@/src/components/common/generic-save-fiche";
@@ -19,10 +18,7 @@ export const FicheDiagnosticHeader = ({ ficheDiagnostic }: { ficheDiagnostic: Fi
   const { cout_min: coutMin, cout_max: coutMax, delai_min: delaiMin, delai_max: delaiMax } = ficheDiagnostic;
   const delai = getDelaiTravauxFiche(TypeFiche.diagnostic, delaiMin, delaiMax);
   const cout = getCoutFiche(TypeFiche.diagnostic, coutMin, coutMax);
-  const tags = [
-    ...getEchellesThermiquesByFicheDiagnostic(ficheDiagnostic),
-    ...getEchellesSpatialesByFicheDiagnostic(ficheDiagnostic),
-  ];
+  const tags = getEchellesThermiquesByFicheDiagnostic(ficheDiagnostic);
 
   return (
     <div className="bg-dsfr-background-alt-yellow-tournesol">
