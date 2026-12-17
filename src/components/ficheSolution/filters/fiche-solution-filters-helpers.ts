@@ -9,7 +9,7 @@ export const FICHE_SOLUTION_FILTER_NAMES = {
   typeSolution: TYPE_SOLUTION_FILTER_NAME,
   baisseTemperature: "baisseTemperatureFilter",
   delaiTravaux: "delaiTravauxFilter",
-  budget: "budgetFilter",
+  cout: "coutFilter",
 } as const;
 
 export type FicheSolutionSearchParams = Partial<
@@ -38,22 +38,22 @@ type DelaiTravauxKey = keyof typeof DELAIS_TRAVAUX;
 export const DELAI_TRAVAUX_OPTIONS = Object.entries(DELAIS_TRAVAUX).map(([value, { label }]) => ({ label, value }));
 
 // Same thresholds as the cost icons displayed on fiche solution cards
-const BUDGETS = {
+const COUTS = {
   FAIBLE: { label: "Faible", cout: COUT_CHEAP },
   MOYEN: { label: "Moyen", cout: COUT_AVERAGE },
   ELEVE: { label: "Élevé", cout: COUT_EXPENSIVE },
 };
 
-type BudgetKey = keyof typeof BUDGETS;
+type BudgetKey = keyof typeof COUTS;
 
-export const BUDGET_OPTIONS = Object.entries(BUDGETS).map(([value, { label }]) => ({ label, value }));
+export const COUT_OPTIONS = Object.entries(COUTS).map(([value, { label }]) => ({ label, value }));
 
 const budgetMatch = (key: string, fs: FicheSolution) => {
-  if (!(key in BUDGETS)) {
+  if (!(key in COUTS)) {
     return false;
   }
   const cout = getCoutFiche(TypeFiche.solution, fs.cout_minimum, fs.cout_maximum, fs.cout_unite);
-  return cout != null && cout === BUDGETS[key as BudgetKey].cout;
+  return cout != null && cout === COUTS[key as BudgetKey].cout;
 };
 
 const splitParam = (param?: string) => (param ? param.split(",").filter(Boolean) : []);
@@ -63,7 +63,7 @@ export const filterFichesSolutions = (fichesSolutions: FicheSolution[], searchPa
   const typesSolution = splitParam(searchParams.typeSolutionFilter);
   const baissesTemperature = splitParam(searchParams.baisseTemperatureFilter);
   const delaisTravaux = splitParam(searchParams.delaiTravauxFilter);
-  const budgets = splitParam(searchParams.budgetFilter);
+  const budgets = splitParam(searchParams.coutFilter);
 
   return fichesSolutions.filter(
     (fs) =>

@@ -2,7 +2,7 @@
 
 import { SearchParamFiltersBar } from "@/src/components/filters/search-param-filters-bar";
 import {
-  BUDGET_OPTIONS,
+  COUT_OPTIONS,
   DELAI_TRAVAUX_OPTIONS,
   FICHE_SOLUTION_FILTER_NAMES,
 } from "@/src/components/ficheSolution/filters/fiche-solution-filters-helpers";
@@ -49,10 +49,10 @@ export const FicheSolutionFilters = () => (
         className: "!w-60",
       },
       {
-        filterName: FICHE_SOLUTION_FILTER_NAMES.budget,
-        label: "Budget",
+        filterName: FICHE_SOLUTION_FILTER_NAMES.cout,
+        label: "Coût",
         iconId: "fr-icon-money-euro-circle-line",
-        options: BUDGET_OPTIONS,
+        options: COUT_OPTIONS,
         className: "!w-44",
       },
     ]}
