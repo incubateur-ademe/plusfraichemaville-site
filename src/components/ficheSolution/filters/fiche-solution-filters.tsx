@@ -22,10 +22,10 @@ export const FicheSolutionFilters = () => (
     filters={[
       {
         filterName: FICHE_SOLUTION_FILTER_NAMES.espace,
-        label: "Typologie d’espace",
+        label: "Type d’espace",
         iconId: "ri-tree-line",
         options: ESPACE_OPTIONS,
-        className: "!w-64",
+        className: "!w-56",
       },
       {
         filterName: FICHE_SOLUTION_FILTER_NAMES.typeSolution,
@@ -39,7 +39,7 @@ export const FicheSolutionFilters = () => (
         label: "Baisse de température",
         iconId: "ri-temp-cold-line",
         options: BAISSE_TEMPERATURE_OPTIONS,
-        className: "!w-72",
+        className: "!w-[18rem]",
       },
       {
         filterName: FICHE_SOLUTION_FILTER_NAMES.delaiTravaux,
@@ -53,7 +53,7 @@ export const FicheSolutionFilters = () => (
         label: "Coût",
         iconId: "fr-icon-money-euro-circle-line",
         options: COUT_OPTIONS,
-        className: "!w-44",
+        className: "!w-36",
       },
     ]}
   />

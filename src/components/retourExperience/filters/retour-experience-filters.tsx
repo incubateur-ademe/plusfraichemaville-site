@@ -17,7 +17,7 @@ export const RetourExperienceFilters = () => (
     filters={[
       {
         filterName: REX_FILTER_NAMES.espace,
-        label: "Typologie d’espace",
+        label: "Type d’espace",
         iconId: "ri-tree-line",
         options: ESPACE_OPTIONS,
         className: "!w-64",

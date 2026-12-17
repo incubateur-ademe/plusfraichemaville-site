@@ -23,13 +23,9 @@ export const FicheSolutionProjetsRealises = ({ solutionRetourExperiences }: Fich
   return (
     <div className="fr-container flex flex-col items-center">
       <hgroup className="text-center">
-        <h2 className="fr-h2">
-          {uniqueRetourExperienceList.length > 1
-            ? `Découvrir les ${uniqueRetourExperienceList.length} projets réalisés liés`
-            : "Découvrir le projet réalisé lié"}
-        </h2>
+        <h2 className="fr-h2">Découvrir comment cette solution est mise en oeuvre</h2>
         <p className="fr-text--xl">
-          Consultez les retours d’expériences de collectivités qui ont mis en place cette solution
+          Consultez les retours d’expérience de collectivités qui ont mis en place cette solution
         </p>
       </hgroup>
 

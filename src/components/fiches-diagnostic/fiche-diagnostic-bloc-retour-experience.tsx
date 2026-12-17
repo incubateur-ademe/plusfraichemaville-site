@@ -19,7 +19,7 @@ export const FicheDiagnosticBlocRetourExperience = ({ ficheDiagnostic }: { fiche
             : "Découvrir le projet de diagnostic réalisé"}
         </h2>
         <p className="fr-text--xl">
-          Consultez les retours d’expériences de collectivités qui ont mis en place cette méthode.
+          Consultez les retours d’expérience de collectivités qui ont mis en place cette méthode.
         </p>
       </hgroup>
 
