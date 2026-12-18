@@ -74,8 +74,8 @@ importers:
         specifier: ^1.407.8
         version: 1.422.1(@types/react@19.2.18)(preact-render-to-string@5.2.6)(react@19.2.9)
       pptx-automizer:
-        specifier: ^0.9.1
-        version: 0.9.3
+        specifier: ^0.9.4
+        version: 0.9.4
       react:
         specifier: 19.2.9
         version: 19.2.9
@@ -4477,8 +4477,8 @@ packages:
   potpack@2.1.0:
     resolution: {integrity: sha512-pcaShQc1Shq0y+E7GqJqvZj8DTthWV1KeHGdi0Z6IAin2Oi3JnLCOfwnCo84qc+HAp52wT9nK9H7FAJp5a44GQ==}
 
-  pptx-automizer@0.9.3:
-    resolution: {integrity: sha512-Yi3crberB4IpTitX6JAWSZ3Ql01DDYgpFHCbNqw0+tQEZUyihT74U9F55VLo9ChNurlqEe2suDnXfjIa2ydcDA==}
+  pptx-automizer@0.9.4:
+    resolution: {integrity: sha512-WahZ/ejzI9WaMIrNC3e7y7HibhKPExMSpGBusWbXk5XRlqrUzJJ1GyPCrKD2s7XBAxLyJx437GQ9CeWyx4MloA==}
     engines: {node: '>=20'}
 
   pptxgenjs@3.12.0:
@@ -10078,7 +10078,7 @@ snapshots:
 
   potpack@2.1.0: {}
 
-  pptx-automizer@0.9.3:
+  pptx-automizer@0.9.4:
     dependencies:
       '@xmldom/xmldom': 0.9.12
       jszip: 3.10.1
