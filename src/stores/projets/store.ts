@@ -6,7 +6,7 @@ import {
 } from "@/src/lib/prisma/prismaCustomTypes";
 import { createStore } from "zustand/vanilla";
 import { updateAideInProjet } from "./helper";
-import { user_projet } from "@/src/generated/prisma/client";
+import { user_projet } from "@/src/generated/prisma/browser";
 
 export interface ProjetsState {
   projets: ProjetWithRelations[];

@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import clsx from "clsx";
-import { StatutUser } from "@/src/generated/prisma/client";
+import { StatutUser } from "@/src/generated/prisma/browser";
 import { useState } from "react";
 import { STATUT_USER_BUTTONS } from "@/src/components/espace-projet/statut-user/statut-user";
 import { useUserStore } from "@/src/stores/user/provider";

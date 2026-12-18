@@ -1,4 +1,4 @@
-import { RoleProjet } from "@/src/generated/prisma/client";
+import { RoleProjet } from "@/src/generated/prisma/browser";
 import { getOtherAdmins, getUserProjet } from "@/src/lib/prisma/prisma-user-projet-queries";
 import { Session } from "next-auth";
 

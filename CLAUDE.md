@@ -10,7 +10,7 @@ Plus fraîche ma ville is a French government startup (startup d'état) that hel
 
 - **Framework**: Next.js 15 with App Router
 - **Language**: TypeScript (strict mode enabled)
-- **Database**: PostgreSQL with Prisma ORM (custom output path: `src/generated/prisma/client`)
+- **Database**: PostgreSQL with Prisma ORM 7 (custom output path: `src/generated/prisma`)
 - **Authentication**: NextAuth.js with Agent Connect integration
 - **CMS**: External Strapi CMS (separate repository: https://github.com/incubateur-ademe/plusfraichemaville-cms)
 - **Styling**: Tailwind CSS + DSFR (Système de Design de l'État français via `@codegouvfr/react-dsfr`)
@@ -79,7 +79,9 @@ The project maximizes use of React Server Components for content pages. Client c
 **Application Data (Database):**
 
 - PostgreSQL database using custom Prisma schema (`prisma/schema.prisma`)
-- Prisma client generated to custom path: `src/generated/prisma/client`
+- Prisma client generated to custom path: `src/generated/prisma`. Import from `@/src/generated/prisma/client` in server code, and from `@/src/generated/prisma/browser` (types and enums only) in code used by client components
+- All tables live in the `pfmv` PostgreSQL schema: every new model or enum needs `@@schema("pfmv")`, and raw SQL must prefix tables with `pfmv.`
+- Prisma CLI configuration is in `prisma.config.ts`
 - **All database queries isolated in** `src/lib/prisma/prisma[Domain]Queries.ts` files
 - Never call Prisma directly from components, actions, or API routes (like route.ts)
 
@@ -200,7 +202,7 @@ Create one component per file.
 1. Copy `.env.dist` to `.env.local`
 2. Configure required variables:
    - `NEXT_PUBLIC_STRAPI_URL` and `STRAPI_TOKEN` (CMS access)
-   - `DATABASE_URL` (PostgreSQL with PFMV schema)
+   - `DATABASE_URL` (PostgreSQL, without `?schema=`), in `.env` for the Prisma CLI and scripts
    - `NEXTAUTH_SECRET` and `NEXTAUTH_URL`
    - `AGENT_CONNECT_*` (OAuth credentials)
    - External API keys: BREVO, AIDES_TERRITOIRES, INSEE

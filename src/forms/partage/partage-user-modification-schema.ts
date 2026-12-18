@@ -1,4 +1,4 @@
-import { RoleProjet } from "@/src/generated/prisma/client";
+import { RoleProjet } from "@/src/generated/prisma/browser";
 import z from "zod";
 
 export const PartageUserModificationSchema = z.object({

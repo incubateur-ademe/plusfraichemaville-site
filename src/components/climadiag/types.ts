@@ -1,5 +1,5 @@
 import { ClimadiagTemperatureProjection, ProjectionsIndicateurClimadiag } from "@/src/lib/prisma/prismaCustomTypes";
-import { climadiag } from "@/src/generated/prisma/client";
+import { climadiag } from "@/src/generated/prisma/browser";
 
 export interface Climadiag extends climadiag {
   nuits_chaudes_prevision: ProjectionsIndicateurClimadiag;

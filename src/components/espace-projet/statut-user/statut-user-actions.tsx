@@ -1,6 +1,6 @@
 "use client";
 import clsx from "clsx";
-import { StatutUser } from "@/src/generated/prisma/client";
+import { StatutUser } from "@/src/generated/prisma/browser";
 import { Case, Conditional } from "@/src/components/common/conditional-renderer";
 import { StatutActionContact } from "@/src/components/espace-projet/statut-common/statut-action-contact";
 import { useUserStore } from "@/src/stores/user/provider";

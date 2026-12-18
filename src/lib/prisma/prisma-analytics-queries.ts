@@ -27,7 +27,7 @@ export const getNorthStarStats = async (
   return prismaClient.$queryRaw(
     Prisma.sql`with score_table as (
       select 
-        date_trunc(${params.range}, p.created_at) as date1,
+        date_trunc(${params.range}::text, p.created_at) as date1,
         count(distinct p.id) as score
       from pfmv."projet" p
       join pfmv."user_projet" up on p.id = up.projet_id
@@ -40,8 +40,8 @@ export const getNorthStarStats = async (
       group by 1
     ),
     all_intervals as (
-      SELECT date_trunc(${params.range}, ts) as date1
-      FROM generate_series(${params.dateFrom}, now(), CONCAT('1 ', ${params.range})::interval) AS ts
+      SELECT date_trunc(${params.range}::text, ts) as date1
+      FROM generate_series(${params.dateFrom}, now(), CONCAT('1 ', ${params.range}::text)::interval) AS ts
     )
     select 
       all_intervals.date1::timestamp::date as "periode",
