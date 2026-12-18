@@ -76,27 +76,50 @@ export const handleMapClick = async (event: MapLayerMouseEvent) => {
   }
 };
 
+// Cerema only serves tiles up to this zoom level, and around the covered territories. Elsewhere it answers with a 404
+// without CORS headers, which the browser reports as a CORS error: the sources must not request those tiles.
+const LCZ_TILES_MAX_ZOOM = 14;
+// Below its minzoom, a territory is entirely included in the tiles of another one: drawing them twice would darken it.
+const LCZ_TILES_TERRITOIRES: {
+  id: string;
+  minzoom: number;
+  bounds: [west: number, south: number, east: number, north: number];
+}[] = [
+  { id: "metropole", minzoom: 1, bounds: [-5.2, 42.3, 8.3, 51.08] },
+  { id: "corse", minzoom: 7, bounds: [8.5, 41.3, 9.57, 43.1] },
+  { id: "guadeloupe", minzoom: 3, bounds: [-61.82, 15.8, -61, 16.52] },
+  { id: "martinique", minzoom: 8, bounds: [-61.25, 14.38, -60.8, 14.9] },
+  { id: "guyane", minzoom: 5, bounds: [-54.2, 3.5, -51.6, 5.8] },
+  { id: "mayotte", minzoom: 1, bounds: [45, -13.02, 45.31, -12.63] },
+  { id: "reunion", minzoom: 6, bounds: [55.2, -21.38, 55.84, -20.86] },
+];
+
 export const addLCZLayers = (map: MapLibreMap) => {
   //Must use env variable in query to bypass browser cache between prod & staging
   const environment = process.env.NEXT_PUBLIC_SENTRY_ENV ?? "development";
-  if (!map.getLayer("lcz-high-layer")) {
-    map.addSource("lcz-high-source", {
+  LCZ_TILES_TERRITOIRES.forEach((territoire) => {
+    const id = `lcz-high-${territoire.id}`;
+    if (map.getLayer(id)) return;
+    map.addSource(id, {
       type: "raster",
       tiles: [
         `https://cartagene.cerema.fr/server/rest/services/Hosted/l_lcz_spot_000_2022_tl/MapServer/tile/{z}/{y}/{x}?env=${environment}`,
       ],
       tileSize: 256,
+      bounds: territoire.bounds,
+      minzoom: territoire.minzoom,
+      maxzoom: LCZ_TILES_MAX_ZOOM,
       attribution:
         '&copy; <a href="https://www.cerema.fr/fr/actualites/cerema-publie-nouvelles-donnees-surchauffe-urbaine/" target="_blank">Cerema</a>',
     });
     map.addLayer({
-      id: "lcz-high-layer",
+      id,
       type: "raster",
-      source: "lcz-high-source",
+      source: id,
       paint: { "raster-opacity": 0.7 },
       maxzoom: 14,
     });
-  }
+  });
   if (!map.getLayer("lcz-low-layer")) {
     map.addSource("lcz-low-source", {
       type: "raster",
