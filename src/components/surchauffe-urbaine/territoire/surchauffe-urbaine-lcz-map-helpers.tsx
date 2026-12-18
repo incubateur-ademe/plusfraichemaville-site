@@ -1,6 +1,6 @@
 "use client";
 
-import maplibregl, { MapLayerMouseEvent } from "maplibre-gl";
+import { Popup, type Map as MapLibreMap, type MapLayerMouseEvent } from "maplibre-gl";
 import { customCaptureException } from "@/src/lib/sentry/sentryCustomMessage";
 
 export const handleMapClick = async (event: MapLayerMouseEvent) => {
@@ -61,25 +61,22 @@ export const handleMapClick = async (event: MapLayerMouseEvent) => {
           content += `<b>${labels[key]}</b> : ${props[key]}<br/>`;
         }
       }
-      new maplibregl.Popup({
+      new Popup({
         className: "custom-maplibre-popup",
       })
         .setLngLat([point.lng, point.lat])
         .setHTML(content)
         .addTo(map);
     } else {
-      new maplibregl.Popup().setLngLat([point.lng, point.lat]).setHTML("Aucune donnée LCZ pour cette zone.").addTo(map);
+      new Popup().setLngLat([point.lng, point.lat]).setHTML("Aucune donnée LCZ pour cette zone.").addTo(map);
     }
   } catch (e) {
     customCaptureException(`Erreur lors de la récupération des données LCZ, [${point.lng},${point.lat}]`, e);
-    new maplibregl.Popup()
-      .setLngLat([point.lng, point.lat])
-      .setHTML("Erreur lors de la récupération des données LCZ.")
-      .addTo(map);
+    new Popup().setLngLat([point.lng, point.lat]).setHTML("Erreur lors de la récupération des données LCZ.").addTo(map);
   }
 };
 
-export const addLCZLayers = (map: maplibregl.Map) => {
+export const addLCZLayers = (map: MapLibreMap) => {
   //Must use env variable in query to bypass browser cache between prod & staging
   const environment = process.env.NEXT_PUBLIC_SENTRY_ENV ?? "development";
   if (!map.getLayer("lcz-high-layer")) {

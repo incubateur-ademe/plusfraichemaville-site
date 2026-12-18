@@ -7,6 +7,8 @@ import Image from "next/image";
 import clsx from "clsx";
 import { MapSelectorControl, mapStyles } from "carte-facile";
 import { AnnuaireMapLegend } from "@/src/components/annuaire/map/annuaire-map-legend";
+import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
+import "@/src/lib/maplibre/setup-maplibre-worker";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./carte-facile.css";
 import { AnnuaireMapClusters } from "@/src/components/annuaire/map/annuaire-map-clusters";
@@ -48,7 +50,7 @@ const AnnuaireMapClient = ({ markers, mapFocus, className }: AnnuaireMapClientPr
     }
   }, []);
 
-  const loadImage = (map: maplibregl.Map, url: string, name: string) => {
+  const loadImage = (map: MapLibreMap, url: string, name: string) => {
     map.loadImage(url).then((image) => {
       if (image && !map.hasImage(name)) {
         map.addImage(name, image.data);
@@ -129,7 +131,7 @@ const AnnuaireMapClient = ({ markers, mapFocus, className }: AnnuaireMapClientPr
     const map = mapRef.current?.getMap();
     if (!map) return;
 
-    const source = map.getSource("projets") as maplibregl.GeoJSONSource;
+    const source = map.getSource("projets") as GeoJSONSource;
     source.getClusterExpansionZoom(clusterId).then((zoom) => {
       map.easeTo({
         center: coordinates,
@@ -148,10 +150,7 @@ const AnnuaireMapClient = ({ markers, mapFocus, className }: AnnuaireMapClientPr
       const point = feature.geometry as Point;
       handleClusterClick(clusterId, point.coordinates as [number, number]);
     } else {
-      handleMarkerClick({
-        ...feature.properties,
-        geocode: JSON.parse(feature.properties.geocode as string),
-      } as CustomMarker);
+      handleMarkerClick(feature.properties as CustomMarker);
     }
   };
 
