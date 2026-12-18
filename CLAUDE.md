@@ -118,7 +118,7 @@ The project maximizes use of React Server Components for content pages. Client c
 
 - **NextAuth.js** with custom configuration in `src/lib/next-auth/auth.ts`
 - **Agent Connect** OAuth provider for government employees
-- Middleware protects private routes (regex: `/espace-projet.*`, `/info-perso.*`)
+- Proxy protects private routes (regex: `/espace-projet.*`, `/info-perso.*`)
 - User creation triggers:
   1. Fetch organization info from Sirene API
   2. Auto-attach to collectivité if applicable
@@ -127,7 +127,7 @@ The project maximizes use of React Server Components for content pages. Client c
 
 ### Security & Error Handling
 
-- Content Security Policy configured in middleware with nonce
+- Content Security Policy configured in proxy (`src/proxy.ts`, ex-middleware) with nonce
 - CSP headers include trusted domains for Matomo, maps
 - Protected routes require authentication
 - CSRF protection via NextAuth
@@ -215,7 +215,7 @@ Create one component per file.
 - **Route groups** use parentheses syntax: `(private)`, `(auth)`
 - **Strapi cache** TTL configured via `CMS_CACHE_TTL` env var
 - **Server Actions** are the primary data mutation pattern (not API routes)
-- **Middleware** handles both authentication and CSP headers
+- **Proxy** (`src/proxy.ts`, formerly middleware) handles both authentication and CSP headers
 - Always run icon updates before build: `react-dsfr optimize-css`
 
 ## Testing Locally

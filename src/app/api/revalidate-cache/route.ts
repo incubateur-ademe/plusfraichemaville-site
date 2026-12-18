@@ -22,10 +22,10 @@ export async function POST(request: NextRequest) {
   try {
     const payload: StrapiWebhookPayload = await request.json();
     if (payload.model === "webinaire") {
-      revalidateTag("webinaires");
+      revalidateTag("webinaires", { expire: 0 });
       return NextResponse.json({ message: "Successfully revalidated webinaires" }, { status: 200 });
     } else if (payload.model === "retourExperience") {
-      revalidateTag("get-rex-aquagir");
+      revalidateTag("get-rex-aquagir", { expire: 0 });
       return NextResponse.json({ message: "Successfully revalidated get-rex-aquagir" }, { status: 200 });
     }
     return NextResponse.json({ message: "Nothing to revalidate" }, { status: 200 });
@@ -33,9 +33,9 @@ export async function POST(request: NextRequest) {
     console.log("No body found, process manual tag revalidition", tag ?? "strapi");
     try {
       if (tag != null) {
-        revalidateTag(tag);
+        revalidateTag(tag, { expire: 0 });
       } else {
-        revalidateTag("strapi");
+        revalidateTag("strapi", { expire: 0 });
       }
       return NextResponse.json({ message: "Successfully revalidated cache" }, { status: 200 });
     } catch (error) {

@@ -80,14 +80,6 @@ const nextConfig = {
       },
     ];
   },
-  webpack: (config) => {
-    config.module.rules.push({
-      test: /\.woff2$/,
-      type: "asset/resource",
-    });
-    config.optimization.splitChunks.minSize = 50000;
-    return config;
-  },
   images: {
     remotePatterns: [
       {
@@ -123,7 +115,7 @@ const nextConfig = {
 
 module.exports = nextConfig;
 
-const { withSentryConfig } = require("@sentry/nextjs");
+const { withSentryConfig } = require("@sentry/nextjs/config");
 
 module.exports = withSentryConfig(module.exports, {
   // For all available options, see:
@@ -142,17 +134,8 @@ module.exports = withSentryConfig(module.exports, {
   // Upload a larger set of source maps for prettier stack traces (increases build time)
   widenClientFileUpload: true,
 
-  webpack: {
-    // Enables automatic instrumentation of Vercel Cron Monitors. (Does not yet work with App Router route handlers.)
-    // See the following for more information:
-    // https://docs.sentry.io/product/crons/
-    // https://vercel.com/docs/cron-jobs
-    automaticVercelMonitors: false,
-
-    // Tree-shaking options for reducing bundle size
-    treeshake: {
-      // Automatically tree-shake Sentry logger statements to reduce bundle size
-      removeDebugLogging: true,
-    },
+  // Tree-shake Sentry SDK debug logger statements (works with both Turbopack and webpack)
+  bundleSizeOptimizations: {
+    excludeDebugStatements: true,
   },
 });
