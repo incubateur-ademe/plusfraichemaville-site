@@ -1,6 +1,6 @@
 import Checkbox from "@codegouvfr/react-dsfr/Checkbox";
 import { AnnuaireFiltersAccordion } from "./annuaire-filters-accordion";
-import { BUDGET_RANGES, BudgetRangeKey } from "../helpers";
+import { BUDGET_RANGES, BudgetRangeKey } from "@/src/helpers/budget-ranges";
 
 type AnnuaireFilterBudgetProps = {
   selectedBudget: BudgetRangeKey[];

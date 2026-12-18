@@ -4,14 +4,16 @@ import { ObjectifDeveloppementDurable } from "@/src/lib/strapi/types/api/objecti
 export default function ObjectifsDeveloppementDurable({
   objectifs,
   imageSize = 100,
+  titleClassName = "font-bold",
 }: {
   objectifs: ObjectifDeveloppementDurable[] | undefined;
   imageSize?: number;
+  titleClassName?: string;
 }) {
   if (objectifs && objectifs.length > 0) {
     return (
       <div>
-        <div className={"font-bold"}>Objectifs du Développement Durable</div>
+        <div className={titleClassName}>Objectifs du Développement Durable</div>
         <div className={"flex flex-wrap gap-2"}>
           {objectifs.map((odd) => (
             <Image
@@ -21,7 +23,6 @@ export default function ObjectifsDeveloppementDurable({
               title={odd.description || ""}
               width={imageSize}
               height={imageSize}
-              className={"rounded-xl"}
             />
           ))}
         </div>

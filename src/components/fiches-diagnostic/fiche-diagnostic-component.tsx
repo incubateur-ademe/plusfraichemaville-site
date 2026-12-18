@@ -1,7 +1,7 @@
-import { FicheDiagnosticHeader } from "./fiche-diagnostic-header";
 import { FicheDiagnosticBlocs } from "./fiche-diagnostic-blocs";
 import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 import { getFullUrl, PFMV_ROUTES } from "@/src/helpers/routes";
+import { FicheDiagnosticHeader } from "@/src/components/fiche-diagnostic/fiche-diagnostic-header";
 
 type FicheDiagnosticProps = {
   ficheDiagnostic: FicheDiagnostic;

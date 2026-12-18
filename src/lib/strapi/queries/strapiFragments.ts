@@ -58,6 +58,7 @@ export const FICHE_SOLUTION_SMALL_CARD_INFO_FRAGMENT = `fragment FicheSolutionSm
     ...ImageInfo
   }
   type_solution
+  description_courte
   slug
 }`;
 
@@ -84,7 +85,6 @@ export const FICHE_DIAGNOSTIC_CARD_INFO_FRAGMENT = `fragment FicheDiagnosticCard
     description
   }
   type_livrables
-  echelle_spatiale
   lien_rex_diagnostics ${ficheDiagnosticRetourExperienceDiagnosticFilter()} {
     documentId
     retour_experience_diagnostic {

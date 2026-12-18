@@ -10,7 +10,7 @@ export default function ItemRetourExperience({
   level: "title" | "subtitle";
 }) {
   const TitleTag = level === "title" ? "h2" : "h3";
-  const titleClasses = level === "title" ? "text-3xl mt-10 mb-3" : "text-xl mt-5 mb-2";
+  const titleClasses = level === "title" ? "fr-h2 mt-10" : "fr-h3 mt-5";
 
   return !content ? null : (
     <>

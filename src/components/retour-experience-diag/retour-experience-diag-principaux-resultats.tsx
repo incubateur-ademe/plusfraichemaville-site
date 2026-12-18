@@ -29,8 +29,8 @@ export const RetourExperienceDiagPrincipauxResultats = ({
   }
 
   return (
-    <div className="mb-20">
-      <h2 className="mb-4">Principaux résultats</h2>
+    <div>
+      <h2 className="fr-h2">Principaux résultats</h2>
       <div className="flex flex-col gap-12 md:flex-row">
         <CmsRichText label={content} />
         <div className="relative w-96 shrink-0">
@@ -48,7 +48,7 @@ export const RetourExperienceDiagPrincipauxResultats = ({
                     className="max-h-60 w-full object-cover"
                     containerClassName="size-full"
                     src={getStrapiImageUrl(image.image, STRAPI_IMAGE_KEY_SIZE.medium)}
-                    alt={image.caption ?? "image fiche rex"}
+                    alt=""
                     unoptimized
                   />
                   <div className="mt-4 text-xs text-dsfr-text-mention-grey">{image.caption}</div>

@@ -17,7 +17,7 @@ const TEMPORALITE_LONG: TemporaliteRetourExperience = {
   label: "Long terme",
 };
 
-const TEMPORALITES_RETOUR_EXPERIENCE = [TEMPORALITE_SHORT, TEMPORALITE_AVERAGE, TEMPORALITE_LONG];
+export const TEMPORALITES_RETOUR_EXPERIENCE = [TEMPORALITE_SHORT, TEMPORALITE_AVERAGE, TEMPORALITE_LONG];
 
 export const getTemporaliteLabelFromCode = (code?: string | undefined) =>
   TEMPORALITES_RETOUR_EXPERIENCE.find((temporalite) => temporalite.code === code)?.label || code;

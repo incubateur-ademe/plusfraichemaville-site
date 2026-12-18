@@ -47,6 +47,7 @@ model User {
   nom                               String?
   prenom                            String?
   poste                             String?
+  fonction_principale               String?
   nom_etablissement                 String?
   siren                             String?
   siren_info                        Json?

@@ -2,7 +2,6 @@ import { createStore } from "zustand/vanilla";
 import { AidesTerritoiresAide } from "@/src/components/financement/types";
 import { PartageOverviewDeleteOrQuitModaleState } from "@/src/components/espace-projet/utilisateurs-projet/partage-overview-delete-or-quit-modale";
 import { PartageOverviewMemberStatusAdminProps } from "@/src/components/espace-projet/utilisateurs-projet/partage-overview-member-status-accepted-admin";
-import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 
 export type CurrentEstimation = {
   id: number;
@@ -18,7 +17,6 @@ interface ModalState {
   showInfoViewerMode: boolean;
   showAvailableProjetForUser: boolean;
   currentAnnuaireRexProjet: string | null;
-  currentFicheDiagnostic: FicheDiagnostic | null;
 }
 
 export type ModalActions = {
@@ -30,7 +28,6 @@ export type ModalActions = {
   setShowInfoViewerMode: (_showInfoViewerMode: boolean) => void;
   setShowAvailableProjetForUser: (_showAvailableProjetForUser: boolean) => void;
   setAnnuaireRexProjetSlug: (_annuaireRexProjetSlug: string | null) => void;
-  setCurrentFicheDiagnostic: (_currentFicheDiagnostic: FicheDiagnostic | null) => void;
 };
 
 export type ModalStore = ModalState & ModalActions;
@@ -44,7 +41,6 @@ export const defaultInitState: ModalState = {
   showInfoViewerMode: false,
   showAvailableProjetForUser: false,
   currentAnnuaireRexProjet: null,
-  currentFicheDiagnostic: null,
 };
 
 export const initModalStore = (): ModalState => {
@@ -65,6 +61,5 @@ export const createModalStore = (initState: ModalState = defaultInitState) => {
       set(() => ({ showAvailableProjetForUser: showAvailableProjetForUser })),
     setAnnuaireRexProjetSlug: (annuaireRexProjetSlug) =>
       set(() => ({ currentAnnuaireRexProjet: annuaireRexProjetSlug })),
-    setCurrentFicheDiagnostic: (ficheDiagnostic) => set(() => ({ currentFicheDiagnostic: ficheDiagnostic })),
   }));
 };

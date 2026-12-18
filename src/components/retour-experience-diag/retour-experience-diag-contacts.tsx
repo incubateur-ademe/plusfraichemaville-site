@@ -24,7 +24,7 @@ export const RetourExperienceDiagContacts = ({ contacts }: RetourExperienceDiagC
   }
 
   return (
-    <div className="my-20">
+    <div className="basis-[40%]">
       <h2 className="mb-5 text-[18px]">Contacts</h2>
       <RetourExperienceDiagContactBloc
         contacts={collectivites}

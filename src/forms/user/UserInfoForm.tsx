@@ -12,6 +12,7 @@ import { notifications } from "@/src/components/common/notifications";
 import { useUserStore } from "@/src/stores/user/provider";
 import SelectFormField from "@/src/components/common/SelectFormField";
 import { canalAcquisitionUserOptions, CUSTOM_CANAL_ACQUISITION } from "@/src/helpers/canalAcquisition";
+import { fonctionPrincipaleOptions } from "@/src/helpers/fonction-principale";
 import clsx from "clsx";
 import Checkbox from "@codegouvfr/react-dsfr/Checkbox";
 import { Case, Conditional, Default } from "@/src/components/common/conditional-renderer";
@@ -37,6 +38,7 @@ export const UserInfoForm = ({ user, buttonLabel, newUser }: { user: User; butto
       prenom: user.prenom ?? "",
       email: user.email,
       poste: user.poste ?? "",
+      fonctionPrincipale: user.fonction_principale ?? "",
       nomEtablissement: user.nom_etablissement ?? "",
       canalAcquisition: user.canal_acquisition ?? "",
       customCanalAcquisition: user.canal_acquisition ?? "",
@@ -79,11 +81,18 @@ export const UserInfoForm = ({ user, buttonLabel, newUser }: { user: User; butto
         asterisk={true}
         disabled={!!user.nom_etablissement}
       />
+      <SelectFormField
+        control={form.control}
+        path="fonctionPrincipale"
+        label="Ma fonction principale"
+        placeholder="Choisissez une fonction"
+        options={fonctionPrincipaleOptions()}
+        asterisk={true}
+      />
       <InputFormField
         control={form.control}
         path="poste"
         label={user.is_agent_public ? "Mon poste dans l'établissement" : "Mon poste au sein de l'organisation"}
-        asterisk={true}
       />
       {!user.canal_acquisition && (
         <>

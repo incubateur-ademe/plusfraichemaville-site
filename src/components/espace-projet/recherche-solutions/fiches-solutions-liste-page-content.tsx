@@ -1,14 +1,11 @@
+import { FicheSolutionSearchParams } from "@/src/components/ficheSolution/filters/fiche-solution-filters-helpers";
 import { ProtectedEspaceProjetUrl } from "@/src/components/common/protected-espace-projet-url";
 import { BREADCRUMB_SOLUTION_TOUTES_SOLUTIONS } from "@/src/components/espace-projet/banner/breadcrumb-list/espace-projet-breadcurmb-solution";
 import BannerProjetBreadcrumb from "@/src/components/espace-projet/banner/banner-projet-breadcrumb";
 import { RechercheSolutions } from "@/src/components/espace-projet/recherche-solutions/recherche-solutions";
 import { getAllFichesSolutions } from "@/src/lib/strapi/queries/fichesSolutionsQueries";
 
-export type FichesSolutionsListeSearchParams = {
-  espaceFilter: string | undefined;
-  typeSolutionFilter: string | undefined;
-  baisseTemperatureFilter: string | undefined;
-};
+export type FichesSolutionsListeSearchParams = FicheSolutionSearchParams;
 
 /**
  * Contenu partagé entre les routes /fiche-solution/liste, /fiche-solution/liste/arbre et

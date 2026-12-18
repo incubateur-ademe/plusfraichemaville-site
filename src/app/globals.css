@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Absent du CSS DSFR (react-dsfr 1.36.0) : valeur reprise de la maquette Figma DSFR (Options / Illustration) */
+:root {
+  --green-bourgeon-850-200-hover: #77b645;
+}
+
 @layer base {
   input[type="number"]::-webkit-outer-spin-button,
   input[type="number"]::-webkit-inner-spin-button,
@@ -57,10 +62,6 @@
 .fiche-solution-small-vertical-card {
   border-radius: 0.9375rem;
   background: #fff !important;
-}
-
-.pfmv-flat-card {
-  border-radius: 0.9375rem;
 }
 
 .pfmv-strong-card {
@@ -217,6 +218,40 @@
   border-color: #a6a6a6;
 }
 
+/* Onglets au style "navigation tertiaire" DSFR (pas encore disponible dans react-dsfr) */
+.tertiaryNavTabList {
+  display: flex;
+  justify-content: safe center;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: auto;
+  box-shadow: inset 0 -2px 0 0 var(--border-default-grey);
+}
+
+.tertiaryNavTab {
+  margin: 0;
+  height: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  white-space: nowrap;
+  color: var(--text-default-grey);
+  background-color: transparent;
+}
+
+.tertiaryNavTab:hover {
+  background-color: var(--background-default-grey-hover);
+}
+
+.tertiaryNavTab[aria-selected="true"] {
+  color: var(--text-active-blue-france);
+  box-shadow: inset 0 -2px 0 0 var(--border-active-blue-france);
+}
+
+.tertiaryNavTab:focus-visible {
+  outline-offset: -2px;
+}
+
 .customPanel {
   padding: 3rem 0 3rem 0 !important;
 }
@@ -357,10 +392,6 @@
 
 .md-modal .fr-modal__content {
   @apply mb-0;
-}
-
-.fiche-diagnostic-modal .fr-modal__body {
-  @apply bg-dsfr-background-alt-red-marianne;
 }
 
 .fr-consent-banner {
@@ -530,13 +561,7 @@ ul.arrow-list li::before {
   background: #fff;
 }
 
-.fiche-diagnostic-icone {
-  background-image: url("/images/fiches-diagnostic/diag-icone-bg.svg");
-  background-size: contain;
-  background-repeat: no-repeat;
-}
-
-.fiche-diagnostic-icone-thick {
+.fiche-diagnostic-iconetypeSolutionGreenIcon-thick {
   background-image: url("/images/fiches-diagnostic/diag-icone-bg-thick.svg");
   background-size: contain;
   background-repeat: no-repeat;

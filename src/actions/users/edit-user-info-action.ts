@@ -45,6 +45,7 @@ export const editUserInfoAction = async (
         userPrenom: data.prenom,
         userNom: data.nom,
         userPoste: data.poste,
+        fonctionPrincipale: data.fonctionPrincipale,
         canalAcquisition: canalAcquisition,
         nomEtablissement: data.nomEtablissement,
         acceptCommunicationProduit: data.acceptCommunicationProduit,
