@@ -118,7 +118,7 @@ export const authOptions: NextAuthOptions = {
             return JSON.parse(Buffer.from(userInfo.split(".")[1], "base64").toString());
           } catch (err: any) {
             customCaptureException("Error while getting info from AgentConnect", err);
-            throw new Error(err);
+            throw new Error(err, { cause: err });
           }
         },
       },
