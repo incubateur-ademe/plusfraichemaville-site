@@ -3,7 +3,7 @@ import {
   UserProjetWithUser,
   UserProjetWithUserInfos,
 } from "@/src/lib/prisma/prismaCustomTypes";
-import { InvitationStatus, RoleProjet, user_projet } from "@/src/generated/prisma/client";
+import { InvitationStatus, RoleProjet, user_projet } from "@/src/generated/prisma/browser";
 import sortBy from "lodash/sortBy";
 
 type GroupedUserProjet = Partial<Record<InvitationStatus, UserProjetWithUser[]>>;

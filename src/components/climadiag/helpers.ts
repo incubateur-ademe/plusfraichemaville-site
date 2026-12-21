@@ -1,4 +1,4 @@
-import { climadiag } from "@/src/generated/prisma/client";
+import { climadiag } from "@/src/generated/prisma/browser";
 import { Climadiag, ClimadiagTemperatureJourMap, ClimadiagYear, GroupedOptions, Option } from "./types";
 
 const LCZ_PERCENTAGE_COVERAGE_THRESHOLD = 5;

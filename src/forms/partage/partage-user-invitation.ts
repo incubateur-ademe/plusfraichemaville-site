@@ -1,5 +1,5 @@
 import z from "zod";
-import { RoleProjet } from "@/src/generated/prisma/client";
+import { RoleProjet } from "@/src/generated/prisma/browser";
 
 export const PartageUserInvitationSchema = z.object({
   email: z

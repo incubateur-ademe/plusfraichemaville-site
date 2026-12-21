@@ -1,4 +1,4 @@
-import { aide } from "@/src/generated/prisma/client";
+import { aide } from "@/src/generated/prisma/browser";
 import { dateSort } from "@/src/helpers/dateUtils";
 import { AideEditSortFilterType, AidesSortFilters } from "@/src/hooks/use-aide-estimation-edit-sort-method";
 import { ProjetAideWithAide } from "@/src/lib/prisma/prismaCustomTypes";

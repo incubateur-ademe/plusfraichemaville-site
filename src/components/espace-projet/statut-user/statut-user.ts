@@ -1,4 +1,4 @@
-import { StatutUser } from "@/src/generated/prisma/client";
+import { StatutUser } from "@/src/generated/prisma/browser";
 
 type STATUT_USER_BUTTON = {
   label: string;

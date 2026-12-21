@@ -1,5 +1,5 @@
 import { createStore } from "zustand/vanilla";
-import { User } from "@/src/generated/prisma/client";
+import { User } from "@/src/generated/prisma/browser";
 import { SolutionTabIds, SolutionTabIdType } from "@/src/stores/user/helper";
 import { SORT_TEMPERATURE } from "@/src/helpers/aideDecisionSortFilter";
 

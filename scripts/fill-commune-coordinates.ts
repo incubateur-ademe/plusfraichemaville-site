@@ -82,7 +82,7 @@ async function main() {
   for (let i = 0; i < toUpdate.length; i += BATCH_SIZE) {
     const batch = toUpdate.slice(i, i + BATCH_SIZE);
     updated += await prismaClient.$executeRaw`
-      UPDATE "commune" AS c
+      UPDATE pfmv."commune" AS c
       SET "latitude" = v.latitude, "longitude" = v.longitude
       FROM UNNEST(
         ${batch.map((row) => row.insee)}::text[],

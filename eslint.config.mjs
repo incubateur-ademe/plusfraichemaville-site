@@ -55,7 +55,7 @@ export default defineConfig([
       "next.config.js",
       "postcss.config.js",
       "src/lib/strapi/types/*",
-      "src/generated/prisma/client/*",
+      "src/generated/prisma/**",
       "src/generated/strapi/*",
       "tailwind.config.js",
       "next-env.d.ts",
