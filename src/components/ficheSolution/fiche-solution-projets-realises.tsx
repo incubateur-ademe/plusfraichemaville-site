@@ -1,7 +1,9 @@
 import RetourExperienceCard from "@/src/components/retourExperience/retour-experience-card";
 import { GenericLink } from "@/src/components/common/generic-links/generic-link";
-import { SolutionRetourExperience } from "@/src/lib/strapi/types/api/solution-retour-experience";
+import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
 import { RetourExperience } from "@/src/lib/strapi/types/api/retour-experience";
+
+type SolutionRetourExperience = FicheSolution["solution_retour_experiences"][number];
 
 type FicheSolutionProjetsRealisesProps = {
   solutionRetourExperiences?: SolutionRetourExperience[];

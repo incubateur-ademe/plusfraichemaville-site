@@ -1,6 +1,6 @@
 import { RetourExperience } from "@/src/lib/strapi/types/api/retour-experience";
 import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
-import { Media } from "@/src/lib/strapi/types/common/Media";
+import { StrapiImage } from "@/src/lib/strapi/types/common/strapi-image";
 
 export const getCreditsImageForFicheSolution = (ficheSolution: FicheSolution | null) => {
   if (!ficheSolution) {
@@ -21,7 +21,7 @@ export const getCreditsImageForRetourExperience = (retourExperience: RetourExper
   return Array.from(credits);
 };
 
-const addImageCreditToSet = (creditsSet: Set<string>, image?: Media | null) => {
+const addImageCreditToSet = (creditsSet: Set<string>, image?: StrapiImage | null) => {
   const imageCredit = image?.caption;
   if (imageCredit) creditsSet.add(imageCredit);
 };

@@ -5,14 +5,14 @@ import { getTypeSolutionFromCode } from "@/src/helpers/type-fiche-solution";
 import { PFMV_ROUTES } from "@/src/helpers/routes";
 import clsx from "clsx";
 import { useParams } from "next/navigation";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 import LinkWithoutPrefetch from "@/src/components/common/link-without-prefetch";
 
 export default function FicheSolutionSmallHorizontalCard({
   ficheSolution,
   className,
 }: {
-  ficheSolution: FicheSolution;
+  ficheSolution: FicheSolutionCardData;
   className?: string;
 }) {
   const typeSolution = getTypeSolutionFromCode(ficheSolution.type_solution);

@@ -1,3 +1,4 @@
+import { strapiJsonToStringArray } from "@/src/lib/strapi/helpers/strapiArrayUtils";
 import { RetourExperience } from "@/src/lib/strapi/types/api/retour-experience";
 import { getRegionLabelFromCode } from "@/src/helpers/regions";
 import {
@@ -8,7 +9,7 @@ import {
   SearchableWebinaire,
 } from "@/src/components/recherche/recherche-types";
 import { espaceCodesToEspacesSearchKeywords } from "@/src/helpers/type-espace-filter";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 import { getTypeSolutionFromCode } from "@/src/helpers/type-fiche-solution";
 import { getClimatLabelFromCode } from "@/src/helpers/retourExperience/climatRetourExperience";
 import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
@@ -63,7 +64,7 @@ export const mapFicheDiagnosticToSearchableFD = (ficheDiagnostic: FicheDiagnosti
 };
 
 export const mapFicheSolutionToSearchableFS = (
-  ficheSolution: FicheSolution,
+  ficheSolution: FicheSolutionCardData,
   avecTypeEspace: boolean = true,
 ): SearchableFicheSolution => {
   const typeSolution = getTypeSolutionFromCode(ficheSolution.type_solution);
@@ -71,7 +72,7 @@ export const mapFicheSolutionToSearchableFS = (
     ...ficheSolution,
     searchableKey: [
       "fiche solution",
-      avecTypeEspace ? espaceCodesToEspacesSearchKeywords(ficheSolution.types_espace) : "",
+      avecTypeEspace ? espaceCodesToEspacesSearchKeywords(strapiJsonToStringArray(ficheSolution.types_espace)) : "",
       typeSolution?.searchKeywords,
       typeSolution?.label,
       ficheSolution.titre,

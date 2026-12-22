@@ -5,7 +5,7 @@ import {
 } from "@/src/lib/aidesTerritoires/types";
 import { captureError } from "@/src/lib/sentry/sentryCustomMessage";
 import * as Sentry from "@sentry/nextjs";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 import { customRevalidateTag } from "@/src/helpers/revalidate-tag-call";
 
 const TOKEN_VALIDITY_IN_SECONDS = 86400;
@@ -18,7 +18,7 @@ export const filterNonLiveAides = (
   return { ...aidesResponse, results: filteredAides, count: filteredAides.length ?? 0 };
 };
 
-export const extractMotsClesFromFichesSolutions = (fichesAttributes: FicheSolution[]) => {
+export const extractMotsClesFromFichesSolutions = (fichesAttributes: FicheSolutionCardData[]) => {
   return fichesAttributes
     .map((ficheSolution) => ficheSolution.aides_territoires_mots_cles || ficheSolution.titre)
     .join(";")

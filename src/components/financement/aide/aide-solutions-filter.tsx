@@ -1,7 +1,7 @@
 import { isEmpty } from "@/src/helpers/listUtils";
 import { PFMV_ROUTES } from "@/src/helpers/routes";
 import { getTypeSolutionFromCode } from "@/src/helpers/type-fiche-solution";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 import Tag from "@codegouvfr/react-dsfr/Tag";
 import LinkWithoutPrefetch from "@/src/components/common/link-without-prefetch";
 import { useImmutableSwrWithFetcher } from "@/src/hooks/use-swr-with-fetcher";
@@ -19,7 +19,7 @@ export const AideSolutionsFilter = ({
   toggleFicheSolution,
   allFicheSolutionIds,
 }: AideSolutionsFilterProps) => {
-  const { data: ficheSolutions } = useImmutableSwrWithFetcher<FicheSolution[]>(
+  const { data: ficheSolutions } = useImmutableSwrWithFetcher<FicheSolutionCardData[]>(
     allFicheSolutionIds.length > 0 ? makeFicheSolutionUrlApi(allFicheSolutionIds) : "",
   );
   const currentProjetId = useProjetsStore((state) => state.currentProjetId);

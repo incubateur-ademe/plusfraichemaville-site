@@ -11,7 +11,7 @@ import { getProjetFichesIdsByType } from "@/src/components/common/generic-save-f
 import { TypeFiche } from "@/src/helpers/common";
 import { useImmutableSwrWithFetcher, useSwrWithFetcher } from "@/src/hooks/use-swr-with-fetcher";
 import { makeFicheSolutionUrlApi } from "@/src/components/ficheSolution/helpers";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 import { notifications } from "@/src/components/common/notifications";
 import { exportSyntheseProjetAction } from "@/src/actions/projets/export-synthese-projet-action";
 import { ProjetSyntheseFormData, ProjetSyntheseFormSchema } from "./projet-synthese-form-schema";
@@ -48,7 +48,7 @@ export const ProjetSyntheseForm = ({ currentProjet }: ProjetSyntheseFormProps) =
   const selectedFichesSolutionsIds =
     getProjetFichesIdsByType({ projet: currentProjet, typeFiche: TypeFiche.solution }) ?? [];
 
-  const { data: fichesSolutions, isLoading } = useImmutableSwrWithFetcher<FicheSolution[]>(
+  const { data: fichesSolutions, isLoading } = useImmutableSwrWithFetcher<FicheSolutionCardData[]>(
     selectedFichesSolutionsIds.length > 0 ? makeFicheSolutionUrlApi(selectedFichesSolutionsIds) : null,
   );
 

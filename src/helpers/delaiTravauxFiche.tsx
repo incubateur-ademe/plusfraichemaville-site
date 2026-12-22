@@ -46,7 +46,7 @@ export const ALL_DELAIS_TRAVAUX_FICHE_SOLUTION: DelaiTravauxFiche[] = [
   DELAI_TRAVAUX_SLOW,
 ];
 
-export const getDelaiTravauxFiche = (typeFiche: TypeFiche, delaiMin?: number, delaiMax?: number) =>
+export const getDelaiTravauxFiche = (typeFiche: TypeFiche, delaiMin?: number | null, delaiMax?: number | null) =>
   delaiMin == undefined || delaiMax == undefined
     ? null
     : ALL_DELAIS_TRAVAUX_FICHE_SOLUTION.find(

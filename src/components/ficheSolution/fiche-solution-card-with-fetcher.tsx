@@ -4,7 +4,7 @@ import { useImmutableSwrWithFetcher } from "@/src/hooks/use-swr-with-fetcher";
 import FicheSolutionCard, { FicheSolutionCardProps } from "./fiche-solution-card";
 import { makeFicheSolutionCompleteUrlApi, makeFicheSolutionUrlApi } from "./helpers";
 import { FicheCardSkeleton } from "../common/fiche-card-skeleton";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 
 interface FicheSolutionCardWithFetcherProps extends Omit<FicheSolutionCardProps, "ficheSolution"> {
   complete: boolean;
@@ -13,7 +13,7 @@ interface FicheSolutionCardWithFetcherProps extends Omit<FicheSolutionCardProps,
 
 export const FicheSolutionCardWithFetcher = ({ complete, id, ...props }: FicheSolutionCardWithFetcherProps) => {
   const urlMaker = complete ? makeFicheSolutionCompleteUrlApi : makeFicheSolutionUrlApi;
-  const { data, isLoading } = useImmutableSwrWithFetcher<FicheSolution[]>(urlMaker([id]));
+  const { data, isLoading } = useImmutableSwrWithFetcher<FicheSolutionCardData[]>(urlMaker([id]));
 
   return !data && isLoading ? (
     <FicheCardSkeleton />

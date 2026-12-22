@@ -7,7 +7,7 @@ import Image from "next/image";
 import { TypeFiche } from "@/src/helpers/common";
 import { useImmutableSwrWithFetcher } from "@/src/hooks/use-swr-with-fetcher";
 import { makeFicheSolutionCompleteUrlApi } from "../ficheSolution/helpers";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 import { getProjetFichesIdsByType } from "@/src/components/common/generic-save-fiche/helpers";
 
 const IMAGE_SLICE_INDEX = 5;
@@ -44,7 +44,9 @@ const TableauDeBordSFicheImages = ({ selectedFichesIds }: { selectedFichesIds?: 
 };
 
 const TableauDeBordFicheSolutionImage = ({ ficheSolutionId }: { ficheSolutionId: string }) => {
-  const { data } = useImmutableSwrWithFetcher<FicheSolution[]>(makeFicheSolutionCompleteUrlApi([ficheSolutionId]));
+  const { data } = useImmutableSwrWithFetcher<FicheSolutionCardData[]>(
+    makeFicheSolutionCompleteUrlApi([ficheSolutionId]),
+  );
   const ficheSolution = data && data[0];
   return (
     <div className="mr-2 h-10 w-10 shrink-0 overflow-hidden rounded-[50%]">

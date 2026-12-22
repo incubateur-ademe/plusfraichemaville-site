@@ -1,6 +1,6 @@
 import FicheSolutionCard from "./fiche-solution-card";
 import { getFullUrl, PFMV_ROUTES } from "@/src/helpers/routes";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 import { FicheSolutionFilters } from "@/src/components/ficheSolution/filters/fiche-solution-filters";
 import {
   FicheSolutionSearchParams,
@@ -9,7 +9,7 @@ import {
 
 type FichesSolutionsProps = {
   searchParams: FicheSolutionSearchParams;
-  allFichesSolutions: FicheSolution[];
+  allFichesSolutions: FicheSolutionCardData[];
 };
 
 export function FichesSolutions({ searchParams, allFichesSolutions }: FichesSolutionsProps) {

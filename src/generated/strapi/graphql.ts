@@ -163,6 +163,74 @@ export type DepartementFiltersInput = {
   updatedAt?: DateTimeFilterInput | null | undefined;
 };
 
+export type Enum_Cobenefice_Icone =
+  | 'abriter_biodiversite'
+  | 'ameliorer_bien_etre_sante'
+  | 'ameliorer_qualite_air'
+  | 'creer_lien_social'
+  | 'faire_economies_eau_potable'
+  | 'filtrer_pollutions_preserver_qualite_eaux'
+  | 'gerer_eaux_pluviales'
+  | 'prevenir_risques_innondation'
+  | 'prolongee_durabilite_equipement'
+  | 'reduide_place_voiture_en_ville'
+  | 'reduire_consommations_energetiques'
+  | 'reduire_nuisances_sonores'
+  | 'rendre_espaces_publics_plus_accueillants'
+  | 'rendre_ville_plus_ludique'
+  | 'sensibiliser_vivant_nature'
+  | 'sequestrer_du_carbone';
+
+export type Enum_Fichesolution_Cout_Entretien_Unite =
+  | 'kiloWatt'
+  | 'lineaire'
+  | 'megaWattHeure'
+  | 'metreCarre'
+  | 'metreCube'
+  | 'unite';
+
+export type Enum_Fichesolution_Cout_Unite =
+  | 'megaWattHeure'
+  | 'metreCarre';
+
+export type Enum_Fichesolution_Portee_Baisse_Temperature =
+  | 'air'
+  | 'interieur'
+  | 'ressentie'
+  | 'surface';
+
+export type Enum_Fichesolution_Type_Solution =
+  | 'bleue'
+  | 'douce'
+  | 'grise'
+  | 'verte';
+
+export type Enum_Materiau_Cout_Unite =
+  | 'kiloWatt'
+  | 'lineaire'
+  | 'megaWattHeure'
+  | 'metreCarre'
+  | 'metreCube'
+  | 'unite';
+
+export type Enum_Retourexperience_Climat_Actuel =
+  | 'equatorial'
+  | 'mediterraneen'
+  | 'oceanique'
+  | 'semi_aride'
+  | 'semi_continental'
+  | 'tempere'
+  | 'tropical';
+
+export type Enum_Retourexperience_Climat_Futur =
+  | 'equatorial'
+  | 'mediterraneen'
+  | 'oceanique'
+  | 'semi_aride'
+  | 'semi_continental'
+  | 'tempere'
+  | 'tropical';
+
 export type FicheSolutionFiltersInput = {
   aides_territoires_mots_cles?: StringFilterInput | null | undefined;
   and?: Array<FicheSolutionFiltersInput | null | undefined> | null | undefined;
@@ -441,6 +509,39 @@ export type GetAllChartesQueryVariables = Exact<{
 
 export type GetAllChartesQuery = { chartes: Array<{ documentId: string, nom_collectivite: string | null, annee_signature: string, departement: { code: string, nom: string | null }, retour_experiences: Array<{ slug: string, titre: string } | null> } | null> };
 
+export type GetFichesSolutionsCompleteQueryVariables = Exact<{
+  status?: PublicationStatus | null | undefined;
+  filters?: FicheSolutionFiltersInput | null | undefined;
+  publishedFicheSolutionFilters?: FicheSolutionFiltersInput | null | undefined;
+  solutionRetourExperienceFilters?: SolutionRetourExperienceFiltersInput | null | undefined;
+}>;
+
+
+export type GetFichesSolutionsCompleteQuery = { ficheSolutions: Array<{ description: string, description_estimation: string | null, en_savoir_plus: string | null, contexte_titre: string, contexte_description: string, rafraichissement_attendu_description: string | null, credits: string | null, cout_minimum_entretien: number | null, cout_maximum_entretien: number | null, cout_entretien_unite: Enum_Fichesolution_Cout_Entretien_Unite | null, cout_entretien_description: string | null, point_vigilance: string | null, updatedAt: string | null, publishedAt: string | null, documentId: string, titre: string, type_solution: Enum_Fichesolution_Type_Solution | null, description_courte: string, cout_minimum: number | null, cout_maximum: number | null, cout_unite: Enum_Fichesolution_Cout_Unite | null, baisse_temperature: number | null, portee_baisse_temperature: Enum_Fichesolution_Portee_Baisse_Temperature | null, libelle_avantage_solution: string | null, delai_travaux_minimum: number | null, delai_travaux_maximum: number | null, types_espace: unknown, slug: string, aides_territoires_mots_cles: string | null, cobenefices: Array<{ documentId: string, icone: Enum_Cobenefice_Icone | null, description: string } | null>, solution_retour_experiences: Array<{ retour_experience: { documentId: string, titre: string, climat_actuel: Enum_Retourexperience_Climat_Actuel | null, climat_futur: Enum_Retourexperience_Climat_Futur | null, slug: string, types_espaces: unknown, region: { code: string } | null, image_principale: { url: string, formats: unknown, caption: string | null } | null } | null } | null>, fiches_solutions_complementaires: Array<{ documentId: string, titre: string, type_solution: Enum_Fichesolution_Type_Solution | null, description_courte: string, cout_minimum: number | null, cout_maximum: number | null, cout_unite: Enum_Fichesolution_Cout_Unite | null, baisse_temperature: number | null, portee_baisse_temperature: Enum_Fichesolution_Portee_Baisse_Temperature | null, libelle_avantage_solution: string | null, delai_travaux_minimum: number | null, delai_travaux_maximum: number | null, types_espace: unknown, slug: string, aides_territoires_mots_cles: string | null, image_principale: { url: string, formats: unknown, caption: string | null } | null } | null>, materiaux: Array<{ documentId: string, titre: string, description: string, cout_maximum_fourniture: number | null, cout_minimum_fourniture: number | null, cout_minimum_entretien: number | null, cout_maximum_entretien: number | null, cout_unite: Enum_Materiau_Cout_Unite, image: { url: string, formats: unknown, caption: string | null } | null } | null>, etapes_diagnostic: Array<{ id: string, titre: string, description: string } | null> | null, etapes_mise_en_oeuvre: Array<{ id: string, titre: string, description: string } | null> | null, etapes_entretien: Array<{ id: string, titre: string, description: string } | null> | null, oups: Array<{ id: string, description: string, titre: string, solutions_reparatrices: Array<{ documentId: string, titre: string, type_solution: Enum_Fichesolution_Type_Solution | null, description_courte: string, cout_minimum: number | null, cout_maximum: number | null, cout_unite: Enum_Fichesolution_Cout_Unite | null, baisse_temperature: number | null, portee_baisse_temperature: Enum_Fichesolution_Portee_Baisse_Temperature | null, libelle_avantage_solution: string | null, delai_travaux_minimum: number | null, delai_travaux_maximum: number | null, types_espace: unknown, slug: string, aides_territoires_mots_cles: string | null, image_principale: { url: string, formats: unknown, caption: string | null } | null } | null> } | null> | null, image_principale: { url: string, formats: unknown, caption: string | null } | null } | null> };
+
+export type GetFichesSolutionsCardQueryVariables = Exact<{
+  status?: PublicationStatus | null | undefined;
+  filters?: FicheSolutionFiltersInput | null | undefined;
+  sort?: Array<string | null | undefined> | string | null | undefined;
+}>;
+
+
+export type GetFichesSolutionsCardQuery = { ficheSolutions: Array<{ documentId: string, titre: string, type_solution: Enum_Fichesolution_Type_Solution | null, description_courte: string, cout_minimum: number | null, cout_maximum: number | null, cout_unite: Enum_Fichesolution_Cout_Unite | null, baisse_temperature: number | null, portee_baisse_temperature: Enum_Fichesolution_Portee_Baisse_Temperature | null, libelle_avantage_solution: string | null, delai_travaux_minimum: number | null, delai_travaux_maximum: number | null, types_espace: unknown, slug: string, aides_territoires_mots_cles: string | null, image_principale: { url: string, formats: unknown, caption: string | null } | null } | null> };
+
+export type GetFichesSolutionsCardWithCobeneficesQueryVariables = Exact<{
+  status?: PublicationStatus | null | undefined;
+  sort?: Array<string | null | undefined> | string | null | undefined;
+}>;
+
+
+export type GetFichesSolutionsCardWithCobeneficesQuery = { ficheSolutions: Array<{ documentId: string, titre: string, type_solution: Enum_Fichesolution_Type_Solution | null, description_courte: string, cout_minimum: number | null, cout_maximum: number | null, cout_unite: Enum_Fichesolution_Cout_Unite | null, baisse_temperature: number | null, portee_baisse_temperature: Enum_Fichesolution_Portee_Baisse_Temperature | null, libelle_avantage_solution: string | null, delai_travaux_minimum: number | null, delai_travaux_maximum: number | null, types_espace: unknown, slug: string, aides_territoires_mots_cles: string | null, cobenefices: Array<{ documentId: string, icone: Enum_Cobenefice_Icone | null, description: string } | null>, image_principale: { url: string, formats: unknown, caption: string | null } | null } | null> };
+
+export type ImageInfoFragment = { url: string, formats: unknown, caption: string | null };
+
+export type FicheSolutionCardInfoFragment = { documentId: string, titre: string, type_solution: Enum_Fichesolution_Type_Solution | null, description_courte: string, cout_minimum: number | null, cout_maximum: number | null, cout_unite: Enum_Fichesolution_Cout_Unite | null, baisse_temperature: number | null, portee_baisse_temperature: Enum_Fichesolution_Portee_Baisse_Temperature | null, libelle_avantage_solution: string | null, delai_travaux_minimum: number | null, delai_travaux_maximum: number | null, types_espace: unknown, slug: string, aides_territoires_mots_cles: string | null, image_principale: { url: string, formats: unknown, caption: string | null } | null };
+
+export type RetourExperienceCardInfoFragment = { documentId: string, titre: string, climat_actuel: Enum_Retourexperience_Climat_Actuel | null, climat_futur: Enum_Retourexperience_Climat_Futur | null, slug: string, types_espaces: unknown, region: { code: string } | null, image_principale: { url: string, formats: unknown, caption: string | null } | null };
+
 export type GetAllWebinairesQueryVariables = Exact<{
   status?: PublicationStatus | null | undefined;
 }>;
@@ -466,7 +567,59 @@ export class TypedDocumentString<TResult, TVariables>
     return this.value;
   }
 }
-
+export const ImageInfoFragmentDoc = new TypedDocumentString(`
+    fragment ImageInfo on UploadFile {
+  url
+  formats
+  caption
+}
+    `, {"fragmentName":"ImageInfo"}) as unknown as TypedDocumentString<ImageInfoFragment, unknown>;
+export const FicheSolutionCardInfoFragmentDoc = new TypedDocumentString(`
+    fragment FicheSolutionCardInfo on FicheSolution {
+  documentId
+  titre
+  type_solution
+  description_courte
+  image_principale {
+    ...ImageInfo
+  }
+  cout_minimum
+  cout_maximum
+  cout_unite
+  baisse_temperature
+  portee_baisse_temperature
+  libelle_avantage_solution
+  delai_travaux_minimum
+  delai_travaux_maximum
+  types_espace
+  slug
+  aides_territoires_mots_cles
+}
+    fragment ImageInfo on UploadFile {
+  url
+  formats
+  caption
+}`, {"fragmentName":"FicheSolutionCardInfo"}) as unknown as TypedDocumentString<FicheSolutionCardInfoFragment, unknown>;
+export const RetourExperienceCardInfoFragmentDoc = new TypedDocumentString(`
+    fragment RetourExperienceCardInfo on RetourExperience {
+  documentId
+  titre
+  climat_actuel
+  climat_futur
+  slug
+  types_espaces
+  region {
+    code
+  }
+  image_principale {
+    ...ImageInfo
+  }
+}
+    fragment ImageInfo on UploadFile {
+  url
+  formats
+  caption
+}`, {"fragmentName":"RetourExperienceCardInfo"}) as unknown as TypedDocumentString<RetourExperienceCardInfoFragment, unknown>;
 export const GetAllChartesDocument = new TypedDocumentString(`
     query GetAllChartes($status: PublicationStatus, $retourExperienceFilters: RetourExperienceFiltersInput) {
   chartes(status: $status) {
@@ -484,6 +637,181 @@ export const GetAllChartesDocument = new TypedDocumentString(`
   }
 }
     `) as unknown as TypedDocumentString<GetAllChartesQuery, GetAllChartesQueryVariables>;
+export const GetFichesSolutionsCompleteDocument = new TypedDocumentString(`
+    query GetFichesSolutionsComplete($status: PublicationStatus, $filters: FicheSolutionFiltersInput, $publishedFicheSolutionFilters: FicheSolutionFiltersInput, $solutionRetourExperienceFilters: SolutionRetourExperienceFiltersInput) {
+  ficheSolutions(status: $status, filters: $filters) {
+    ...FicheSolutionCardInfo
+    description
+    description_estimation
+    en_savoir_plus
+    cobenefices {
+      documentId
+      icone
+      description
+    }
+    contexte_titre
+    contexte_description
+    rafraichissement_attendu_description
+    solution_retour_experiences(filters: $solutionRetourExperienceFilters) {
+      retour_experience {
+        ...RetourExperienceCardInfo
+      }
+    }
+    fiches_solutions_complementaires(filters: $publishedFicheSolutionFilters) {
+      ...FicheSolutionCardInfo
+    }
+    credits
+    materiaux {
+      documentId
+      titre
+      image {
+        ...ImageInfo
+      }
+      description
+      cout_maximum_fourniture
+      cout_minimum_fourniture
+      cout_minimum_entretien
+      cout_maximum_entretien
+      cout_unite
+    }
+    cout_minimum_entretien
+    cout_maximum_entretien
+    cout_entretien_unite
+    cout_entretien_description
+    etapes_diagnostic {
+      id
+      titre
+      description
+    }
+    etapes_mise_en_oeuvre {
+      id
+      titre
+      description
+    }
+    etapes_entretien {
+      id
+      titre
+      description
+    }
+    point_vigilance
+    oups {
+      id
+      description
+      titre
+      solutions_reparatrices(filters: $publishedFicheSolutionFilters) {
+        ...FicheSolutionCardInfo
+      }
+    }
+    updatedAt
+    publishedAt
+  }
+}
+    fragment ImageInfo on UploadFile {
+  url
+  formats
+  caption
+}
+fragment FicheSolutionCardInfo on FicheSolution {
+  documentId
+  titre
+  type_solution
+  description_courte
+  image_principale {
+    ...ImageInfo
+  }
+  cout_minimum
+  cout_maximum
+  cout_unite
+  baisse_temperature
+  portee_baisse_temperature
+  libelle_avantage_solution
+  delai_travaux_minimum
+  delai_travaux_maximum
+  types_espace
+  slug
+  aides_territoires_mots_cles
+}
+fragment RetourExperienceCardInfo on RetourExperience {
+  documentId
+  titre
+  climat_actuel
+  climat_futur
+  slug
+  types_espaces
+  region {
+    code
+  }
+  image_principale {
+    ...ImageInfo
+  }
+}`) as unknown as TypedDocumentString<GetFichesSolutionsCompleteQuery, GetFichesSolutionsCompleteQueryVariables>;
+export const GetFichesSolutionsCardDocument = new TypedDocumentString(`
+    query GetFichesSolutionsCard($status: PublicationStatus, $filters: FicheSolutionFiltersInput, $sort: [String]) {
+  ficheSolutions(status: $status, filters: $filters, sort: $sort) {
+    ...FicheSolutionCardInfo
+  }
+}
+    fragment ImageInfo on UploadFile {
+  url
+  formats
+  caption
+}
+fragment FicheSolutionCardInfo on FicheSolution {
+  documentId
+  titre
+  type_solution
+  description_courte
+  image_principale {
+    ...ImageInfo
+  }
+  cout_minimum
+  cout_maximum
+  cout_unite
+  baisse_temperature
+  portee_baisse_temperature
+  libelle_avantage_solution
+  delai_travaux_minimum
+  delai_travaux_maximum
+  types_espace
+  slug
+  aides_territoires_mots_cles
+}`) as unknown as TypedDocumentString<GetFichesSolutionsCardQuery, GetFichesSolutionsCardQueryVariables>;
+export const GetFichesSolutionsCardWithCobeneficesDocument = new TypedDocumentString(`
+    query GetFichesSolutionsCardWithCobenefices($status: PublicationStatus, $sort: [String]) {
+  ficheSolutions(status: $status, sort: $sort) {
+    ...FicheSolutionCardInfo
+    cobenefices {
+      documentId
+      icone
+      description
+    }
+  }
+}
+    fragment ImageInfo on UploadFile {
+  url
+  formats
+  caption
+}
+fragment FicheSolutionCardInfo on FicheSolution {
+  documentId
+  titre
+  type_solution
+  description_courte
+  image_principale {
+    ...ImageInfo
+  }
+  cout_minimum
+  cout_maximum
+  cout_unite
+  baisse_temperature
+  portee_baisse_temperature
+  libelle_avantage_solution
+  delai_travaux_minimum
+  delai_travaux_maximum
+  types_espace
+  slug
+  aides_territoires_mots_cles
+}`) as unknown as TypedDocumentString<GetFichesSolutionsCardWithCobeneficesQuery, GetFichesSolutionsCardWithCobeneficesQueryVariables>;
 export const GetAllWebinairesDocument = new TypedDocumentString(`
     query GetAllWebinaires($status: PublicationStatus) {
   webinaires(status: $status, sort: "jour_evenement:asc") {

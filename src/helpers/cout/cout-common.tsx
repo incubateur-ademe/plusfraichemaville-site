@@ -54,5 +54,5 @@ const ALL_UNITES_COUT: UniteCout[] = [
   UNITE_COUT_KILOWATT,
 ];
 
-export const getUniteCoutFromCode = (code?: string) =>
+export const getUniteCoutFromCode = (code?: string | null) =>
   ALL_UNITES_COUT.find((cout) => cout.code === code) || UNITE_COUT_METRE_CARRE;

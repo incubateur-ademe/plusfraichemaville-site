@@ -5,7 +5,7 @@ import { PropsWithChildren } from "react";
 import { getStrapiImageUrl, STRAPI_IMAGE_KEY_SIZE } from "@/src/lib/strapi/strapiClient";
 import { makeFicheSolutionUrlApi } from "./helpers";
 import { useImmutableSwrWithFetcher } from "@/src/hooks/use-swr-with-fetcher";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 
 export function FicheSolutionSmallCard({
   ficheSolutionId,
@@ -17,7 +17,7 @@ export function FicheSolutionSmallCard({
   onClick?: () => void;
   className?: string;
 } & PropsWithChildren) {
-  const { data } = useImmutableSwrWithFetcher<FicheSolution[]>(makeFicheSolutionUrlApi([ficheSolutionId]));
+  const { data } = useImmutableSwrWithFetcher<FicheSolutionCardData[]>(makeFicheSolutionUrlApi([ficheSolutionId]));
 
   const ficheSolution = data && data[0];
 

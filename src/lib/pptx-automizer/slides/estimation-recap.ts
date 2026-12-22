@@ -5,7 +5,7 @@ import { mergeTextRunsInElement, stripSvgBlipExtension } from "../helpers";
 import { PptxSlideElement, PptxTemplateTag } from "../types";
 import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
 import { Materiau } from "@/src/lib/strapi/types/api/materiau";
-import { Media } from "@/src/lib/strapi/types/common/Media";
+import { StrapiImage } from "@/src/lib/strapi/types/common/strapi-image";
 import { EstimationFicheSolution, EstimationMateriau } from "@/src/lib/prisma/prismaCustomTypes";
 import {
   getLabelCoutEntretienByQuantite as getLabelCoutEntretienByQuantiteMateriau,
@@ -84,7 +84,7 @@ const hideElements = (slide: ISlide, names: PptxSlideElement[]) =>
 // own single row — same idea as the materiaux slide (4)'s MateriauRowData.
 type RecapMateriauRow = {
   imageKey: string;
-  image: Media | undefined;
+  image: StrapiImage | null | undefined;
   titre: string;
   quantiteLabel: string;
   coutInvestissementLabel: string;
@@ -203,7 +203,7 @@ const formatTotalLabel = (min: number, max: number, suffix: string) =>
  * placeholder picture.
  */
 export const loadEstimationRecapImages = async (pres: Automizer, recapDataList: RecapFicheSolutionData[]) => {
-  const imagesByKey = new Map<string, Media>();
+  const imagesByKey = new Map<string, StrapiImage>();
   recapDataList.forEach((data) => {
     data.rows.forEach((row) => {
       if (row.image) {

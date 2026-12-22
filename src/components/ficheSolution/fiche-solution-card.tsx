@@ -5,7 +5,7 @@ import clsx from "clsx";
 import Card from "@codegouvfr/react-dsfr/Card";
 import { useParams } from "next/navigation";
 import { GenericSaveFiche } from "../common/generic-save-fiche";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 import { TypeFiche } from "@/src/helpers/common";
 import { getTypeSolutionFromCode } from "@/src/helpers/type-fiche-solution";
 import { PFMV_ROUTES } from "@/src/helpers/routes";
@@ -14,7 +14,7 @@ import { SolutionBadge } from "@/src/components/ficheSolution/solution-badge";
 import { FicheSolutionCardInfos } from "@/src/components/ficheSolution/fiche-solution-card-infos";
 
 export type FicheSolutionCardProps = {
-  ficheSolution: FicheSolution;
+  ficheSolution: FicheSolutionCardData;
   titleHeadingLevel?: "h2" | "h3" | "h4" | "h5" | "h6";
   extraUrlParams?: { param: string; value: string }[];
   className?: string;

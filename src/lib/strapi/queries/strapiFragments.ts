@@ -1,3 +1,4 @@
+import { graphql } from "@/src/generated/strapi/gql";
 import { ficheDiagnosticRetourExperienceDiagnosticFilter } from "./commonStrapiFilters";
 
 // Strapi v5 GraphQL responses are flat: no more `Entity`/`data`/`attributes` wrappers, relations and
@@ -173,3 +174,54 @@ export const IMAGE_WITH_CAPTION_FRAGMENT = `fragment ImageWithCaptionInfo on Com
   }
   caption
 }`;
+
+// Fragments typés (graphql-codegen) : référencés par leur nom dans les requêtes écrites avec `graphql(...)`,
+// le codegen ajoute automatiquement leur définition au document généré.
+// Les versions « string » ci-dessus restent utilisées par les requêtes pas encore migrées.
+export const ImageInfoFragment = graphql(`
+  fragment ImageInfo on UploadFile {
+    url
+    formats
+    caption
+  }
+`);
+
+export const FicheSolutionCardInfoFragment = graphql(`
+  fragment FicheSolutionCardInfo on FicheSolution {
+    documentId
+    titre
+    type_solution
+    description_courte
+    image_principale {
+      ...ImageInfo
+    }
+    cout_minimum
+    cout_maximum
+    cout_unite
+    baisse_temperature
+    portee_baisse_temperature
+    libelle_avantage_solution
+    delai_travaux_minimum
+    delai_travaux_maximum
+    types_espace
+    slug
+    aides_territoires_mots_cles
+  }
+`);
+
+export const RetourExperienceCardInfoFragment = graphql(`
+  fragment RetourExperienceCardInfo on RetourExperience {
+    documentId
+    titre
+    climat_actuel
+    climat_futur
+    slug
+    types_espaces
+    region {
+      code
+    }
+    image_principale {
+      ...ImageInfo
+    }
+  }
+`);

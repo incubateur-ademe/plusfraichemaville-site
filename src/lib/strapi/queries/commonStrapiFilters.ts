@@ -20,6 +20,17 @@ export const getStrapiPublicationStatus = () => strapiStatus;
 export const getStrapiPublishedRelationFilter = () =>
   strapiShowStatuses === "LIVE" ? { publishedAt: { notNull: true } } : undefined;
 
+// Équivalent de `solutionRetourExperienceFilter()` sous forme de variable GraphQL.
+export const getStrapiSolutionRetourExperienceFilter = () =>
+  strapiShowStatuses === "LIVE"
+    ? {
+        and: [
+          { fiche_solution: { publishedAt: { notNull: true } } },
+          { retour_experience: { publishedAt: { notNull: true } } },
+        ],
+      }
+    : undefined;
+
 export const solutionRetourExperienceFilter = () =>
   strapiShowStatuses === "LIVE"
     ? "(filters:{and: [{fiche_solution: {publishedAt: {notNull: true}}}" +

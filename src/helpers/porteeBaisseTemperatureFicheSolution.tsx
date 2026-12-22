@@ -32,5 +32,5 @@ export const ALL_PORTEES_BAISSE_TEMPERATURE_FICHE_SOLUTION: PorteeBaisseTemperat
   PORTEE_RESSENTIE,
 ];
 
-export const getPorteeBaisseTemperatureLabelFromCode = (porteeCode?: string) =>
+export const getPorteeBaisseTemperatureLabelFromCode = (porteeCode?: string | null) =>
   ALL_PORTEES_BAISSE_TEMPERATURE_FICHE_SOLUTION.find((portee) => porteeCode === portee.code)?.label || PORTEE_AIR.label;

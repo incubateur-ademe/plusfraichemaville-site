@@ -3,7 +3,7 @@
 import { Button } from "@codegouvfr/react-dsfr/Button";
 import { useImmutableSwrWithFetcher } from "@/src/hooks/use-swr-with-fetcher";
 import { makeFicheSolutionCompleteUrlApi } from "@/src/components/ficheSolution/helpers";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 import { EstimationWithAides } from "@/src/lib/prisma/prismaCustomTypes";
 import { isFicheSolutionEstimated } from "@/src/helpers/estimation";
 import { FicheSolutionSmallCard } from "../ficheSolution/fiche-solution-small-card";
@@ -21,7 +21,7 @@ export const FicheSolutionSmallCardWithActions = ({
   isEditMode?: boolean;
   onEdit(ficheSolutionId: string): void;
 }) => {
-  const { data: ficheSolutionData } = useImmutableSwrWithFetcher<FicheSolution[]>(
+  const { data: ficheSolutionData } = useImmutableSwrWithFetcher<FicheSolutionCardData[]>(
     makeFicheSolutionCompleteUrlApi([ficheSolutionId]),
   );
   const ficheSolution = ficheSolutionData?.[0];

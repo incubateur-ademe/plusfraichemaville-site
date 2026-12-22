@@ -1,5 +1,5 @@
 import sharp from "sharp";
-import { Media } from "@/src/lib/strapi/types/common/Media";
+import { StrapiImage } from "@/src/lib/strapi/types/common/strapi-image";
 import { getStrapiImageUrl, STRAPI_IMAGE_KEY_SIZE } from "@/src/lib/strapi/strapiClient";
 
 // Shared by every slide module that swaps a placeholder picture for a Strapi image (materiau
@@ -9,7 +9,7 @@ import { getStrapiImageUrl, STRAPI_IMAGE_KEY_SIZE } from "@/src/lib/strapi/strap
 
 export const getImagePngFilename = (imageKey: string) => `${imageKey}.png`;
 
-export const loadImagePngBuffer = async (image: Media) => {
+export const loadImagePngBuffer = async (image: StrapiImage) => {
   const imageUrl = getStrapiImageUrl(image, STRAPI_IMAGE_KEY_SIZE.small);
   const response = await fetch(imageUrl);
   if (!response.ok) {
