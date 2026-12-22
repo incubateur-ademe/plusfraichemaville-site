@@ -58,15 +58,6 @@ export const createEstimation = async (
           cout_min_entretien: 0,
           cout_max_investissement: 0,
           cout_min_investissement: 0,
-          estimation_materiaux: {
-            createMany: {
-              data:
-                ficheSolution.materiaux?.map((materiau) => ({
-                  materiau_id: materiau.documentId,
-                  quantite: 0,
-                })) || [],
-            },
-          },
         },
         include: { estimation_materiaux: true },
       });
@@ -221,15 +212,6 @@ export const addFichesSolutionsToEstimation = async (
           cout_min_entretien: 0,
           cout_max_investissement: 0,
           cout_min_investissement: 0,
-          estimation_materiaux: {
-            createMany: {
-              data:
-                ficheSolution.materiaux?.map((materiau) => ({
-                  materiau_id: materiau.documentId,
-                  quantite: 0,
-                })) || [],
-            },
-          },
         },
         include: { estimation_materiaux: true },
       });

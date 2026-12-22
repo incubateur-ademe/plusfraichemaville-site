@@ -3,7 +3,7 @@ import { EstimationFicheSolution } from "@/src/lib/prisma/prismaCustomTypes";
 import { getUniteCoutFromCode } from "@/src/helpers/cout/cout-common";
 import { Materiau } from "@/src/lib/strapi/types/api/materiau";
 import { constructPluralString } from "@/src/helpers/common";
-import { useFichesSolutionsTitles } from "@/src/hooks/use-fiches-solutions-titles";
+import { useEstimationFichesSolutions } from "@/src/hooks/use-estimation-fiches-solutions";
 import clsx from "clsx";
 
 interface OtherUsagesMateriauProps {
@@ -25,21 +25,18 @@ export default function OtherUsagesMateriau({
   showQuantity = true,
   className,
 }: OtherUsagesMateriauProps) {
-  const { solutionTitles, isFichesSolutionsTitlesLoading } = useFichesSolutionsTitles(allEstimationsFichesSolutions);
+  const { allFichesSolutions } = useEstimationFichesSolutions(allEstimationsFichesSolutions);
 
   const otherUsages =
-    allEstimationsFichesSolutions?.filter(
-      (efs) =>
-        efs.fiche_solution_id !== ficheSolutionId &&
-        efs.estimation_materiaux.some((em) => em.materiau_id === materiauId),
+    allFichesSolutions?.filter(
+      (fs) => fs.documentId !== ficheSolutionId && fs.materiaux?.some((m) => m.documentId === materiauId),
     ) || [];
 
   const uniteCoutMateriau = getUniteCoutFromCode(materiau?.cout_unite);
 
-  const otherQuantity = otherUsages.reduce((acc, efs) => {
-    const em = efs.estimation_materiaux.find(
-      (m) => m.materiau_id === materiauId && efs.fiche_solution_id !== ficheSolutionId,
-    );
+  const otherQuantity = otherUsages.reduce((acc, fs) => {
+    const efs = allEstimationsFichesSolutions.find((e) => e.fiche_solution_id === fs.documentId);
+    const em = efs?.estimation_materiaux.find((m) => m.materiau_id === materiauId);
     return acc + (em?.quantite || 0);
   }, 0);
   const totalQuantity = currentMateriauQuantity + otherQuantity;
@@ -56,17 +53,11 @@ export default function OtherUsagesMateriau({
         <Tooltip
           kind="hover"
           title={
-            isFichesSolutionsTitlesLoading ? (
-              <div className="min-w-36">
-                <div className="mb-2 h-4 w-3/4 animate-pulse rounded bg-dsfr-contrast-grey" />
-              </div>
-            ) : (
-              <ul>
-                {otherUsages.map((u) => (
-                  <li key={u.id}>{solutionTitles?.[u.fiche_solution_id]}</li>
-                ))}
-              </ul>
-            )
+            <ul>
+              {otherUsages.map((fs) => (
+                <li key={fs.documentId}>{fs.titre}</li>
+              ))}
+            </ul>
           }
         >
           <i className="fr-icon-information-line fr-icon--sm" aria-hidden="true"></i>
