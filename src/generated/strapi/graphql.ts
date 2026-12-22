@@ -441,6 +441,13 @@ export type GetAllChartesQueryVariables = Exact<{
 
 export type GetAllChartesQuery = { chartes: Array<{ documentId: string, nom_collectivite: string | null, annee_signature: string, departement: { code: string, nom: string | null }, retour_experiences: Array<{ slug: string, titre: string } | null> } | null> };
 
+export type GetAllWebinairesQueryVariables = Exact<{
+  status?: PublicationStatus | null | undefined;
+}>;
+
+
+export type GetAllWebinairesQuery = { webinaires: Array<{ documentId: string, titre: string | null, description: string | null, lien_inscription: string | null, jour_evenement: string | null, heure_debut: string | null, heure_fin: string | null, lien_replay: string | null, lien_btn_secondaire: string | null, label_btn_secondaire: string | null } | null> };
+
 export class TypedDocumentString<TResult, TVariables>
   extends String
   implements DocumentTypeDecoration<TResult, TVariables>
@@ -477,3 +484,19 @@ export const GetAllChartesDocument = new TypedDocumentString(`
   }
 }
     `) as unknown as TypedDocumentString<GetAllChartesQuery, GetAllChartesQueryVariables>;
+export const GetAllWebinairesDocument = new TypedDocumentString(`
+    query GetAllWebinaires($status: PublicationStatus) {
+  webinaires(status: $status, sort: "jour_evenement:asc") {
+    documentId
+    titre
+    description
+    lien_inscription
+    jour_evenement
+    heure_debut
+    heure_fin
+    lien_replay
+    lien_btn_secondaire
+    label_btn_secondaire
+  }
+}
+    `) as unknown as TypedDocumentString<GetAllWebinairesQuery, GetAllWebinairesQueryVariables>;

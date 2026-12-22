@@ -89,7 +89,7 @@ export const SEARCH_KEYS_FICHE_DIAGNOSTIC = ["searchableKey"];
 export const SEARCH_KEYS_REX_DIAGNOSTIC = ["searchableKey"];
 export const SEARCH_KEYS_WEBINAIRES = ["searchableKey"];
 
-export const normalizeText = (text: string | undefined): string =>
+export const normalizeText = (text?: string | null): string =>
   text
     ? text
         .normalize("NFD")
