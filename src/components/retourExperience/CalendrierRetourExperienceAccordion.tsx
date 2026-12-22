@@ -1,6 +1,8 @@
 import Accordion from "@codegouvfr/react-dsfr/Accordion";
 import CmsRichText from "@/src/components/common/CmsRichText";
-import { Calendrier } from "@/src/lib/strapi/types/components/retour-experience/Calendrier";
+import { RetourExperience } from "@/src/lib/strapi/types/api/retour-experience";
+
+type Calendrier = NonNullable<RetourExperience["calendrier"]>[number];
 
 export default function CalendrierRetourExperienceAccordion({
   etapes,

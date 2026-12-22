@@ -3,7 +3,6 @@ import { FicheDiagnosticMiseEnOeuvreBloc } from "./fiche-diagnostic-bloc-meo";
 import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 import { FicheDiagnosticBlocText } from "./fiche-diagnostic-bloc-text";
 import { FicheDiagnosticBlocRetourExperience } from "@/src/components/fiches-diagnostic/fiche-diagnostic-bloc-retour-experience";
-import { getCreditsImageForFicheDiagnostic } from "@/src/helpers/credits-image";
 import { FicheDiagnosticDiagnosticsComplementaires } from "@/src/components/fiches-diagnostic/fiche-diagnostic-diagnostics-complementaires";
 import { isEmpty } from "@/src/helpers/listUtils";
 import { CreditsComponent } from "@/src/components/common/credits-component";
@@ -14,7 +13,6 @@ type FicheDiagnosticBlocsProps = {
 
 export const FicheDiagnosticBlocs = ({ ficheDiagnostic }: FicheDiagnosticBlocsProps) => {
   const attributes = ficheDiagnostic;
-  const creditsImage = getCreditsImageForFicheDiagnostic(attributes);
   return (
     <div>
       <div className="fr-container fr-mb-7w">
@@ -38,9 +36,6 @@ export const FicheDiagnosticBlocs = ({ ficheDiagnostic }: FicheDiagnosticBlocsPr
         )}
         {!!attributes.partenaire && (
           <CreditsComponent label="Crédits" credits={attributes.partenaire} className="fr-mb-6w" />
-        )}
-        {creditsImage.length > 0 && (
-          <CreditsComponent label="Crédits images" credits={creditsImage.join(", ")} className="fr-mb-6w" />
         )}
       </div>
       {!isEmpty(attributes.fiches_diagnostics_associees) && (

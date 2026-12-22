@@ -2,7 +2,12 @@ import clsx from "clsx";
 import { formatNumberWithSpaces, IconColorsType, TypeFiche } from "@/src/helpers/common";
 import { getUniteCoutFromCode, UNITE_COUT_MEGAWATTHEURE } from "@/src/helpers/cout/cout-common";
 import { ReactNode } from "react";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolution, FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
+
+type FicheSolutionCoutEntretien = Pick<
+  FicheSolution,
+  "cout_minimum_entretien" | "cout_maximum_entretien" | "cout_entretien_unite"
+>;
 
 type CoutFicheSolution = {
   coutMax(_: TypeFiche): number;
@@ -48,7 +53,12 @@ export const COUT_EXPENSIVE: CoutFicheSolution = {
 
 export const ALL_COUTS_FICHE: CoutFicheSolution[] = [COUT_CHEAP, COUT_AVERAGE, COUT_EXPENSIVE];
 
-export const getCoutFiche = (typeFiche: TypeFiche, coutMin?: number, coutMax?: number, coutUniteCode?: string) => {
+export const getCoutFiche = (
+  typeFiche: TypeFiche,
+  coutMin?: number | null,
+  coutMax?: number | null,
+  coutUniteCode?: string | null,
+) => {
   if (coutMin == undefined || coutMax == undefined) {
     return null;
   }
@@ -58,21 +68,21 @@ export const getCoutFiche = (typeFiche: TypeFiche, coutMin?: number, coutMax?: n
   return ALL_COUTS_FICHE.find((cout) => cout.coutMax(typeFiche) >= (coutMax + coutMin) / 2) || COUT_EXPENSIVE;
 };
 
-export const getLabelCoutFourniture = (ficheSolutionAttributes: FicheSolution) =>
+export const getLabelCoutFourniture = (ficheSolutionAttributes: FicheSolutionCardData) =>
   ficheSolutionAttributes.cout_minimum != null && ficheSolutionAttributes.cout_maximum != null
     ? `de ${formatNumberWithSpaces(ficheSolutionAttributes.cout_minimum)} à ${formatNumberWithSpaces(
         ficheSolutionAttributes.cout_maximum,
       )} € HT / ${getUniteCoutFromCode(ficheSolutionAttributes.cout_unite).unitLabel}`
     : "Coût non disponible";
 
-export const getLabelCoutEntretien = (ficheSolutionAttributes: FicheSolution) =>
+export const getLabelCoutEntretien = (ficheSolutionAttributes: FicheSolutionCoutEntretien) =>
   ficheSolutionAttributes.cout_minimum_entretien != null && ficheSolutionAttributes.cout_maximum_entretien != null
     ? `de ${ficheSolutionAttributes.cout_minimum_entretien} à ${
         ficheSolutionAttributes.cout_maximum_entretien
       } € HT / ${getUniteCoutFromCode(ficheSolutionAttributes.cout_entretien_unite).unitLabel}`
     : "Coût non disponible";
 
-export const getLabelCoutFournitureByQuantite = (ficheSolutionAttributes: FicheSolution, quantite: number) => {
+export const getLabelCoutFournitureByQuantite = (ficheSolutionAttributes: FicheSolutionCardData, quantite: number) => {
   if (ficheSolutionAttributes.cout_minimum == null || ficheSolutionAttributes.cout_maximum == null) {
     return "Coût non disponible";
   } else {
@@ -84,7 +94,10 @@ export const getLabelCoutFournitureByQuantite = (ficheSolutionAttributes: FicheS
   }
 };
 
-export const getLabelCoutEntretienByQuantite = (ficheSolutionAttributes: FicheSolution, quantite: number) => {
+export const getLabelCoutEntretienByQuantite = (
+  ficheSolutionAttributes: FicheSolutionCoutEntretien,
+  quantite: number,
+) => {
   if (
     ficheSolutionAttributes.cout_minimum_entretien == null ||
     ficheSolutionAttributes.cout_maximum_entretien == null

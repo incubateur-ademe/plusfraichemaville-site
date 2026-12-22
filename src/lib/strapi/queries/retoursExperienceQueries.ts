@@ -1,110 +1,139 @@
 "use server";
-import { solutionRetourExperienceFilter, StrapiFilter } from "@/src/lib/strapi/queries/commonStrapiFilters";
-import {
-  FICHE_SOLUTION_SMALL_CARD_INFO_FRAGMENT,
-  RETOUR_EXPERIENCE_CARD_INFO_FRAGMENT,
-  RETOUR_EXPERIENCE_WITH_CONTACTS,
-  SEARCHABLE_REX_PROJET_FRAGMENT,
-  STRAPI_IMAGE_FRAGMENT,
-} from "@/src/lib/strapi/queries/strapiFragments";
-import { strapiGraphQLCall } from "@/src/lib/strapi/strapiClient";
-import { safeReturnStrapiEntities, safeReturnStrapiEntity } from "@/src/lib/strapi/helpers/strapiArrayUtils";
-import { RetourExperience } from "@/src/lib/strapi/types/api/retour-experience";
-import { APIResponseCollection } from "@/src/lib/strapi/types/strapi-custom-types";
 
-const GET_RETOUR_EXPERIENCE_COMPLETE_DATA = (
-  strapiFilter: StrapiFilter,
-) => ` ${STRAPI_IMAGE_FRAGMENT} ${RETOUR_EXPERIENCE_CARD_INFO_FRAGMENT}
-${FICHE_SOLUTION_SMALL_CARD_INFO_FRAGMENT} query {
-  retourExperiences ${strapiFilter.wholeFilterString()} {
-    documentId
-    publishedAt
-    updatedAt
-    titre
-    description
-    slug
-    types_espaces
-    region {
-      code
-    }
-    image_principale {
-      ...ImageInfo
-    }
-    citations {
-      auteur
-      texte
-    }
-    situation_avant {
-      description
-      image {
-        ...ImageInfo
-      }
-    }
-    situation_apres {
-      description
-      image {
-        ...ImageInfo
-      }
-    }
-    solution_retour_experiences ${solutionRetourExperienceFilter()} {
+import { graphql } from "@/src/generated/strapi/gql";
+import type { RetourExperienceFiltersInput } from "@/src/generated/strapi/graphql";
+import { strapiTypedGraphQLCall } from "@/src/lib/strapi/strapiClient";
+import {
+  getStrapiPublicationStatus,
+  getStrapiPublishedRelationFilter,
+  getStrapiSolutionRetourExperienceFilter,
+} from "@/src/lib/strapi/queries/commonStrapiFilters";
+import { safeReturnStrapiEntities, safeReturnStrapiEntity } from "@/src/lib/strapi/helpers/strapiArrayUtils";
+import {
+  RetourExperience,
+  RetourExperienceAquagir,
+  RetourExperienceListData,
+  RetourExperienceWithContacts,
+  SearchableRetourExperienceData,
+} from "@/src/lib/strapi/types/api/retour-experience";
+
+// Après toute modification d'une requête de ce fichier : `pnpm run strapi:codegen`.
+// Les fragments utilisés (`RetourExperienceCardInfo`, `ImageInfo`, …) sont définis dans `strapiFragments.ts`.
+const GET_RETOURS_EXPERIENCE_COMPLETE = graphql(`
+  query GetRetoursExperienceComplete(
+    $status: PublicationStatus
+    $filters: RetourExperienceFiltersInput
+    $publishedRetourExperienceFilters: RetourExperienceFiltersInput
+    $solutionRetourExperienceFilters: SolutionRetourExperienceFiltersInput
+  ) {
+    retourExperiences(status: $status, filters: $filters) {
       documentId
+      publishedAt
+      updatedAt
       titre
       description
-      image {
+      slug
+      types_espaces
+      region {
+        code
+      }
+      image_principale {
         ...ImageInfo
       }
-      fiche_solution {
-        ...FicheSolutionSmallCardInfo
+      citations {
+        auteur
+        texte
       }
-    }
-    calendrier {
-      id
-      titre
-      date
-      description
-    }
-    financement
-    difficultes
-    partenaires
-    ressources
-    credits
-    types_solutions
-    echelle
-    temporalite
-    climat_actuel
-    climat_futur
-    cout
-    porteur
-    contact
-    odds {
-      numero
-    }
-    retour_experiences ${strapiFilter.publicationStateString()} {
-      ...RetourExperienceCardInfo
+      situation_avant {
+        description
+        image {
+          ...ImageInfo
+        }
+      }
+      situation_apres {
+        description
+        image {
+          ...ImageInfo
+        }
+      }
+      solution_retour_experiences(filters: $solutionRetourExperienceFilters) {
+        documentId
+        titre
+        description
+        image {
+          ...ImageInfo
+        }
+        fiche_solution {
+          ...FicheSolutionSmallCardInfo
+        }
+      }
+      calendrier {
+        id
+        titre
+        date
+        description
+      }
+      financement
+      difficultes
+      partenaires
+      ressources
+      credits
+      types_solutions
+      echelle
+      temporalite
+      climat_actuel
+      climat_futur
+      cout
+      porteur
+      contact
+      odds {
+        numero
+        description
+      }
+      retour_experiences(filters: $publishedRetourExperienceFilters) {
+        ...RetourExperienceCardInfo
+      }
     }
   }
-}`;
+`);
 
-const GET_RETOUR_EXPERIENCE_CARD_DATA = (
-  strapiFilter: StrapiFilter,
-) => ` ${STRAPI_IMAGE_FRAGMENT} ${RETOUR_EXPERIENCE_CARD_INFO_FRAGMENT} query {
-    retourExperiences ${strapiFilter.wholeFilterString()} {
+const GET_RETOURS_EXPERIENCE_LIST = graphql(`
+  query GetRetoursExperienceList($status: PublicationStatus, $sort: [String]) {
+    retourExperiences(status: $status, sort: $sort) {
       ...RetourExperienceCardInfo
       temporalite
       cout_euro
     }
-}`;
+  }
+`);
 
-const GET_SEARCHABLE_RETOUR_EXPERIENCE_DATA = (
-  strapiFilter: StrapiFilter,
-) => ` ${STRAPI_IMAGE_FRAGMENT} ${RETOUR_EXPERIENCE_CARD_INFO_FRAGMENT} ${SEARCHABLE_REX_PROJET_FRAGMENT} query {
-    retourExperiences ${strapiFilter.wholeFilterString()} {
-      ...SearchableRexInfo
+const GET_SEARCHABLE_RETOURS_EXPERIENCE = graphql(`
+  query GetSearchableRetoursExperience($status: PublicationStatus, $sort: [String]) {
+    retourExperiences(status: $status, sort: $sort) {
+      ...RetourExperienceCardInfo
+      solution_retour_experiences {
+        documentId
+        titre
+        description
+        image {
+          ...ImageInfo
+        }
+        fiche_solution {
+          documentId
+          titre
+          description_courte
+          types_espace
+          type_solution
+          aides_territoires_mots_cles
+        }
+      }
     }
-}`;
+  }
+`);
 
-const GET_RETOUR_EXPERIENCE_FOR_AQUAGIR_DATA = (strapiFilter: StrapiFilter) => ` ${STRAPI_IMAGE_FRAGMENT} query {
-    retourExperiences ${strapiFilter.wholeFilterString()} {
+const GET_RETOURS_EXPERIENCE_AQUAGIR = graphql(`
+  query GetRetoursExperienceAquagir($status: PublicationStatus, $sort: [String]) {
+    retourExperiences(status: $status, filters: { export_aquagir: { eq: true } }, sort: $sort) {
       documentId
       titre
       description
@@ -132,72 +161,91 @@ const GET_RETOUR_EXPERIENCE_FOR_AQUAGIR_DATA = (strapiFilter: StrapiFilter) => `
         ...ImageInfo
       }
     }
-}`;
+  }
+`);
 
-const GET_RETOUR_EXPERIENCE_CARD_DATA_WITH_CONTACTS = (
-  strapiFilter: StrapiFilter,
-) => ` ${RETOUR_EXPERIENCE_WITH_CONTACTS} query {
-    retourExperiences ${strapiFilter.wholeFilterString()} {
-      ...RetourExperienceWithContactInfo
+const GET_RETOURS_EXPERIENCE_WITH_CONTACTS = graphql(`
+  query GetRetoursExperienceWithContacts(
+    $status: PublicationStatus
+    $filters: RetourExperienceFiltersInput
+    $sort: [String]
+  ) {
+    retourExperiences(status: $status, filters: $filters, sort: $sort) {
+      documentId
+      titre
+      slug
+      cout
+      cout_euro
+      location
+      types_espaces
+      contacts {
+        id
+        label
+        email
+        telephone
+        site_internet
+        type_de_contact
+        sous_type_de_contact
+      }
+      region {
+        code
+      }
     }
-}`;
+  }
+`);
 
 export async function getRetourExperienceBySlug(slug: string): Promise<RetourExperience | null> {
-  const filter = new StrapiFilter(true, [{ attribute: "slug", operator: "eq", value: slug, relation: false }]);
-  const apiResponse = (
-    await strapiGraphQLCall(GET_RETOUR_EXPERIENCE_COMPLETE_DATA(filter), { tag: `get-rex-by-slug-${slug}` })
-  )?.retourExperiences as APIResponseCollection<RetourExperience>;
-  return safeReturnStrapiEntity(apiResponse);
+  const apiResponse = await strapiTypedGraphQLCall(GET_RETOURS_EXPERIENCE_COMPLETE, {
+    tag: `get-rex-by-slug-${slug}`,
+    variables: {
+      status: getStrapiPublicationStatus(),
+      filters: { slug: { eq: slug } },
+      publishedRetourExperienceFilters: getStrapiPublishedRelationFilter(),
+      solutionRetourExperienceFilters: getStrapiSolutionRetourExperienceFilter(),
+    },
+  });
+  return safeReturnStrapiEntity(apiResponse?.retourExperiences);
 }
 
-export async function getRetoursExperiences(): Promise<RetourExperience[]> {
-  const filter = new StrapiFilter(true, [], { attribute: "updatedAt", order: "desc" });
-  const apiResponse = (await strapiGraphQLCall(GET_RETOUR_EXPERIENCE_CARD_DATA(filter), { tag: "get-rex" }))
-    ?.retourExperiences as APIResponseCollection<RetourExperience>;
-  return safeReturnStrapiEntities(apiResponse);
+export async function getRetoursExperiences(): Promise<RetourExperienceListData[]> {
+  const apiResponse = await strapiTypedGraphQLCall(GET_RETOURS_EXPERIENCE_LIST, {
+    tag: "get-rex",
+    variables: { status: getStrapiPublicationStatus(), sort: ["updatedAt:desc"] },
+  });
+  return safeReturnStrapiEntities(apiResponse?.retourExperiences);
 }
 
-export async function getSearchableRetoursExperiences(): Promise<RetourExperience[]> {
-  const filter = new StrapiFilter(true, [], { attribute: "updatedAt", order: "desc" });
-  const apiResponse = (
-    await strapiGraphQLCall(GET_SEARCHABLE_RETOUR_EXPERIENCE_DATA(filter), { tag: "get-searchable-rex" })
-  )?.retourExperiences as APIResponseCollection<RetourExperience>;
-  return safeReturnStrapiEntities(apiResponse);
+export async function getSearchableRetoursExperiences(): Promise<SearchableRetourExperienceData[]> {
+  const apiResponse = await strapiTypedGraphQLCall(GET_SEARCHABLE_RETOURS_EXPERIENCE, {
+    tag: "get-searchable-rex",
+    variables: { status: getStrapiPublicationStatus(), sort: ["updatedAt:desc"] },
+  });
+  return safeReturnStrapiEntities(apiResponse?.retourExperiences);
 }
 
-export async function getRetoursExperiencesWithContacts(): Promise<RetourExperience[]> {
-  const filter = new StrapiFilter(true, [], { attribute: "updatedAt", order: "desc" });
-  const apiResponse = (
-    await strapiGraphQLCall(GET_RETOUR_EXPERIENCE_CARD_DATA_WITH_CONTACTS(filter), { tag: "get-rex-with-contacts" })
-  )?.retourExperiences as APIResponseCollection<RetourExperience>;
-  return safeReturnStrapiEntities(apiResponse);
+const getRetoursExperiencesWithContactsByFilters = async (tag: string, filters?: RetourExperienceFiltersInput) => {
+  const apiResponse = await strapiTypedGraphQLCall(GET_RETOURS_EXPERIENCE_WITH_CONTACTS, {
+    tag,
+    variables: { status: getStrapiPublicationStatus(), filters, sort: ["updatedAt:desc"] },
+  });
+  return safeReturnStrapiEntities(apiResponse?.retourExperiences);
+};
+
+export async function getRetoursExperiencesWithContacts(): Promise<RetourExperienceWithContacts[]> {
+  return getRetoursExperiencesWithContactsByFilters("get-rex-with-contacts");
 }
 
-export async function getRetoursExperiencesWithContactsById(id: string): Promise<RetourExperience | null> {
-  const filter = new StrapiFilter(true, [{ attribute: "documentId", operator: "eq", value: id, relation: false }]);
-  const apiResponse = (
-    await strapiGraphQLCall(GET_RETOUR_EXPERIENCE_CARD_DATA_WITH_CONTACTS(filter), {
-      tag: `get-rex-with-contacts-${id}`,
-    })
-  )?.retourExperiences as APIResponseCollection<RetourExperience>;
-  return safeReturnStrapiEntity(apiResponse);
+export async function getRetoursExperiencesWithContactsById(id: string): Promise<RetourExperienceWithContacts | null> {
+  const retoursExperience = await getRetoursExperiencesWithContactsByFilters(`get-rex-with-contacts-${id}`, {
+    documentId: { eq: id },
+  });
+  return retoursExperience[0] ?? null;
 }
 
-export async function getAquagirRetoursExperiences(): Promise<RetourExperience[] | null> {
-  const filter = new StrapiFilter(
-    true,
-    [
-      {
-        attribute: "export_aquagir",
-        value: true,
-        operator: "eq",
-        relation: false,
-      },
-    ],
-    { attribute: "rank", order: "asc" },
-  );
-  const apiResponse = (
-    await strapiGraphQLCall(GET_RETOUR_EXPERIENCE_FOR_AQUAGIR_DATA(filter), { tag: "get-rex-aquagir" })
-  )?.retourExperiences as APIResponseCollection<RetourExperience>;
-  return safeReturnStrapiEntities(apiResponse);
+export async function getAquagirRetoursExperiences(): Promise<RetourExperienceAquagir[]> {
+  const apiResponse = await strapiTypedGraphQLCall(GET_RETOURS_EXPERIENCE_AQUAGIR, {
+    tag: "get-rex-aquagir",
+    variables: { status: getStrapiPublicationStatus(), sort: ["rank:asc"] },
+  });
+  return safeReturnStrapiEntities(apiResponse?.retourExperiences);
 }

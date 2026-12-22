@@ -11,7 +11,7 @@ import {
   filterNonLiveAides,
 } from "@/src/lib/aidesTerritoires/helpers";
 import { AidesTerritoiresAide } from "@/src/components/financement/types";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 
 const DEFAULT_PERIMETER_ID = "70956-france";
 
@@ -31,7 +31,7 @@ export const fetchAideFromAidesTerritoiresById = async (aideTerritoireAideId: nu
 };
 
 export const searchAidesFromAidesTerritoires = async (
-  fichesSolutions: FicheSolution[],
+  fichesSolutions: FicheSolutionCardData[],
   collectivite: collectivite,
   typeEspace?: string | null,
 ) => {
@@ -45,7 +45,7 @@ export const searchAidesFromAidesTerritoires = async (
   return returnedAides ? filterNonLiveAides(returnedAides) : returnedAides;
 };
 
-export const getNbAidesFromAidesTerritoires = async (fichesSolutions: FicheSolution[]) => {
+export const getNbAidesFromAidesTerritoires = async (fichesSolutions: FicheSolutionCardData[]) => {
   const motsCles = extractMotsClesFromFichesSolutions(fichesSolutions);
   const result = await callAidesTerritoiresApi<IApiAidesTerritoiresPaginatedAides>(
     `${process.env.AIDES_TERRITOIRES_API_URL}/aids/?text=${

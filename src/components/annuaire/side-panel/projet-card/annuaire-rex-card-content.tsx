@@ -1,14 +1,21 @@
+import { strapiJsonToStringArray } from "@/src/lib/strapi/helpers/strapiArrayUtils";
 import Badge from "@codegouvfr/react-dsfr/Badge";
 import { getRegionLabelFromCode } from "@/src/helpers/regions";
 import clsx from "clsx";
 import Tag from "@codegouvfr/react-dsfr/Tag";
 import { formatNumberWithSpaces } from "@/src/helpers/common";
-import { RetourExperience } from "@/src/lib/strapi/types/api/retour-experience";
+import { RetourExperienceWithContacts } from "@/src/lib/strapi/types/api/retour-experience";
 import Button from "@codegouvfr/react-dsfr/Button";
 import { selectEspaceLabelByCode } from "@/src/helpers/type-espace-filter";
 import { GeoJsonAdresse } from "@/src/components/annuaire/types";
 
-export const AnnuaireRexCardContent = ({ data, onClick }: { data: RetourExperience; onClick?: () => void }) => {
+export const AnnuaireRexCardContent = ({
+  data,
+  onClick,
+}: {
+  data: RetourExperienceWithContacts;
+  onClick?: () => void;
+}) => {
   const retourExperienceAttributes = data;
   const nomCollectivite = (retourExperienceAttributes.location as GeoJsonAdresse | null)?.properties?.city;
   return (
@@ -25,7 +32,7 @@ export const AnnuaireRexCardContent = ({ data, onClick }: { data: RetourExperien
             Projet réalisé
           </Badge>
           <div className="flex flex-row flex-wrap items-center gap-1">
-            {retourExperienceAttributes.types_espaces?.map((typeEspace: string) => (
+            {strapiJsonToStringArray(retourExperienceAttributes.types_espaces).map((typeEspace) => (
               <Tag key={typeEspace} small className="!m-0 h-fit">
                 {selectEspaceLabelByCode(typeEspace)}
               </Tag>

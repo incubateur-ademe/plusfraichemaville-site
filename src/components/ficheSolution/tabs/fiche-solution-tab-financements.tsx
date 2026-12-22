@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 import FicheSolutionFinancementsIncentive from "@/src/components/ficheSolution/fiche-solution-financements-incentive";
 import FicheSolutionNbAidesLoader from "@/src/components/ficheSolution/fiche-solution-nb-aides-loader";
 
@@ -8,7 +8,7 @@ export default function FicheSolutionTabFinancements({
   ficheAttributes,
 }: {
   ficheId: string;
-  ficheAttributes: FicheSolution;
+  ficheAttributes: FicheSolutionCardData;
 }) {
   return (
     <div className="text-dsfr-text-title-grey">

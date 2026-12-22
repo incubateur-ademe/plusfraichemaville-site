@@ -4,7 +4,7 @@ import { useUserStore } from "@/src/stores/user/provider";
 import Tabs from "@codegouvfr/react-dsfr/Tabs";
 import { FichesSolutions } from "../../ficheSolution/fiches-solutions";
 import { SolutionTabIds, SolutionTabIdType } from "@/src/stores/user/helper";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 import { AideDecisionContainer } from "@/src/components/espace-projet/recherche-solutions/aide-decision-container";
 import { PFMV_ROUTES } from "@/src/helpers/routes";
 import { useEffect } from "react";
@@ -12,7 +12,7 @@ import { FicheSolutionSearchParams } from "@/src/components/ficheSolution/filter
 
 type RechercheSolutionsProps = {
   searchParams: FicheSolutionSearchParams & { defaultTab?: SolutionTabIdType };
-  allFichesSolutions: FicheSolution[];
+  allFichesSolutions: FicheSolutionCardData[];
 };
 
 export const RechercheSolutions = ({ allFichesSolutions, searchParams }: RechercheSolutionsProps) => {

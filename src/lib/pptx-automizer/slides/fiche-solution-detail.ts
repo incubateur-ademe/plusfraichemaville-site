@@ -12,7 +12,7 @@ import {
 } from "../types";
 import { stripSvgBlipExtension } from "../helpers";
 import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
-import { Icone } from "@/src/lib/strapi/types/api/cobenefice";
+import { CobeneficeIcone } from "@/src/lib/strapi/types/api/cobenefice";
 import { getPorteeBaisseTemperatureLabelFromCode } from "@/src/helpers/porteeBaisseTemperatureFicheSolution";
 import { getLabelCoutFourniture } from "@/src/helpers/cout/cout-fiche-solution";
 
@@ -23,16 +23,16 @@ const getLabelDelaiTravaux = (ficheSolution: FicheSolution) =>
 
 const COBENEFICE_BLANK_ICON = "cobenefice-blank";
 
-const getCobeneficeIconPngFilename = (icone?: Icone) => `${icone ?? COBENEFICE_BLANK_ICON}.png`;
+const getCobeneficeIconPngFilename = (icone?: CobeneficeIcone | null) => `${icone ?? COBENEFICE_BLANK_ICON}.png`;
 
-const getCobeneficeIconPngBuffer = async (icone?: Icone) => {
+const getCobeneficeIconPngBuffer = async (icone?: CobeneficeIcone | null) => {
   const svgPath = path.join(process.cwd(), "public", "images", "cobenefices", `${icone ?? COBENEFICE_BLANK_ICON}.svg`);
   const svgBuffer = await fs.readFile(svgPath);
   return sharp(svgBuffer, { density: 300 }).png().toBuffer();
 };
 
 export const loadCobeneficeIcons = async (pres: Automizer, fichesSolutions: FicheSolution[]) => {
-  const iconesToLoad = new Set<Icone | undefined>();
+  const iconesToLoad = new Set<CobeneficeIcone | null>();
   fichesSolutions.forEach((ficheSolution) => {
     (ficheSolution.cobenefices ?? []).slice(0, MAX_COBENEFICE_SLOTS).forEach((cobenefice) => {
       iconesToLoad.add(cobenefice.icone);

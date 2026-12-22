@@ -1,7 +1,13 @@
 import { dateToStringWithoutTime } from "@/src/helpers/dateUtils";
 import clsx from "clsx";
 
-export const PublishInformation = ({ updatedAt, className }: { updatedAt?: Date; className?: string }) => {
+export const PublishInformation = ({
+  updatedAt,
+  className,
+}: {
+  updatedAt?: Date | string | null;
+  className?: string;
+}) => {
   if (!updatedAt) {
     return null;
   }

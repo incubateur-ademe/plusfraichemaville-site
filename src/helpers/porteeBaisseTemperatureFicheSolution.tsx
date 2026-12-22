@@ -1,27 +1,27 @@
-import { PorteeBaisseTemperature } from "@/src/lib/strapi/types/api/fiche-solution";
+import type { Enum_Fichesolution_Portee_Baisse_Temperature } from "@/src/generated/strapi/graphql";
 
 type PorteeBaisseTemperatureFicheSolution = {
-  code: string;
+  code: Enum_Fichesolution_Portee_Baisse_Temperature;
   label: string;
 };
 
 const PORTEE_AIR: PorteeBaisseTemperatureFicheSolution = {
-  code: PorteeBaisseTemperature.Air,
+  code: "air",
   label: "Baisse médiane de la température de l’air",
 };
 
 const PORTEE_SURFACE: PorteeBaisseTemperatureFicheSolution = {
-  code: PorteeBaisseTemperature.Surface,
+  code: "surface",
   label: "Baisse médiane de la température de surface",
 };
 
 const PORTEE_INTERIEUR: PorteeBaisseTemperatureFicheSolution = {
-  code: PorteeBaisseTemperature.Interieur,
+  code: "interieur",
   label: "Baisse médiane de la température intérieure",
 };
 
 const PORTEE_RESSENTIE: PorteeBaisseTemperatureFicheSolution = {
-  code: PorteeBaisseTemperature.Ressentie,
+  code: "ressentie",
   label: "Baisse maximale attendue de la température ressentie",
 };
 
@@ -32,5 +32,5 @@ export const ALL_PORTEES_BAISSE_TEMPERATURE_FICHE_SOLUTION: PorteeBaisseTemperat
   PORTEE_RESSENTIE,
 ];
 
-export const getPorteeBaisseTemperatureLabelFromCode = (porteeCode?: string) =>
+export const getPorteeBaisseTemperatureLabelFromCode = (porteeCode?: string | null) =>
   ALL_PORTEES_BAISSE_TEMPERATURE_FICHE_SOLUTION.find((portee) => porteeCode === portee.code)?.label || PORTEE_AIR.label;

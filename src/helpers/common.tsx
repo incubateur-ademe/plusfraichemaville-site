@@ -34,15 +34,12 @@ export const ICON_COLOR_FICHE_DIAGNOSTIC: IconColorsType = {
   fadedClass: "text-pfmv-light-grey",
 };
 
-export const formatNumberWithSpaces = (num?: number | string): string => (num ? num.toLocaleString("fr-FR") : "0");
+export const formatNumberWithSpaces = (num?: number | string | null): string =>
+  num ? num.toLocaleString("fr-FR") : "0";
 
 export const extractNameInitiales = (name: string) => {
   const match = name.match(/^[^\s-]+|\S+$/g);
   return match ? match.map((word) => word[0].toUpperCase()).join("") : "";
-};
-
-export const isBoolean = (param: any): boolean => {
-  return typeof param == "boolean";
 };
 
 export const constructPluralString = (nb: number, singular: string, plural: string, showNumber: boolean = true) =>

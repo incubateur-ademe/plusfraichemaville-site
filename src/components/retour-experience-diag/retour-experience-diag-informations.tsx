@@ -9,7 +9,7 @@ type RetourExperienceDiagInformationsProps = {
 
 type Information = {
   title: string;
-  description?: string;
+  description?: string | null;
 };
 
 const InformationColumn = ({ informations }: { informations: Information[] }) => (

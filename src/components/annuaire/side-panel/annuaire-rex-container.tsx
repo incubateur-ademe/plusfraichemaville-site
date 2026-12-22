@@ -3,10 +3,10 @@ import { useSidePanelFetcher } from "../hooks";
 
 import { AnnuaireRexContent } from "./annuaire-rex-content";
 import { AnnuaireRexSkeleton } from "./annuaire-rex-skeleton";
-import { RetourExperience } from "@/src/lib/strapi/types/api/retour-experience";
+import { RetourExperienceWithContacts } from "@/src/lib/strapi/types/api/retour-experience";
 
 export const AnnuaireRexSidePanelContainer = ({ rexId }: { rexId: string }) => {
-  const sidePanel = useSidePanelFetcher<RetourExperience>({
+  const sidePanel = useSidePanelFetcher<RetourExperienceWithContacts>({
     url: GET_REX_WITH_CONTACTS_BY_ID(rexId),
     Skeleton: AnnuaireRexSkeleton,
     Content: AnnuaireRexContent,

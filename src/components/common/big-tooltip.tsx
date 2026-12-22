@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import { PropsWithChildren } from "react";
 
-export const BigTooltip = ({ children, tooltipLabel }: PropsWithChildren<{ tooltipLabel?: string }>) => {
+export const BigTooltip = ({ children, tooltipLabel }: PropsWithChildren<{ tooltipLabel?: string | null }>) => {
   return (
     <div className={"group relative "}>
       {children}

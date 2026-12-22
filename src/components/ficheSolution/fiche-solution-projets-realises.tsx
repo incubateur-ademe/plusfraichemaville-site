@@ -1,7 +1,8 @@
 import RetourExperienceCard from "@/src/components/retourExperience/retour-experience-card";
 import { GenericLink } from "@/src/components/common/generic-links/generic-link";
-import { SolutionRetourExperience } from "@/src/lib/strapi/types/api/solution-retour-experience";
-import { RetourExperience } from "@/src/lib/strapi/types/api/retour-experience";
+import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+
+type SolutionRetourExperience = FicheSolution["solution_retour_experiences"][number];
 
 type FicheSolutionProjetsRealisesProps = {
   solutionRetourExperiences?: SolutionRetourExperience[];
@@ -30,11 +31,14 @@ export const FicheSolutionProjetsRealises = ({ solutionRetourExperiences }: Fich
       </hgroup>
 
       <ul className="m-0 flex w-full list-none flex-row gap-6 overflow-x-auto p-1 pb-4 [justify-content:safe_center]">
-        {uniqueRetourExperienceList.map((rex) => (
-          <li key={rex.retour_experience?.documentId} className="flex-none p-0">
-            <RetourExperienceCard retourExperience={rex.retour_experience as RetourExperience} />
-          </li>
-        ))}
+        {uniqueRetourExperienceList.map(
+          (rex) =>
+            rex.retour_experience && (
+              <li key={rex.retour_experience.documentId} className="flex-none p-0">
+                <RetourExperienceCard retourExperience={rex.retour_experience} />
+              </li>
+            ),
+        )}
       </ul>
       <GenericLink page="retoursExperience" className="fr-btn mt-6">
         Voir plus de projets réalisés

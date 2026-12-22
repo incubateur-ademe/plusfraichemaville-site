@@ -71,10 +71,24 @@ The project maximizes use of React Server Components for content pages. Client c
 **Content (CMS):**
 
 - All editorial content fetched from external Strapi CMS
-- GraphQL queries in `src/lib/strapi/queries/`
-- Type-safe Strapi types in `src/lib/strapi/types/`
+- GraphQL queries in `src/lib/strapi/queries/`, typed with graphql-codegen (see below)
 - Images served via CDN at `cdn.plusfraichemaville.fr`
 - Cache revalidation via tags system
+
+**Strapi types (graphql-codegen):**
+
+- Types are generated from the CMS schema `src/lib/strapi/types/schema.graphql` into `src/generated/strapi/` (config: `scripts/strapi-codegen.ts`). Never edit generated files, and never hand-write a Strapi entity type.
+- Write every query with `graphql(...)` from `@/src/generated/strapi/gql`, as a plain template literal (no `${}` interpolation), and call it with `strapiTypedGraphQLCall` from `src/lib/strapi/strapiClient.ts`.
+- **After adding or changing a query or fragment, run `pnpm run strapi:codegen`.** Otherwise `graphql(...)` does not find the document and the call returns `undefined` (an error is sent to Sentry).
+- After a CMS schema change: update `schema.graphql`, then run `pnpm run strapi:codegen`.
+- Pass status, filters and sort as GraphQL variables, using the helpers in `commonStrapiFilters.ts`: `getStrapiPublicationStatus()` for the root query's `status`, and `getStrapiPublishedRelationFilter()` (and the other `getStrapi*Filter()` helpers) for relation fields, which do not accept `status`.
+- Shared fragments (`ImageInfo`, `FicheSolutionCardInfo`, `RetourExperienceCardInfo`, …) live in `strapiFragments.ts`. Reference them by name (`...ImageInfo`) and codegen appends their definition to the document.
+- Derive entity types from the generated query or fragment types in `src/lib/strapi/types/api/`, wrapped in `WithoutNullListItems` (Strapi declares list items as nullable; `strapiTypedGraphQLCall` strips the `null` items at runtime), e.g.:
+  ```typescript
+  export type Charte = WithoutNullListItems<NonNullable<GetAllChartesQuery["chartes"][number]>>;
+  ```
+- Use one type per query (complete page vs. card data, e.g. `FicheSolution` / `FicheSolutionCardData`). Components fed by several queries take a `Pick` of the fields they actually use.
+- Generated nullable fields are `T | null` (not optional), and JSON fields are `unknown`: read string lists with `strapiJsonToStringArray`, images with `getStrapiImageUrl` (typed `StrapiImage`).
 
 **Application Data (Database):**
 

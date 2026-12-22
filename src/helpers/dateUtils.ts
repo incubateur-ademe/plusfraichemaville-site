@@ -38,8 +38,8 @@ export function dateToLiteralString(value?: Date): string | null {
   });
 }
 
-export function stipStrapiTime(time: Date): string {
-  return time.toString().substring(0, 5);
+export function stipStrapiTime(time: string): string {
+  return time.substring(0, 5);
 }
 
 export const getRelativeDate = (lastUpdate?: number | null) =>

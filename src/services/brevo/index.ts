@@ -25,7 +25,7 @@ import {
 import { removeDaysToDate } from "@/src/helpers/dateUtils";
 import { getUserById } from "@/src/lib/prisma/prismaUserQueries";
 import { selectDefinedEspaceByCode } from "@/src/helpers/type-espace-filter";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 import { getAllFichesSolutions } from "@/src/lib/strapi/queries/fichesSolutionsQueries";
 import { UserInfoFormData } from "@/src/forms/user/UserInfoFormSchema";
 
@@ -95,7 +95,7 @@ export type EmailProjetPartageConfig = {
 
 const computeRemindToDoEstimationEmailParam = (
   projet: ProjetWithRelations,
-  allFichesSolutions: FicheSolution[],
+  allFichesSolutions: FicheSolutionCardData[],
 ): EmailRemindDoEstimationConfig => {
   const chosenFichesSolutions = projet.fiches.filter((fiche) => fiche.type === FicheType.SOLUTION);
   return {

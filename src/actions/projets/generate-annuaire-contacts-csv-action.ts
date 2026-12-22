@@ -33,7 +33,7 @@ export const generateAnnuaireContactsCsvAction = async (
     );
 
     const rexContacts = allRex?.flatMap((currentRex) => {
-      const currentRexContacts = currentRex?.contacts as unknown as StrapiAnnuaireContact[];
+      const currentRexContacts = currentRex?.contacts;
       if (!currentRexContacts) return [];
 
       return (

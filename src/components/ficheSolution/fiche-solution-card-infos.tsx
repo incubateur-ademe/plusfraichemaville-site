@@ -1,6 +1,6 @@
 import Image from "next/image";
 import clsx from "clsx";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 import { getCoutFiche, getLabelCoutFourniture } from "@/src/helpers/cout/cout-fiche-solution";
 import { getDelaiTravauxFiche } from "@/src/helpers/delaiTravauxFiche";
 import { getPorteeBaisseTemperatureLabelFromCode } from "@/src/helpers/porteeBaisseTemperatureFicheSolution";
@@ -8,7 +8,7 @@ import { ICON_COLOR_FICHE_SOLUTION, TypeFiche } from "@/src/helpers/common";
 import baisseICUIcon from "../../../public/images/fiches-solutions/picto-thermometre.svg";
 
 type FicheSolutionCardInfosProps = {
-  ficheSolution: FicheSolution;
+  ficheSolution: FicheSolutionCardData;
   className?: string;
 };
 

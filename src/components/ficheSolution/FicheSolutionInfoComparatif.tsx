@@ -4,14 +4,14 @@ import { getPorteeBaisseTemperatureLabelFromCode } from "@/src/helpers/porteeBai
 import baisseICUIcon from "../../../public/images/fiches-solutions/picto-thermometre.svg";
 import Image from "next/image";
 import { ICON_COLOR_FICHE_SOLUTION, TypeFiche } from "@/src/helpers/common";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 
 export default function FicheSolutionInfoComparatif({
   ficheAttributes,
   className,
   temperatureFormat,
 }: {
-  ficheAttributes: FicheSolution;
+  ficheAttributes: FicheSolutionCardData;
   className?: string;
   temperatureFormat: "large" | "small";
 }) {

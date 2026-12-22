@@ -1,4 +1,4 @@
-import { AnnuaireContact, RexContactId, StrapiAnnuaireContact } from "@/src/components/annuaire/types";
+import { AnnuaireContact, RexContactId } from "@/src/components/annuaire/types";
 
 import { useImmutableSwrWithFetcher } from "@/src/hooks/use-swr-with-fetcher";
 import { GET_REX_WITH_CONTACTS_BY_ID } from "@/src/helpers/routes";
@@ -7,7 +7,7 @@ import { strapiContactToAnnuaireContact } from "@/src/components/annuaire/helper
 import { AnnuaireContactCard } from "@/src/components/annuaire/contacts/annuaire-contact-card";
 import { useProjetsStore } from "@/src/stores/projets/provider";
 import { useEffect, useState } from "react";
-import { RetourExperience } from "@/src/lib/strapi/types/api/retour-experience";
+import { RetourExperienceWithContacts } from "@/src/lib/strapi/types/api/retour-experience";
 
 type AnnuaireRexContactCardFetcherProps = {
   rexContactId: RexContactId;
@@ -21,15 +21,13 @@ export const AnnuaireRexContactCardFetcher = ({
   addRexContact,
 }: AnnuaireRexContactCardFetcherProps) => {
   const [annuaireContact, setAnnuaireContact] = useState<AnnuaireContact | null>();
-  const { data, isLoading } = useImmutableSwrWithFetcher<RetourExperience>(
+  const { data, isLoading } = useImmutableSwrWithFetcher<RetourExperienceWithContacts>(
     GET_REX_WITH_CONTACTS_BY_ID(rexContactId.rexId),
   );
   const currentProjet = useProjetsStore((state) => state.getCurrentProjet());
 
   useEffect(() => {
-    const loadedStrapiContact = data
-      ? (data?.contacts as unknown as StrapiAnnuaireContact[])?.find((contact) => contact.id === rexContactId.contactId)
-      : null;
+    const loadedStrapiContact = data ? data?.contacts?.find((contact) => contact.id === rexContactId.contactId) : null;
     const loadedContact =
       data && loadedStrapiContact ? strapiContactToAnnuaireContact(loadedStrapiContact, data) : null;
     if (loadedContact) {

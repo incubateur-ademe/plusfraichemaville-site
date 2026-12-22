@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAquagirRetoursExperiences } from "@/src/lib/strapi/queries/retoursExperienceQueries";
-import { RetourExperience } from "@/src/lib/strapi/types/api/retour-experience";
+import { RetourExperienceAquagir } from "@/src/lib/strapi/types/api/retour-experience";
 import join from "lodash/join";
 import { getFullUrl, PFMV_ROUTES } from "@/src/helpers/routes";
 import { GeoJsonAdresse } from "@/src/components/annuaire/types";
@@ -14,18 +14,18 @@ type AquagirRetourExperience = {
   contenu: string;
   url: string;
   codeInsee: string;
-  datePublication?: Date;
+  datePublication?: string;
   image: string;
 };
 
-const rexToAquagirRex = (rex: RetourExperience): AquagirRetourExperience => ({
+const rexToAquagirRex = (rex: RetourExperienceAquagir): AquagirRetourExperience => ({
   id: rex.documentId,
   titre: rex.titre,
   description: rex.description,
   contenu: join(
     [
       rex.titre,
-      rex.citations.map((citation) => `${citation.auteur}  ${citation.texte}`).join(" "),
+      rex.citations && `${rex.citations.auteur}  ${rex.citations.texte}`,
       rex.description,
       rex.solution_retour_experiences?.map((sol) => ` ${sol.titre} ${sol.description} `).join(" "),
       rex.situation_avant?.description,
@@ -37,7 +37,7 @@ const rexToAquagirRex = (rex: RetourExperience): AquagirRetourExperience => ({
   ),
   url: getFullUrl(PFMV_ROUTES.RETOUR_EXPERIENCE_PROJET(rex.slug)),
   codeInsee: (rex.location as GeoJsonAdresse).properties.citycode,
-  datePublication: rex.publishedAt,
+  datePublication: rex.publishedAt ?? undefined,
   image: getStrapiImageUrl(rex.image_principale, "medium"),
 });
 

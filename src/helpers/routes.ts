@@ -1,5 +1,5 @@
+import type { Enum_Fichesolution_Type_Solution } from "@/src/generated/strapi/graphql";
 import { EspaceProjetTabsId } from "@/src/components/liste-projets";
-import { TypeSolution } from "@/src/lib/strapi/types/api/fiche-solution";
 
 export const TYPE_SOLUTION_FILTER_NAME = "typeSolutionFilter";
 
@@ -96,7 +96,7 @@ export const PFMV_ROUTES = {
   ESPACE_PROJET_FICHE_DIAGNOSTIC: (projetId: number, ficheDiagnosticSlug: string) =>
     `/espace-projet/${projetId}/diagnostic/prestation/fiche-diagnostic/${ficheDiagnosticSlug}`,
   ESPACE_PROJET_INFO_PROJET: (projetId: number) => `/espace-projet/${projetId}/info-projet`,
-  ESPACE_PROJET_FICHES_SOLUTIONS_LISTE_TYPE_FILTER: (projetId: number, typeFiche: TypeSolution) =>
+  ESPACE_PROJET_FICHES_SOLUTIONS_LISTE_TYPE_FILTER: (projetId: number, typeFiche: Enum_Fichesolution_Type_Solution) =>
     `/espace-projet/${projetId}/fiche-solution/liste/toutes-solutions?` +
     `${TYPE_SOLUTION_FILTER_NAME}=${typeFiche}&defaultTab=toutesSolutions`,
   ESPACE_PROJET_RETOURS_EXPERIENCE_PROJET: (projetId: number) => `/espace-projet/${projetId}/projet`,
