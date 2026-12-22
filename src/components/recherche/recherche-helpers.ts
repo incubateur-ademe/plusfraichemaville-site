@@ -1,5 +1,5 @@
 import { strapiJsonToStringArray } from "@/src/lib/strapi/helpers/strapiArrayUtils";
-import { RetourExperience } from "@/src/lib/strapi/types/api/retour-experience";
+import { SearchableRetourExperienceData } from "@/src/lib/strapi/types/api/retour-experience";
 import { getRegionLabelFromCode } from "@/src/helpers/regions";
 import {
   SearchableFicheDiagnostic,
@@ -26,9 +26,9 @@ export const mapWebinaireToSearchableWebinaire = (webinaire: Webinaire): Searcha
   searchableKey: ["webinaire", webinaire.titre, webinaire.description].map(normalizeText).join(" "),
 });
 
-export const mapRexToSearchableRex = (rex: RetourExperience): SearchableRetourExperience => {
+export const mapRexToSearchableRex = (rex: SearchableRetourExperienceData): SearchableRetourExperience => {
   const relatedFicheSolution = rex.solution_retour_experiences.map((sol) =>
-    sol?.fiche_solution ? mapFicheSolutionToSearchableFS(sol.fiche_solution, false)?.searchableKey : "",
+    sol.fiche_solution ? getFicheSolutionSearchableKey(sol.fiche_solution, false) : "",
   );
   return {
     ...rex,
@@ -37,7 +37,7 @@ export const mapRexToSearchableRex = (rex: RetourExperience): SearchableRetourEx
       rex.titre,
       `climat ${getClimatLabelFromCode(rex.climat_actuel)}`,
       getRegionLabelFromCode(rex.region?.code) || "",
-      espaceCodesToEspacesSearchKeywords(rex.types_espaces),
+      espaceCodesToEspacesSearchKeywords(strapiJsonToStringArray(rex.types_espaces)),
       relatedFicheSolution,
     ]
       .flat()
@@ -63,26 +63,30 @@ export const mapFicheDiagnosticToSearchableFD = (ficheDiagnostic: FicheDiagnosti
   };
 };
 
-export const mapFicheSolutionToSearchableFS = (
-  ficheSolution: FicheSolutionCardData,
-  avecTypeEspace: boolean = true,
-): SearchableFicheSolution => {
+type FicheSolutionSearchableFields = Pick<
+  FicheSolutionCardData,
+  "titre" | "description_courte" | "types_espace" | "type_solution" | "aides_territoires_mots_cles"
+>;
+
+const getFicheSolutionSearchableKey = (ficheSolution: FicheSolutionSearchableFields, avecTypeEspace: boolean) => {
   const typeSolution = getTypeSolutionFromCode(ficheSolution.type_solution);
-  return {
-    ...ficheSolution,
-    searchableKey: [
-      "fiche solution",
-      avecTypeEspace ? espaceCodesToEspacesSearchKeywords(strapiJsonToStringArray(ficheSolution.types_espace)) : "",
-      typeSolution?.searchKeywords,
-      typeSolution?.label,
-      ficheSolution.titre,
-      ficheSolution.description_courte,
-      ficheSolution.aides_territoires_mots_cles,
-    ]
-      .map(normalizeText)
-      .join(" "),
-  };
+  return [
+    "fiche solution",
+    avecTypeEspace ? espaceCodesToEspacesSearchKeywords(strapiJsonToStringArray(ficheSolution.types_espace)) : "",
+    typeSolution?.searchKeywords,
+    typeSolution?.label,
+    ficheSolution.titre,
+    ficheSolution.description_courte,
+    ficheSolution.aides_territoires_mots_cles,
+  ]
+    .map(normalizeText)
+    .join(" ");
 };
+
+export const mapFicheSolutionToSearchableFS = (ficheSolution: FicheSolutionCardData): SearchableFicheSolution => ({
+  ...ficheSolution,
+  searchableKey: getFicheSolutionSearchableKey(ficheSolution, true),
+});
 
 export const SEARCH_KEYS_REX = ["searchableKey"];
 export const SEARCH_KEYS_FICHE_SOLUTION = ["searchableKey"];

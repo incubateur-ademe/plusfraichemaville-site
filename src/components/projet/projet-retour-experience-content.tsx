@@ -85,7 +85,7 @@ export const RetourExperienceContent = ({ retourExperience, isModal }: RetourExp
         {!isEmpty(retourExperience.calendrier) && !isModal && (
           <div className="fr-accordions-group">
             <h2 className="fr-h2 mt-10">Calendrier</h2>
-            <CalendrierRetourExperienceAccordion etapes={retourExperience.calendrier} />
+            <CalendrierRetourExperienceAccordion etapes={retourExperience.calendrier ?? []} />
           </div>
         )}
         <section className="fr-container fr-my-7w">

@@ -5,7 +5,11 @@ import clsx from "clsx";
 import Card from "@codegouvfr/react-dsfr/Card";
 import { useParams } from "next/navigation";
 import { GenericSaveFiche } from "../common/generic-save-fiche";
-import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
+import {
+  FicheSolutionCardData,
+  FicheSolutionSmallCardData,
+  isFicheSolutionCardData,
+} from "@/src/lib/strapi/types/api/fiche-solution";
 import { TypeFiche } from "@/src/helpers/common";
 import { getTypeSolutionFromCode } from "@/src/helpers/type-fiche-solution";
 import { PFMV_ROUTES } from "@/src/helpers/routes";
@@ -14,7 +18,8 @@ import { SolutionBadge } from "@/src/components/ficheSolution/solution-badge";
 import { FicheSolutionCardInfos } from "@/src/components/ficheSolution/fiche-solution-card-infos";
 
 export type FicheSolutionCardProps = {
-  ficheSolution: FicheSolutionCardData;
+  // Une fiche « small » (sans coûts ni délais) ne permet pas d'afficher les informations détaillées.
+  ficheSolution: FicheSolutionCardData | FicheSolutionSmallCardData;
   titleHeadingLevel?: "h2" | "h3" | "h4" | "h5" | "h6";
   extraUrlParams?: { param: string; value: string }[];
   className?: string;
@@ -48,7 +53,10 @@ export default function FicheSolutionCard({
         titleAs={titleHeadingLevel}
         start={typeSolution?.tag}
         desc={ficheSolution.description_courte}
-        end={displayAllInfos && <FicheSolutionCardInfos ficheSolution={ficheSolution} />}
+        end={
+          displayAllInfos &&
+          isFicheSolutionCardData(ficheSolution) && <FicheSolutionCardInfos ficheSolution={ficheSolution} />
+        }
         imageComponent={
           <Image
             width={450}

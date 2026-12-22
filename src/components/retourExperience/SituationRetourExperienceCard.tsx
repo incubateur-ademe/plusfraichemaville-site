@@ -2,14 +2,16 @@ import Image from "next/image";
 import Card from "@codegouvfr/react-dsfr/Card";
 import CmsRichText from "@/src/components/common/CmsRichText";
 import { getStrapiImageUrl, STRAPI_IMAGE_KEY_SIZE } from "@/src/lib/strapi/strapiClient";
-import { Situation } from "@/src/lib/strapi/types/components/retour-experience/Situation";
+import { RetourExperience } from "@/src/lib/strapi/types/api/retour-experience";
+
+type Situation = NonNullable<RetourExperience["situation_avant"]>;
 
 export default function SituationRetourExperienceCard({
   situation,
   titre,
   className,
 }: {
-  situation?: Situation;
+  situation?: Situation | null;
   titre: string;
   className?: string;
 }) {

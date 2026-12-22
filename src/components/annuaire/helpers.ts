@@ -10,7 +10,7 @@ import { prettyUserName } from "@/src/helpers/user";
 import { getRegionLabelForProjet, getRegionLabelFromCode } from "@/src/helpers/regions";
 import { formatNumberWithSpaces } from "@/src/helpers/common";
 import { selectEspaceLabelByCode, TypeEspaceCode } from "@/src/helpers/type-espace-filter";
-import { RetourExperience } from "@/src/lib/strapi/types/api/retour-experience";
+import { RetourExperienceWithContacts } from "@/src/lib/strapi/types/api/retour-experience";
 import { SousTypeDeContact, TypeDeContact } from "@/src/lib/strapi/types/components/retour-experience/Contact";
 
 export const getProjetCoordinates = (projet: ProjetWithPublicRelations): LatLngTuple => {
@@ -41,7 +41,7 @@ export const makeInProgressProjetsPositions = (inProgressProjets: ProjetWithPubl
     })
     .filter((marker) => marker !== undefined);
 
-export const makeRexMarkers = (rexProjets: RetourExperience[]): AnnuaireMapClientProps["markers"] =>
+export const makeRexMarkers = (rexProjets: RetourExperienceWithContacts[]): AnnuaireMapClientProps["markers"] =>
   rexProjets
     .filter((projet) => Boolean(projet.location as unknown as GeoJsonAdresse))
     .map((projet) => {
@@ -55,7 +55,7 @@ export const makeRexMarkers = (rexProjets: RetourExperience[]): AnnuaireMapClien
         idProjet: projet.documentId,
         projet: {
           typeEspace,
-          budget: projet.cout_euro,
+          budget: projet.cout_euro ?? undefined,
         },
       };
     });
@@ -114,7 +114,7 @@ export const getAnnuaireContactTypeLabel = (code: AnnuaireContactTypeMap["code"]
 
 export const strapiContactToAnnuaireContact = (
   strapiContact: StrapiAnnuaireContact,
-  retourExperience: RetourExperience,
+  retourExperience: RetourExperienceWithContacts,
 ): AnnuaireContact => {
   return {
     type: "rex",

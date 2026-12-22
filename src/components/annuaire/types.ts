@@ -1,6 +1,6 @@
 import { TypeEspaceCode } from "@/src/helpers/type-espace-filter";
 import { LatLngTuple } from "@/src/types/global";
-import { Contact } from "@/src/lib/strapi/types/components/retour-experience/Contact";
+import { RetourExperienceContact } from "@/src/lib/strapi/types/api/retour-experience";
 
 type Coordinates = [number, number];
 
@@ -53,22 +53,25 @@ export type CustomMarker = {
 
 export type CustomMarkerType = CustomMarker["type"];
 
-export type StrapiAnnuaireContact = Contact & { id: number };
+// Contact d'un retour d'expérience tel que renvoyé par Strapi (l'`id` d'un composant est un `ID` GraphQL : une chaîne).
+export type StrapiAnnuaireContact = RetourExperienceContact;
 
-export type RexContactId = { rexId: string; contactId: number };
+// Contact sauvegardé dans `projet.sourcing_rex` (JSON),
+// ex. `{ "rexId": "fm5jlqzlc1pox08p4c9o9ell", "contactId": "235" }`.
+export type RexContactId = { rexId: string; contactId: string };
 
 export type AnnuaireContact = {
   uniqueId: string;
-  typeContact: Contact["type_de_contact"];
-  label?: string;
-  telephone?: string;
-  email?: string;
-  siteInternet?: string;
+  typeContact: StrapiAnnuaireContact["type_de_contact"];
+  label?: string | null;
+  telephone?: string | null;
+  email?: string | null;
+  siteInternet?: string | null;
 } & (
   | {
       type: "rex";
       id: RexContactId;
-      sousTypeContact: Contact["sous_type_de_contact"];
+      sousTypeContact: StrapiAnnuaireContact["sous_type_de_contact"];
       rex?: { nom: string; cout?: string; region?: string | null; slug: string };
     }
   | {
@@ -85,6 +88,6 @@ export type AnnuaireContact = {
 );
 
 export type AnnuaireContactTypeMap = {
-  code: Contact["sous_type_de_contact"] | Contact["type_de_contact"];
+  code: StrapiAnnuaireContact["sous_type_de_contact"] | StrapiAnnuaireContact["type_de_contact"];
   label: string;
 };

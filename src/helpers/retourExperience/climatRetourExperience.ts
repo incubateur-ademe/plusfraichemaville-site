@@ -46,5 +46,5 @@ const CLIMATS_RETOUR_EXPERIENCE = [
   CLIMAT_TROPICAL,
 ];
 
-export const getClimatLabelFromCode = (climatCode?: string | undefined) =>
+export const getClimatLabelFromCode = (climatCode?: string | null) =>
   CLIMATS_RETOUR_EXPERIENCE.find((climat) => climat.code === climatCode)?.label || climatCode;

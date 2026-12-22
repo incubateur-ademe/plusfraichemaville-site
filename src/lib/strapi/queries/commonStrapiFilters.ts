@@ -1,4 +1,4 @@
-import { Media } from "@/src/lib/strapi/types/common/Media";
+import { StrapiImage } from "@/src/lib/strapi/types/common/strapi-image";
 import { isBoolean } from "@/src/helpers/common";
 import { AideDecisionEtape } from "@/src/lib/strapi/types/api/aide-decision-etape";
 
@@ -20,7 +20,7 @@ export const getStrapiPublicationStatus = () => strapiStatus;
 export const getStrapiPublishedRelationFilter = () =>
   strapiShowStatuses === "LIVE" ? { publishedAt: { notNull: true } } : undefined;
 
-// Équivalent de `solutionRetourExperienceFilter()` sous forme de variable GraphQL.
+// Ne garde que les liens solution / retour d'expérience dont les deux côtés sont publiés.
 export const getStrapiSolutionRetourExperienceFilter = () =>
   strapiShowStatuses === "LIVE"
     ? {
@@ -30,12 +30,6 @@ export const getStrapiSolutionRetourExperienceFilter = () =>
         ],
       }
     : undefined;
-
-export const solutionRetourExperienceFilter = () =>
-  strapiShowStatuses === "LIVE"
-    ? "(filters:{and: [{fiche_solution: {publishedAt: {notNull: true}}}" +
-      ", {retour_experience: {publishedAt: {notNull: true}}} ]} )"
-    : "";
 
 export const ficheDiagnosticRetourExperienceDiagnosticFilter = () =>
   strapiShowStatuses === "LIVE"
@@ -95,9 +89,9 @@ export class StrapiFilter {
 export class AideDecisionEtapeHistory {
   label: string;
   slug: string;
-  image: Media | null | undefined;
+  image: StrapiImage | null | undefined;
 
-  constructor(label: string, slug: string, image?: Media | null) {
+  constructor(label: string, slug: string, image?: StrapiImage | null) {
     this.label = label;
     this.image = image;
     this.slug = slug;

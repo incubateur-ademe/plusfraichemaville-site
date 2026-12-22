@@ -3,6 +3,7 @@
 // Ne pas écrire ces types à la main : ils suivent automatiquement les champs demandés dans les requêtes.
 import type {
   FicheSolutionCardInfoFragment,
+  FicheSolutionSmallCardInfoFragment,
   GetFichesSolutionsCardWithCobeneficesQuery,
   GetFichesSolutionsCompleteQuery,
 } from "@/src/generated/strapi/graphql";
@@ -14,6 +15,11 @@ export type FicheSolution = WithoutNullListItems<
 >;
 // Fiche solution réduite aux informations des cartes (listes, recherche, …). Une `FicheSolution` complète est aussi une `FicheSolutionCardData`.
 export type FicheSolutionCardData = WithoutNullListItems<FicheSolutionCardInfoFragment>;
+// Fiche solution réduite au minimum (fiches liées à un retour d'expérience).
+export type FicheSolutionSmallCardData = WithoutNullListItems<FicheSolutionSmallCardInfoFragment>;
+export const isFicheSolutionCardData = (
+  ficheSolution: FicheSolutionSmallCardData | FicheSolutionCardData,
+): ficheSolution is FicheSolutionCardData => "cout_minimum" in ficheSolution;
 export type FicheSolutionCardWithCobeneficesData = WithoutNullListItems<
   NonNullable<GetFichesSolutionsCardWithCobeneficesQuery["ficheSolutions"][number]>
 >;
