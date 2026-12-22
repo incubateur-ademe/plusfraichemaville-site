@@ -1,4 +1,4 @@
-import { InvitationStatus } from "@/src/generated/prisma/client";
+import { InvitationStatus } from "@/src/generated/prisma/browser";
 import { ProjetsByCollectivite } from "./helpers";
 
 import { Case, Conditional } from "../common/conditional-renderer";

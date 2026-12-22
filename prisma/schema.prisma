@@ -1,13 +1,13 @@
 generator client {
-  provider        = "prisma-client-js"
-  output          = "../src/generated/prisma/client"
+  provider        = "prisma-client"
+  output          = "../src/generated/prisma"
+  moduleFormat    = "cjs"
   previewFeatures = ["fullTextSearchPostgres"]
-  binaryTargets   = ["native", "debian-openssl-3.0.x"]
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  schemas  = ["pfmv"]
 }
 
 model Account {
@@ -27,6 +27,8 @@ model Account {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([provider, providerAccountId])
+
+  @@schema("pfmv")
 }
 
 enum StatutUser {
@@ -35,6 +37,8 @@ enum StatutUser {
   pas_compris
   sans_pfmv
   autre
+
+  @@schema("pfmv")
 }
 
 model User {
@@ -76,6 +80,8 @@ model User {
   last_browsing_date                DateTime?
   projetAides                       projet_aides[]
   is_agent_public                   Boolean                   @default(true)
+
+  @@schema("pfmv")
 }
 
 model VerificationToken {
@@ -84,6 +90,8 @@ model VerificationToken {
   expires    DateTime
 
   @@unique([identifier, token])
+
+  @@schema("pfmv")
 }
 
 model collectivite {
@@ -101,16 +109,22 @@ model collectivite {
   created_at                     DateTime            @default(now())
   projet                         projet[]
   aides_territoires_perimeter_id String?
+
+  @@schema("pfmv")
 }
 
 enum RoleCollectivite {
   ADMIN
+
+  @@schema("pfmv")
 }
 
 enum RoleProjet {
   ADMIN
   EDITEUR
   LECTEUR
+
+  @@schema("pfmv")
 }
 
 enum InvitationStatus {
@@ -118,6 +132,8 @@ enum InvitationStatus {
   INVITED
   ACCEPTED
   DECLINED
+
+  @@schema("pfmv")
 }
 
 model user_projet {
@@ -146,6 +162,8 @@ model user_projet {
   sourced_by_projets          projet_sourcing_contact[] @relation("sourced_by_projets")
 
   @@unique([user_id, projet_id])
+
+  @@schema("pfmv")
 }
 
 enum emailType {
@@ -172,12 +190,16 @@ enum emailType {
   noProjetAfterSignupMail2
   noProjetAfterSignupMail3
   projetRemindToFindContact
+
+  @@schema("pfmv")
 }
 
 enum emailStatus {
   PENDING
   ERROR
   SUCCESS
+
+  @@schema("pfmv")
 }
 
 model email {
@@ -192,6 +214,8 @@ model email {
   user                User?        @relation(fields: [user_id], references: [id])
   user_id             String?
   extra               Json?
+
+  @@schema("pfmv")
 }
 
 model user_collectivite {
@@ -203,12 +227,16 @@ model user_collectivite {
   created_at      DateTime     @default(now())
 
   @@id(name: "userCollectiviteId", [user_id, collectivite_id])
+
+  @@schema("pfmv")
 }
 
 enum StatutProjet {
   termine
   en_cours
   besoin_aide
+
+  @@schema("pfmv")
 }
 
 model projet {
@@ -240,11 +268,15 @@ model projet {
   statut                    StatutProjet?
   statut_updated_at         DateTime?
   projetAides               projet_aides[]
+
+  @@schema("pfmv")
 }
 
 enum FicheType {
   DIAGNOSTIC
   SOLUTION
+
+  @@schema("pfmv")
 }
 
 model projet_fiche {
@@ -258,6 +290,8 @@ model projet_fiche {
   created_by User      @relation(fields: [user_id], references: [id])
 
   @@unique([projet_id, fiche_id, type])
+
+  @@schema("pfmv")
 }
 
 model projet_sourcing_contact {
@@ -271,6 +305,8 @@ model projet_sourcing_contact {
   creator                User        @relation(fields: [created_by], references: [id])
 
   @@unique([projet_id, sourced_user_projet_id])
+
+  @@schema("pfmv")
 }
 
 model estimation {
@@ -285,11 +321,15 @@ model estimation {
   deleted_by                   String?
   deleter                      User?                       @relation(name: "estimation_deleter", fields: [deleted_by], references: [id])
   estimations_fiches_solutions estimation_fiche_solution[]
+
+  @@schema("pfmv")
 }
 
 enum TypeLieuClimadiag {
   commune
   epci
+
+  @@schema("pfmv")
 }
 
 model climadiag {
@@ -317,6 +357,8 @@ model climadiag {
   @@index([code_postal])
   @@index([nom])
   @@index([searchable_field])
+
+  @@schema("pfmv")
 }
 
 model aide {
@@ -327,6 +369,8 @@ model aide {
   name                String?
   financers           String[]
   projetAides         projet_aides[]
+
+  @@schema("pfmv")
 }
 
 model projet_aides {
@@ -340,6 +384,8 @@ model projet_aides {
   created_by User?     @relation(fields: [user_id], references: [id])
 
   @@id([projet_id, aideId])
+
+  @@schema("pfmv")
 }
 
 model estimation_materiaux {
@@ -355,6 +401,8 @@ model estimation_materiaux {
 
   @@unique([estimation_fiche_solution_id, materiau_id])
   @@index([estimation_fiche_solution_id])
+
+  @@schema("pfmv")
 }
 
 model estimation_fiche_solution {
@@ -375,6 +423,8 @@ model estimation_fiche_solution {
 
   @@unique([estimation_id, fiche_solution_id])
   @@index([estimation_id])
+
+  @@schema("pfmv")
 }
 
 model conversation {
@@ -383,6 +433,8 @@ model conversation {
   ragtimeId  String   @unique
   created_at DateTime @default(now())
   user       User?    @relation(fields: [userId], references: [id])
+
+  @@schema("pfmv")
 }
 
 model diagnostic_simulation {
@@ -395,12 +447,16 @@ model diagnostic_simulation {
   created_at     DateTime @default(now())
   updated_at     DateTime @updatedAt
   user           User?    @relation(fields: [user_id], references: [id])
+
+  @@schema("pfmv")
 }
 
 enum ReferenceType {
   USER
   PROJET
   ESTIMATION
+
+  @@schema("pfmv")
 }
 
 enum EventType {
@@ -411,6 +467,8 @@ enum EventType {
   UPDATE_PROJET_SET_INVISIBLE
   UPDATE_PROJET
   DOWNLOAD_PROJET_SYNTHESE
+
+  @@schema("pfmv")
 }
 
 model Analytics {
@@ -422,12 +480,16 @@ model Analytics {
   event_type     EventType
   context        Json?
   user_id        String
+
+  @@schema("pfmv")
 }
 
 enum JobType {
   SYNC_HUBSPOT
   CSM_MAIL_BATCH
   SYNC_CONNECT
+
+  @@schema("pfmv")
 }
 
 model cron_jobs {
@@ -435,6 +497,8 @@ model cron_jobs {
   execution_start_time DateTime @default(now())
   execution_end_time   DateTime
   job_type             JobType
+
+  @@schema("pfmv")
 }
 
 enum TypeEpci {
@@ -442,6 +506,8 @@ enum TypeEpci {
   CA // Communauté d'agglomération
   CU // Communauté urbaine
   MET // Métropole
+
+  @@schema("pfmv")
 }
 
 model epci {
@@ -457,6 +523,8 @@ model epci {
   @@index([code_departement])
   @@index([nom])
   @@index([siren])
+
+  @@schema("pfmv")
 }
 
 model commune {
@@ -475,4 +543,6 @@ model commune {
   @@index([nom])
   @@index([insee])
   @@index([siren])
+
+  @@schema("pfmv")
 }

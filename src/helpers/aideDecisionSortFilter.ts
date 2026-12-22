@@ -1,10 +1,10 @@
 import { UNITE_COUT_MEGAWATTHEURE } from "@/src/helpers/cout/cout-common";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 
 type AideDecisionSortFilter = {
   label: string;
   code: string;
-  sortFn: (_: FicheSolution, __: FicheSolution) => number;
+  sortFn: (_: FicheSolutionCardData, __: FicheSolutionCardData) => number;
 };
 
 export const SORT_TEMPERATURE: AideDecisionSortFilter = {

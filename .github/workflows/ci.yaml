@@ -20,7 +20,7 @@ jobs:
       NEXT_PUBLIC_STRAPI_URL: ${{ secrets.NEXT_PUBLIC_STRAPI_URL }}
       STRAPI_TOKEN: ${{ secrets.STRAPI_TOKEN }}
     steps:
-      - uses: actions/checkout@v6.0.2
+      - uses: actions/checkout@v7.0.1
 
       - name: Enable Corepack
         shell: bash
@@ -31,7 +31,7 @@ jobs:
 
       - uses: actions/setup-node@v6.4.0
         with:
-          node-version: 22.23.4
+          node-version: 26.15.1
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
@@ -52,9 +52,38 @@ jobs:
       SCALINGO_APP_NAME: ${{ github.ref == 'refs/heads/prod' && vars.SCALINGO_PROD_APP_NAME || vars.SCALINGO_STAGING_APP_NAME }}
       SCALINGO_HOST: ${{ github.ref == 'refs/heads/prod' && vars.SCALINGO_PROD_HOST || vars.SCALINGO_STAGING_HOST }}
     steps:
-      - uses: actions/checkout@v6.0.2
+      - uses: actions/checkout@v7.0.1
       - uses: kolok/deploy-to-scalingo@v1
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
           known-host: ${{ env.SCALINGO_HOST }}
           app-name: ${{ env.SCALINGO_APP_NAME }}
+  release:
+    name: Create GitHub release
+    runs-on: ubuntu-latest
+    needs: deploy
+    if: github.ref == 'refs/heads/prod'
+    permissions:
+      contents: write
+    concurrency:
+      group: prod-release
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Create release vYYYYMMDD-nn
+        shell: bash
+        run: |
+          set -euo pipefail
+          day="$(TZ=Europe/Paris date +%Y%m%d)"
+          prefix="v${day}-"
+          last="$(gh api "repos/${GH_REPO}/git/matching-refs/tags/${prefix}" --jq '.[].ref' \
+            | sed "s|refs/tags/${prefix}||" | grep -E '^[0-9]+$' | sort -n | tail -n1 || true)"
+          next="$(printf '%02d' $(( 10#${last:-0} + 1 )))"
+          tag="${prefix}${next}"
+          echo "Creating release ${tag} on ${GITHUB_SHA}"
+          gh release create "${tag}" \
+            --target "${GITHUB_SHA}" \
+            --title "${tag}" \
+            --generate-notes

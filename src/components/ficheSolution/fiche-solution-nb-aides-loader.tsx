@@ -1,4 +1,4 @@
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 import { getNbAidesFromAidesTerritoires } from "@/src/lib/aidesTerritoires/fetch";
 import FicheSolutionFinancementsIncentive from "@/src/components/ficheSolution/fiche-solution-financements-incentive";
 import { customCaptureException } from "@/src/lib/sentry/sentryCustomMessage";
@@ -10,7 +10,7 @@ export default async function FicheSolutionNbAidesLoader({
   ficheAttributes,
 }: {
   ficheId: string;
-  ficheAttributes: FicheSolution;
+  ficheAttributes: FicheSolutionCardData;
 }) {
   const timeoutPromise = new Promise<never>((_, reject) =>
     setTimeout(() => reject(new Error(`getNbAidesFromAidesTerritoires timed out after ${TIMEOUT_MS}ms`)), TIMEOUT_MS),

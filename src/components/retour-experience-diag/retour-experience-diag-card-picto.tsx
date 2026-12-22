@@ -1,10 +1,10 @@
-import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
+import { FicheDiagnosticCardData } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 import Image from "next/image";
 import { getStrapiImageUrl, STRAPI_IMAGE_KEY_SIZE } from "@/src/lib/strapi/strapiClient";
 import { BigTooltip } from "@/src/components/common/big-tooltip";
 
 type RetourExperienceDiagCardPictoProps = {
-  ficheDiagnostic: FicheDiagnostic;
+  ficheDiagnostic: Pick<FicheDiagnosticCardData, "nom_scientifique" | "image_icone">;
 };
 
 export const RetourExperienceDiagCardPicto = ({ ficheDiagnostic }: RetourExperienceDiagCardPictoProps) => {

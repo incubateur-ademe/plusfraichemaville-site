@@ -1,4 +1,5 @@
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { strapiJsonToStringArray } from "@/src/lib/strapi/helpers/strapiArrayUtils";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 import { TYPE_SOLUTION_FILTER_NAME } from "@/src/helpers/routes";
 import { getBaisseTemperatureFicheSolutionFromTemperature } from "@/src/helpers/baisseTemperatureFicheSolution";
 import { COUT_AVERAGE, COUT_CHEAP, COUT_EXPENSIVE, getCoutFiche } from "@/src/helpers/cout/cout-fiche-solution";
@@ -17,12 +18,12 @@ export type FicheSolutionSearchParams = Partial<
 >;
 
 // Same thresholds (in months, on the average delay) as the delay icons displayed on fiche solution cards
-const averageDelai = (fs: FicheSolution) =>
+const averageDelai = (fs: FicheSolutionCardData) =>
   fs.delai_travaux_minimum != null && fs.delai_travaux_maximum != null
     ? (fs.delai_travaux_minimum + fs.delai_travaux_maximum) / 2
     : null;
 
-const delaiRangeMatch = (minMonths: number, maxMonths: number) => (fs: FicheSolution) => {
+const delaiRangeMatch = (minMonths: number, maxMonths: number) => (fs: FicheSolutionCardData) => {
   const delai = averageDelai(fs);
   return delai != null && delai > minMonths && delai <= maxMonths;
 };
@@ -48,7 +49,7 @@ type BudgetKey = keyof typeof COUTS;
 
 export const COUT_OPTIONS = Object.entries(COUTS).map(([value, { label }]) => ({ label, value }));
 
-const budgetMatch = (key: string, fs: FicheSolution) => {
+const budgetMatch = (key: string, fs: FicheSolutionCardData) => {
   if (!(key in COUTS)) {
     return false;
   }
@@ -58,7 +59,10 @@ const budgetMatch = (key: string, fs: FicheSolution) => {
 
 const splitParam = (param?: string) => (param ? param.split(",").filter(Boolean) : []);
 
-export const filterFichesSolutions = (fichesSolutions: FicheSolution[], searchParams: FicheSolutionSearchParams) => {
+export const filterFichesSolutions = (
+  fichesSolutions: FicheSolutionCardData[],
+  searchParams: FicheSolutionSearchParams,
+) => {
   const espaces = splitParam(searchParams.espaceFilter);
   const typesSolution = splitParam(searchParams.typeSolutionFilter);
   const baissesTemperature = splitParam(searchParams.baisseTemperatureFilter);
@@ -67,7 +71,7 @@ export const filterFichesSolutions = (fichesSolutions: FicheSolution[], searchPa
 
   return fichesSolutions.filter(
     (fs) =>
-      (espaces.length === 0 || espaces.some((espace) => fs.types_espace?.includes(espace))) &&
+      (espaces.length === 0 || espaces.some((espace) => strapiJsonToStringArray(fs.types_espace).includes(espace))) &&
       (typesSolution.length === 0 || (!!fs.type_solution && typesSolution.includes(fs.type_solution))) &&
       (baissesTemperature.length === 0 ||
         baissesTemperature.includes(

@@ -3,7 +3,7 @@ import CmsRichText from "../common/CmsRichText";
 
 type FicheDiagnosticBlocTextProps = {
   title: string;
-  text?: string;
+  text?: string | null;
   classname?: string;
 };
 

@@ -74,17 +74,16 @@ export enum TypeAidesTerritoiresAide {
 }
 export type AidesTerritoiresAideType = "Aide financière" | "Aide en ingénierie";
 
-export type AidesTerritoiresAideNameKey = keyof typeof aidesTerritoiresAideName;
-export type AidesTerritoiresAideName = (typeof aidesTerritoiresAideName)[AidesTerritoiresAideNameKey];
+export type AidesTerritoiresAideNameKey = keyof AidesTerritoiresAideNames;
+export type AidesTerritoiresAideName = AidesTerritoiresAideNames[AidesTerritoiresAideNameKey];
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const aidesTerritoiresAideName = {
-  Subvention: "Subvention",
-  Pret: "Prêt",
-  AvanceRecuperable: "Avance récupérable",
-  CertificatEconomieEnergie: "Certificat d'économie d'énergie (CEE)",
-  AutreAideFinanciere: "Autre aide financière",
-  IngenierieTechnique: "Ingénierie technique",
-  IngenierieFinanciere: "Ingénierie financière",
-  IngenierieJuridiqueAdministrative: "Ingénierie Juridique / administrative",
-} as const;
+type AidesTerritoiresAideNames = {
+  Subvention: "Subvention";
+  Pret: "Prêt";
+  AvanceRecuperable: "Avance récupérable";
+  CertificatEconomieEnergie: "Certificat d'économie d'énergie (CEE)";
+  AutreAideFinanciere: "Autre aide financière";
+  IngenierieTechnique: "Ingénierie technique";
+  IngenierieFinanciere: "Ingénierie financière";
+  IngenierieJuridiqueAdministrative: "Ingénierie Juridique / administrative";
+};

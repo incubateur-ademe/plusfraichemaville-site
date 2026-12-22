@@ -1,6 +1,6 @@
 "use client";
 
-import { InvitationStatus } from "@/src/generated/prisma/client";
+import { InvitationStatus } from "@/src/generated/prisma/browser";
 import { useProjetsStore } from "@/src/stores/projets/provider";
 import { useUserStore } from "@/src/stores/user/provider";
 import Tabs from "@codegouvfr/react-dsfr/Tabs";

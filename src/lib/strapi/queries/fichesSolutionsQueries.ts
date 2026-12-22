@@ -1,117 +1,110 @@
 "use server";
-import { solutionRetourExperienceFilter, StrapiFilter } from "@/src/lib/strapi/queries/commonStrapiFilters";
+
+import { graphql } from "@/src/generated/strapi/gql";
+import type { FicheSolutionFiltersInput } from "@/src/generated/strapi/graphql";
+import { strapiTypedGraphQLCall } from "@/src/lib/strapi/strapiClient";
 import {
-  FICHE_SOLUTION_CARD_INFO_FRAGMENT,
-  RETOUR_EXPERIENCE_CARD_INFO_FRAGMENT,
-  STRAPI_IMAGE_FRAGMENT,
-} from "@/src/lib/strapi/queries/strapiFragments";
-import { strapiGraphQLCall } from "@/src/lib/strapi/strapiClient";
+  getStrapiPublicationStatus,
+  getStrapiPublishedRelationFilter,
+  getStrapiSolutionRetourExperienceFilter,
+} from "@/src/lib/strapi/queries/commonStrapiFilters";
 import { safeReturnStrapiEntities, safeReturnStrapiEntity } from "@/src/lib/strapi/helpers/strapiArrayUtils";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
-import { APIResponseCollection } from "../types/strapi-custom-types";
+import {
+  FicheSolution,
+  FicheSolutionCardData,
+  FicheSolutionCardWithCobeneficesData,
+} from "@/src/lib/strapi/types/api/fiche-solution";
 import { isEmpty } from "@/src/helpers/listUtils";
 
-const GET_FICHE_SOLUTION_COMPLETE_DATA = (
-  strapiFilter: StrapiFilter,
-) => ` ${STRAPI_IMAGE_FRAGMENT} ${FICHE_SOLUTION_CARD_INFO_FRAGMENT}
-${RETOUR_EXPERIENCE_CARD_INFO_FRAGMENT} query {
-  ficheSolutions ${strapiFilter.wholeFilterString()} {
-    documentId
-    titre
-    type_solution
-    description_courte
-    image_principale {
-      ...ImageInfo
-    }
-    cout_minimum
-    cout_maximum
-    cout_unite
-    baisse_temperature
-    portee_baisse_temperature
-    libelle_avantage_solution
-    delai_travaux_minimum
-    delai_travaux_maximum
-    types_espace
-    slug
-    description
-    description_estimation
-    en_savoir_plus
-    cobenefices {
-      documentId
-      icone
-      description
-    }
-    contexte_titre
-    contexte_description
-    rafraichissement_attendu_description
-    solution_retour_experiences ${solutionRetourExperienceFilter()} {
-      retour_experience {
-        ...RetourExperienceCardInfo
-      }
-    }
-    fiches_solutions_complementaires ${strapiFilter.publicationStateString()} {
+// Après toute modification d'une requête de ce fichier : `pnpm run strapi:codegen`.
+// Les fragments utilisés (`FicheSolutionCardInfo`, `ImageInfo`, …) sont définis dans `strapiFragments.ts`.
+const GET_FICHES_SOLUTIONS_COMPLETE = graphql(`
+  query GetFichesSolutionsComplete(
+    $status: PublicationStatus
+    $filters: FicheSolutionFiltersInput
+    $publishedFicheSolutionFilters: FicheSolutionFiltersInput
+    $solutionRetourExperienceFilters: SolutionRetourExperienceFiltersInput
+  ) {
+    ficheSolutions(status: $status, filters: $filters) {
       ...FicheSolutionCardInfo
-    }
-    credits
-    materiaux {
-      documentId
-      titre
-      image {
-        ...ImageInfo
+      description
+      description_estimation
+      en_savoir_plus
+      cobenefices {
+        documentId
+        icone
+        description
       }
-      description
-      cout_maximum_fourniture
-      cout_minimum_fourniture
-      cout_minimum_entretien
-      cout_maximum_entretien
-      cout_unite
-    }
-    cout_minimum_entretien
-    cout_maximum_entretien
-    cout_entretien_unite
-    cout_entretien_description
-    etapes_diagnostic {
-      id
-      titre
-      description
-    }
-    etapes_mise_en_oeuvre {
-      id
-      titre
-      description
-    }
-    etapes_entretien {
-      id
-      titre
-      description
-    }
-    point_vigilance
-    oups {
-      id
-      description
-      titre
-      solutions_reparatrices ${strapiFilter.publicationStateString()} {
+      contexte_titre
+      contexte_description
+      rafraichissement_attendu_description
+      solution_retour_experiences(filters: $solutionRetourExperienceFilters) {
+        retour_experience {
+          ...RetourExperienceCardInfo
+        }
+      }
+      fiches_solutions_complementaires(filters: $publishedFicheSolutionFilters) {
         ...FicheSolutionCardInfo
       }
+      credits
+      materiaux {
+        documentId
+        titre
+        image {
+          ...ImageInfo
+        }
+        description
+        cout_maximum_fourniture
+        cout_minimum_fourniture
+        cout_minimum_entretien
+        cout_maximum_entretien
+        cout_unite
+      }
+      cout_minimum_entretien
+      cout_maximum_entretien
+      cout_entretien_unite
+      cout_entretien_description
+      etapes_diagnostic {
+        id
+        titre
+        description
+      }
+      etapes_mise_en_oeuvre {
+        id
+        titre
+        description
+      }
+      etapes_entretien {
+        id
+        titre
+        description
+      }
+      point_vigilance
+      oups {
+        id
+        description
+        titre
+        solutions_reparatrices(filters: $publishedFicheSolutionFilters) {
+          ...FicheSolutionCardInfo
+        }
+      }
+      updatedAt
+      publishedAt
     }
-    aides_territoires_mots_cles
-    updatedAt
-    publishedAt
   }
-}`;
+`);
 
-const GET_FICHE_SOLUTION_CARD_DATA = (
-  strapiFilter: StrapiFilter,
-) => ` ${STRAPI_IMAGE_FRAGMENT}  ${FICHE_SOLUTION_CARD_INFO_FRAGMENT} query {
-    ficheSolutions ${strapiFilter.wholeFilterString()} {
+const GET_FICHES_SOLUTIONS_CARD = graphql(`
+  query GetFichesSolutionsCard($status: PublicationStatus, $filters: FicheSolutionFiltersInput, $sort: [String]) {
+    ficheSolutions(status: $status, filters: $filters, sort: $sort) {
       ...FicheSolutionCardInfo
     }
-}`;
+  }
+`);
 
-const GET_FICHE_SOLUTION_CARD_AND_COBENEFICES_DATA = (
-  strapiFilter: StrapiFilter,
-) => ` ${STRAPI_IMAGE_FRAGMENT}  ${FICHE_SOLUTION_CARD_INFO_FRAGMENT} query {
-    ficheSolutions ${strapiFilter.wholeFilterString()} {
+const GET_FICHES_SOLUTIONS_CARD_WITH_COBENEFICES = graphql(`
+  query GetFichesSolutionsCardWithCobenefices($status: PublicationStatus, $sort: [String]) {
+    ficheSolutions(status: $status, sort: $sort) {
       ...FicheSolutionCardInfo
       cobenefices {
         documentId
@@ -119,65 +112,56 @@ const GET_FICHE_SOLUTION_CARD_AND_COBENEFICES_DATA = (
         description
       }
     }
-}`;
+  }
+`);
+
+const getFichesSolutionsComplete = async (filters: FicheSolutionFiltersInput, tag: string) => {
+  const apiResponse = await strapiTypedGraphQLCall(GET_FICHES_SOLUTIONS_COMPLETE, {
+    tag,
+    variables: {
+      status: getStrapiPublicationStatus(),
+      filters,
+      publishedFicheSolutionFilters: getStrapiPublishedRelationFilter(),
+      solutionRetourExperienceFilters: getStrapiSolutionRetourExperienceFilter(),
+    },
+  });
+  return apiResponse?.ficheSolutions;
+};
 
 export async function getFicheSolutionBySlug(slug: string): Promise<FicheSolution | null> {
-  const filter = new StrapiFilter(true, [{ attribute: "slug", operator: "eq", value: slug, relation: false }]);
-  const apiResponse = (
-    await strapiGraphQLCall(GET_FICHE_SOLUTION_COMPLETE_DATA(filter), { tag: `get-fiche-solution-${slug}` })
-  )?.ficheSolutions as APIResponseCollection<FicheSolution>;
-  return safeReturnStrapiEntity(apiResponse);
+  return safeReturnStrapiEntity(await getFichesSolutionsComplete({ slug: { eq: slug } }, `get-fiche-solution-${slug}`));
 }
 
-export async function getAllFichesSolutions(): Promise<FicheSolution[]> {
-  const filter = new StrapiFilter(true, [], { attribute: "updatedAt", order: "desc" });
-  const apiResponse = (
-    await strapiGraphQLCall(GET_FICHE_SOLUTION_CARD_DATA(filter), { tag: "get-all-fiches-solution" })
-  )?.ficheSolutions as APIResponseCollection<FicheSolution>;
-  return safeReturnStrapiEntities(apiResponse);
+export async function getAllFichesSolutions(): Promise<FicheSolutionCardData[]> {
+  const apiResponse = await strapiTypedGraphQLCall(GET_FICHES_SOLUTIONS_CARD, {
+    tag: "get-all-fiches-solution",
+    variables: { status: getStrapiPublicationStatus(), sort: ["updatedAt:desc"] },
+  });
+  return safeReturnStrapiEntities(apiResponse?.ficheSolutions);
 }
 
-export async function getAllFichesSolutionsWithCobenefices(): Promise<FicheSolution[]> {
-  const filter = new StrapiFilter(true, [], { attribute: "updatedAt", order: "desc" });
-  const apiResponse = (
-    await strapiGraphQLCall(GET_FICHE_SOLUTION_CARD_AND_COBENEFICES_DATA(filter), {
-      tag: "get-all-fiches-solution-cobenefices",
-    })
-  )?.ficheSolutions as APIResponseCollection<FicheSolution>;
-  return safeReturnStrapiEntities(apiResponse);
+export async function getAllFichesSolutionsWithCobenefices(): Promise<FicheSolutionCardWithCobeneficesData[]> {
+  const apiResponse = await strapiTypedGraphQLCall(GET_FICHES_SOLUTIONS_CARD_WITH_COBENEFICES, {
+    tag: "get-all-fiches-solution-cobenefices",
+    variables: { status: getStrapiPublicationStatus(), sort: ["updatedAt:desc"] },
+  });
+  return safeReturnStrapiEntities(apiResponse?.ficheSolutions);
 }
 
-export async function getFicheSolutionByIds(ficheSolutionIds: string[]): Promise<FicheSolution[]> {
-  if (isEmpty(ficheSolutionIds)) return Promise.resolve([]);
-  const filter = new StrapiFilter(true, [
-    {
-      attribute: "documentId",
-      operator: "in",
-      value: ficheSolutionIds,
-      relation: false,
-    },
-  ]);
-  const apiResponse = (
-    await strapiGraphQLCall(GET_FICHE_SOLUTION_CARD_DATA(filter), {
-      tag: `get-fiche-solution-by-ids-${ficheSolutionIds.map((id) => id.substring(0, 5)).join("-")}`,
-    })
-  )?.ficheSolutions as APIResponseCollection<FicheSolution>;
-  return safeReturnStrapiEntities(apiResponse);
+export async function getFicheSolutionByIds(ficheSolutionIds: string[]): Promise<FicheSolutionCardData[]> {
+  if (isEmpty(ficheSolutionIds)) return [];
+  const apiResponse = await strapiTypedGraphQLCall(GET_FICHES_SOLUTIONS_CARD, {
+    tag: `get-fiche-solution-by-ids-${ficheSolutionIds.map((id) => id.substring(0, 5)).join("-")}`,
+    variables: { status: getStrapiPublicationStatus(), filters: { documentId: { in: ficheSolutionIds } } },
+  });
+  return safeReturnStrapiEntities(apiResponse?.ficheSolutions);
 }
 
 export async function getFicheSolutionByIdsComplete(ficheSolutionIds: string[]): Promise<FicheSolution[]> {
-  const filter = new StrapiFilter(true, [
-    {
-      attribute: "documentId",
-      operator: "in",
-      value: ficheSolutionIds,
-      relation: false,
-    },
-  ]);
-  const apiResponse = (
-    await strapiGraphQLCall(GET_FICHE_SOLUTION_COMPLETE_DATA(filter), {
-      tag: `get-fiche-solution-by-ids-complete-${ficheSolutionIds.map((id) => id.substring(0, 5)).join("-")}`,
-    })
-  )?.ficheSolutions as APIResponseCollection<FicheSolution>;
-  return safeReturnStrapiEntities(apiResponse);
+  return safeReturnStrapiEntities(
+    await getFichesSolutionsComplete(
+      { documentId: { in: ficheSolutionIds } },
+      `get-fiche-solution-by-ids-complete-${ficheSolutionIds.map((id) => id.substring(0, 5)).join("-")}`,
+    ),
+  );
 }

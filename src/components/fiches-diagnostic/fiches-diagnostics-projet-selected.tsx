@@ -12,7 +12,7 @@ import { TypeFiche } from "@/src/helpers/common";
 import { isEmpty } from "@/src/helpers/listUtils";
 import { FichesDiagnosticsProjetEmpty } from "@/src/components/fiches-diagnostic/fiches-diagnostics-projet-empty";
 import { useImmutableSwrWithFetcher } from "@/src/hooks/use-swr-with-fetcher";
-import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
+import { FicheDiagnosticCardData } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 import { FicheDiagnosticCard } from "./fiche-diagnostic-card";
 import { FicheDiagnosticCardSkeleton } from "./fiche-diagnostic-card-skeleton";
 import countBy from "lodash/countBy";
@@ -27,7 +27,7 @@ export const FichesDiagnosticsProjetSelected = () => {
   const savedFichesDiagnostic = getProjetFichesIdsByType({ projet, typeFiche: TypeFiche.diagnostic });
   const canEditProjet = useCanEditProjet(projet?.id);
 
-  const { data: fichesDiagnostic, isLoading } = useImmutableSwrWithFetcher<FicheDiagnostic[]>(
+  const { data: fichesDiagnostic, isLoading } = useImmutableSwrWithFetcher<FicheDiagnosticCardData[]>(
     savedFichesDiagnostic && savedFichesDiagnostic.length > 0
       ? GET_FICHE_DIAGNOSTIC_BY_IDS(savedFichesDiagnostic)
       : null,

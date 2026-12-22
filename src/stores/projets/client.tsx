@@ -3,7 +3,7 @@
 import { useProjetsStore } from "./provider";
 import { useLayoutEffect } from "react";
 import { ProjetWithPublicRelations, ProjetWithRelations } from "@/src/lib/prisma/prismaCustomTypes";
-import { user_projet } from "@/src/generated/prisma/client";
+import { user_projet } from "@/src/generated/prisma/browser";
 
 export const ProjetStoreClient = ({
   projets,

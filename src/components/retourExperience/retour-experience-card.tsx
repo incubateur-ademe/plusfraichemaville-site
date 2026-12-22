@@ -8,11 +8,14 @@ import { getStrapiImageUrl, STRAPI_IMAGE_KEY_SIZE } from "@/src/lib/strapi/strap
 import { getClimatLabelFromCode } from "@/src/helpers/retourExperience/climatRetourExperience";
 import { PFMV_ROUTES } from "@/src/helpers/routes";
 import { useParams } from "next/navigation";
-import { RetourExperience } from "@/src/lib/strapi/types/api/retour-experience";
+import { RetourExperienceCardData } from "@/src/lib/strapi/types/api/retour-experience";
 import clsx from "clsx";
 import { SolutionBadge } from "@/src/components/ficheSolution/solution-badge";
 
-export type RexInHome = Pick<RetourExperience, "slug" | "climat_actuel" | "climat_futur" | "titre" | "region"> & {
+export type RexInHome = Pick<
+  RetourExperienceCardData,
+  "slug" | "climat_actuel" | "climat_futur" | "titre" | "region"
+> & {
   image_principale: string;
 };
 
@@ -21,7 +24,7 @@ export default function RetourExperienceCard({
   titleHeadingLevel = "h3",
   className,
 }: {
-  retourExperience: RetourExperience | RexInHome;
+  retourExperience: RetourExperienceCardData | RexInHome;
   titleHeadingLevel?: "h2" | "h3" | "h4" | "h5" | "h6";
   className?: string;
 }) {

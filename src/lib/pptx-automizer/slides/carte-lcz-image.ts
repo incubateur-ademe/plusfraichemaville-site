@@ -1,4 +1,4 @@
-import sharp from "sharp";
+import sharp, { type OverlayOptions } from "sharp";
 import { GeoJsonAdresse } from "@/src/components/annuaire/types";
 import { Climadiag } from "@/src/components/climadiag/types";
 
@@ -136,7 +136,7 @@ const renderLczLayer = async (bbox: MercatorBbox, widthPx: number, heightPx: num
     }
   }
 
-  const composites: sharp.OverlayOptions[] = [];
+  const composites: OverlayOptions[] = [];
   for (let i = 0; i < tiles.length; i += LCZ_TILE_FETCH_CONCURRENCY) {
     const batch = tiles.slice(i, i + LCZ_TILE_FETCH_CONCURRENCY);
     const buffers = await Promise.all(batch.map(({ x, y }) => fetchLczTile(zoom, x, y)));
@@ -269,7 +269,7 @@ export const renderCarteLczImage = async ({
     renderLczLayer(bbox, widthPx, heightPx),
   ]);
 
-  const overlays: sharp.OverlayOptions[] = [{ input: lczLayer }];
+  const overlays: OverlayOptions[] = [{ input: lczLayer }];
   if (polygons.length > 0) {
     overlays.push({ input: renderCommuneOverlay(polygons, bbox, widthPx, heightPx) });
   }

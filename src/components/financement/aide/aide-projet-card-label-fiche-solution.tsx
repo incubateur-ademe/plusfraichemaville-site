@@ -3,10 +3,10 @@ import { makeFicheSolutionUrlApi } from "@/src/components/ficheSolution/helpers"
 import { getTypeSolutionFromCode } from "@/src/helpers/type-fiche-solution";
 import { useImmutableSwrWithFetcher } from "@/src/hooks/use-swr-with-fetcher";
 import { AideProjetCardLabel } from "./aide-projet-card-label";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 
 export const AideProjetCardLabelFicheSolution = ({ ficheId }: { ficheId: string }) => {
-  const { data, isLoading } = useImmutableSwrWithFetcher<FicheSolution[]>(makeFicheSolutionUrlApi([ficheId]));
+  const { data, isLoading } = useImmutableSwrWithFetcher<FicheSolutionCardData[]>(makeFicheSolutionUrlApi([ficheId]));
 
   const ficheSolution = data && data[0];
   const iconTypeSolution =

@@ -1,7 +1,7 @@
 import { ALL_INDIEN_QUESTIONS } from "@/src/helpers/indicateurs-environnementaux/indi-en-questions";
 import { ProjetIndiEnSimuation } from "@/src/lib/prisma/prismaCustomTypes";
 import { IndiEnQuestion } from "@/src/helpers/indicateurs-environnementaux/indi-en-types";
-import { diagnostic_simulation } from "@/src/generated/prisma/client";
+import { diagnostic_simulation } from "@/src/generated/prisma/browser";
 
 export const mapAllIndiEnQuestionsToFormValues = (projetSimulation?: ProjetIndiEnSimuation) => {
   return ALL_INDIEN_QUESTIONS?.flatMap((groupQuestion) => {

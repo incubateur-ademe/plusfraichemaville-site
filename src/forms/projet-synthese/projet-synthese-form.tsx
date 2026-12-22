@@ -11,7 +11,7 @@ import { getProjetFichesIdsByType } from "@/src/components/common/generic-save-f
 import { TypeFiche } from "@/src/helpers/common";
 import { useImmutableSwrWithFetcher, useSwrWithFetcher } from "@/src/hooks/use-swr-with-fetcher";
 import { makeFicheSolutionUrlApi } from "@/src/components/ficheSolution/helpers";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 import { notifications } from "@/src/components/common/notifications";
 import { exportSyntheseProjetAction } from "@/src/actions/projets/export-synthese-projet-action";
 import { ProjetSyntheseFormData, ProjetSyntheseFormSchema } from "./projet-synthese-form-schema";
@@ -24,7 +24,7 @@ import { useUnsavedChanges } from "@/src/hooks/use-unsaved-changes";
 import { POSTHOG_EVENTS } from "@/src/helpers/posthog/posthog-events";
 import { useCapturePostHogEvent } from "@/src/hooks/useCapturePostHogEvent";
 import { GET_CLIMADIAG_INFO_FOR_USER_PROJECTS, GET_FICHE_DIAGNOSTIC_BY_IDS } from "@/src/helpers/routes";
-import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
+import { FicheDiagnosticCardData } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 import { getValidatedIndiEnSimulationResults } from "@/src/helpers/indicateurs-environnementaux/indi-en-helpers";
 import { useUserStore } from "@/src/stores/user/provider";
 import { Climadiag } from "@/src/components/climadiag/types";
@@ -41,14 +41,14 @@ export const ProjetSyntheseForm = ({ currentProjet }: ProjetSyntheseFormProps) =
   const selectedFichesDiagnosticIds =
     getProjetFichesIdsByType({ projet: currentProjet, typeFiche: TypeFiche.diagnostic }) ?? [];
 
-  const { data: fichesDiagnostic, isLoading: isLoadingDiagnostic } = useImmutableSwrWithFetcher<FicheDiagnostic[]>(
-    selectedFichesDiagnosticIds.length > 0 ? GET_FICHE_DIAGNOSTIC_BY_IDS(selectedFichesDiagnosticIds) : null,
-  );
+  const { data: fichesDiagnostic, isLoading: isLoadingDiagnostic } = useImmutableSwrWithFetcher<
+    FicheDiagnosticCardData[]
+  >(selectedFichesDiagnosticIds.length > 0 ? GET_FICHE_DIAGNOSTIC_BY_IDS(selectedFichesDiagnosticIds) : null);
 
   const selectedFichesSolutionsIds =
     getProjetFichesIdsByType({ projet: currentProjet, typeFiche: TypeFiche.solution }) ?? [];
 
-  const { data: fichesSolutions, isLoading } = useImmutableSwrWithFetcher<FicheSolution[]>(
+  const { data: fichesSolutions, isLoading } = useImmutableSwrWithFetcher<FicheSolutionCardData[]>(
     selectedFichesSolutionsIds.length > 0 ? makeFicheSolutionUrlApi(selectedFichesSolutionsIds) : null,
   );
 

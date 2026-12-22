@@ -10,7 +10,7 @@ Plus fraîche ma ville is a French government startup (startup d'état) that hel
 
 - **Framework**: Next.js 15 with App Router
 - **Language**: TypeScript (strict mode enabled)
-- **Database**: PostgreSQL with Prisma ORM (custom output path: `src/generated/prisma/client`)
+- **Database**: PostgreSQL with Prisma ORM 7 (custom output path: `src/generated/prisma`)
 - **Authentication**: NextAuth.js with Agent Connect integration
 - **CMS**: External Strapi CMS (separate repository: https://github.com/incubateur-ademe/plusfraichemaville-cms)
 - **Styling**: Tailwind CSS + DSFR (Système de Design de l'État français via `@codegouvfr/react-dsfr`)
@@ -71,15 +71,31 @@ The project maximizes use of React Server Components for content pages. Client c
 **Content (CMS):**
 
 - All editorial content fetched from external Strapi CMS
-- GraphQL queries in `src/lib/strapi/queries/`
-- Type-safe Strapi types in `src/lib/strapi/types/`
+- GraphQL queries in `src/lib/strapi/queries/`, typed with graphql-codegen (see below)
 - Images served via CDN at `cdn.plusfraichemaville.fr`
 - Cache revalidation via tags system
+
+**Strapi types (graphql-codegen):**
+
+- Types are generated from the CMS schema `src/lib/strapi/types/schema.graphql` into `src/generated/strapi/` (config: `scripts/strapi-codegen.ts`). Never edit generated files, and never hand-write a Strapi entity type.
+- Write every query with `graphql(...)` from `@/src/generated/strapi/gql`, as a plain template literal (no `${}` interpolation), and call it with `strapiTypedGraphQLCall` from `src/lib/strapi/strapiClient.ts`.
+- **After adding or changing a query or fragment, run `pnpm run strapi:codegen`.** Otherwise `graphql(...)` does not find the document and the call returns `undefined` (an error is sent to Sentry).
+- After a CMS schema change: update `schema.graphql`, then run `pnpm run strapi:codegen`.
+- Pass status, filters and sort as GraphQL variables, using the helpers in `commonStrapiFilters.ts`: `getStrapiPublicationStatus()` for the root query's `status`, and `getStrapiPublishedRelationFilter()` (and the other `getStrapi*Filter()` helpers) for relation fields, which do not accept `status`.
+- Shared fragments (`ImageInfo`, `FicheSolutionCardInfo`, `RetourExperienceCardInfo`, …) live in `strapiFragments.ts`. Reference them by name (`...ImageInfo`) and codegen appends their definition to the document.
+- Derive entity types from the generated query or fragment types in `src/lib/strapi/types/api/`, wrapped in `WithoutNullListItems` (Strapi declares list items as nullable; `strapiTypedGraphQLCall` strips the `null` items at runtime), e.g.:
+  ```typescript
+  export type Charte = WithoutNullListItems<NonNullable<GetAllChartesQuery["chartes"][number]>>;
+  ```
+- Use one type per query (complete page vs. card data, e.g. `FicheSolution` / `FicheSolutionCardData`). Components fed by several queries take a `Pick` of the fields they actually use.
+- Generated nullable fields are `T | null` (not optional), and JSON fields are `unknown`: read string lists with `strapiJsonToStringArray`, images with `getStrapiImageUrl` (typed `StrapiImage`).
 
 **Application Data (Database):**
 
 - PostgreSQL database using custom Prisma schema (`prisma/schema.prisma`)
-- Prisma client generated to custom path: `src/generated/prisma/client`
+- Prisma client generated to custom path: `src/generated/prisma`. Import from `@/src/generated/prisma/client` in server code, and from `@/src/generated/prisma/browser` (types and enums only) in code used by client components
+- All tables live in the `pfmv` PostgreSQL schema: every new model or enum needs `@@schema("pfmv")`, and raw SQL must prefix tables with `pfmv.`
+- Prisma CLI configuration is in `prisma.config.ts`
 - **All database queries isolated in** `src/lib/prisma/prisma[Domain]Queries.ts` files
 - Never call Prisma directly from components, actions, or API routes (like route.ts)
 
@@ -118,7 +134,7 @@ The project maximizes use of React Server Components for content pages. Client c
 
 - **NextAuth.js** with custom configuration in `src/lib/next-auth/auth.ts`
 - **Agent Connect** OAuth provider for government employees
-- Middleware protects private routes (regex: `/espace-projet.*`, `/info-perso.*`)
+- Proxy protects private routes (regex: `/espace-projet.*`, `/info-perso.*`)
 - User creation triggers:
   1. Fetch organization info from Sirene API
   2. Auto-attach to collectivité if applicable
@@ -127,7 +143,7 @@ The project maximizes use of React Server Components for content pages. Client c
 
 ### Security & Error Handling
 
-- Content Security Policy configured in middleware with nonce
+- Content Security Policy configured in proxy (`src/proxy.ts`, ex-middleware) with nonce
 - CSP headers include trusted domains for Matomo, maps
 - Protected routes require authentication
 - CSRF protection via NextAuth
@@ -200,7 +216,7 @@ Create one component per file.
 1. Copy `.env.dist` to `.env.local`
 2. Configure required variables:
    - `NEXT_PUBLIC_STRAPI_URL` and `STRAPI_TOKEN` (CMS access)
-   - `DATABASE_URL` (PostgreSQL with PFMV schema)
+   - `DATABASE_URL` (PostgreSQL, without `?schema=`), in `.env` for the Prisma CLI and scripts
    - `NEXTAUTH_SECRET` and `NEXTAUTH_URL`
    - `AGENT_CONNECT_*` (OAuth credentials)
    - External API keys: BREVO, AIDES_TERRITOIRES, INSEE
@@ -210,12 +226,12 @@ Create one component per file.
 
 ## Important Notes
 
-- **Node version**: 22.23.4 (enforced in package.json engines)
+- **Node version**: 26.15.1 (enforced in package.json engines)
 - **pnpm version**: 10.32.1 (enforced, no other package managers allowed)
 - **Route groups** use parentheses syntax: `(private)`, `(auth)`
 - **Strapi cache** TTL configured via `CMS_CACHE_TTL` env var
 - **Server Actions** are the primary data mutation pattern (not API routes)
-- **Middleware** handles both authentication and CSP headers
+- **Proxy** (`src/proxy.ts`, formerly middleware) handles both authentication and CSP headers
 - Always run icon updates before build: `react-dsfr optimize-css`
 
 ## Testing Locally

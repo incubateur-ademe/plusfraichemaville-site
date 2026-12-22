@@ -1,4 +1,5 @@
-import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
+import { strapiJsonToStringArray } from "@/src/lib/strapi/helpers/strapiArrayUtils";
+import { FicheDiagnosticCardData } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 
 export type EchelleThermiqueDiagnostic = {
   code: string;
@@ -20,12 +21,9 @@ export const ECHELLE_THERMIQUE_DIAG_CONFORT_THERMIQUE = {
 export const ALL_ECHELLES_THERMIQUES = [ECHELLE_THERMIQUE_DIAG_ICU, ECHELLE_THERMIQUE_DIAG_CONFORT_THERMIQUE];
 
 export const getEchellesThermiquesByFicheDiagnostic = (
-  ficheDiagnostic?: FicheDiagnostic,
+  ficheDiagnostic?: Pick<FicheDiagnosticCardData, "echelle_thermique">,
 ): EchelleThermiqueDiagnostic[] => {
-  return (
-    ficheDiagnostic?.echelle_thermique?.map(
-      (codeEchelle: string) =>
-        ALL_ECHELLES_THERMIQUES.find((e) => e.code === codeEchelle) || ECHELLE_THERMIQUE_DIAG_ICU,
-    ) || []
+  return strapiJsonToStringArray(ficheDiagnostic?.echelle_thermique).map(
+    (codeEchelle) => ALL_ECHELLES_THERMIQUES.find((e) => e.code === codeEchelle) || ECHELLE_THERMIQUE_DIAG_ICU,
   );
 };

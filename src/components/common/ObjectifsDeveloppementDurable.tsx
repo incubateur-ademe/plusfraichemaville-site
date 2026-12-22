@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ObjectifDeveloppementDurable } from "@/src/lib/strapi/types/api/objectif-developpement-durable";
+type ObjectifDeveloppementDurable = { numero: number; description?: string | null };
 
 export default function ObjectifsDeveloppementDurable({
   objectifs,

@@ -5,7 +5,7 @@ import { getFirstSentenceFromHtml, mergeTextRunsInElement, stripSvgBlipExtension
 import { MATERIAU_ROW_DELTA_EMU, MAX_MATERIAUX_PAR_SLIDE, PptxSlideElement, PptxTemplateTag } from "../types";
 import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
 import { Materiau } from "@/src/lib/strapi/types/api/materiau";
-import { Media } from "@/src/lib/strapi/types/common/Media";
+import { StrapiImage } from "@/src/lib/strapi/types/common/strapi-image";
 import { EstimationFicheSolution } from "@/src/lib/prisma/prismaCustomTypes";
 import { getUniteCoutFromCode } from "@/src/helpers/cout/cout-common";
 import {
@@ -28,9 +28,9 @@ const TEMPLATE_PRES_NAME = "template";
 // isSimpleMateriauFicheSolution), the fiche solution itself as its own single row.
 type MateriauRowData = {
   imageKey: string;
-  image: Media | undefined;
+  image: StrapiImage | null | undefined;
   titre: string;
-  descriptionHtml: string | undefined;
+  descriptionHtml: string | null | undefined;
   quantiteLabel: string;
   coutInvestissementLabel: string;
   coutEntretienLabel: string;
@@ -116,7 +116,7 @@ export const loadMateriauxImages = async (
   fichesSolutions: FicheSolution[],
   estimationFichesSolutions: EstimationFicheSolution[],
 ) => {
-  const imagesByKey = new Map<string, Media>();
+  const imagesByKey = new Map<string, StrapiImage>();
   fichesSolutions.forEach((ficheSolution) => {
     const estimationFicheSolution = estimationFichesSolutions.find(
       (efs) => efs.fiche_solution_id === ficheSolution.documentId,

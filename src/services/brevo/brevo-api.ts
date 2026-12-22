@@ -17,7 +17,7 @@ export const brevoSendEmail = async (to: string, templateId: number, params?: Re
       signal: controller.signal,
     });
   } catch (error) {
-    throw new Error(`Erreur avec l'API Brevo : ${error}`);
+    throw new Error(`Erreur avec l'API Brevo : ${error}`, { cause: error });
   } finally {
     clearTimeout(timeout);
   }

@@ -1,46 +1,31 @@
 "use server";
 import "server-only";
+
+import { graphql } from "@/src/generated/strapi/gql";
+import type { AideDecisionEtapeFiltersInput } from "@/src/generated/strapi/graphql";
+import { strapiTypedGraphQLCall } from "@/src/lib/strapi/strapiClient";
 import {
   AideDecisionEtapeHistory,
-  solutionRetourExperienceFilter,
-  StrapiFilter,
+  getStrapiPublicationStatus,
+  getStrapiPublishedRelationFilter,
+  getStrapiSolutionRetourExperienceFilter,
 } from "@/src/lib/strapi/queries/commonStrapiFilters";
-import {
-  FICHE_SOLUTION_CARD_INFO_FRAGMENT,
-  RETOUR_EXPERIENCE_CARD_INFO_FRAGMENT,
-  STRAPI_IMAGE_FRAGMENT,
-} from "@/src/lib/strapi/queries/strapiFragments";
-import { strapiGraphQLCall } from "@/src/lib/strapi/strapiClient";
 import { getHistoryFromAideDecisionEtape } from "@/src/lib/strapi/helpers/getHistoryFromAideDecision";
 import { safeReturnStrapiEntities, safeReturnStrapiEntity } from "@/src/lib/strapi/helpers/strapiArrayUtils";
 import { AideDecisionEtape } from "@/src/lib/strapi/types/api/aide-decision-etape";
-import { APIResponseCollection } from "@/src/lib/strapi/types/strapi-custom-types";
 
-const GET_FILTERED_AIDE_DECISION_ETAPE = (
-  strapiFilter: StrapiFilter,
-) => ` ${STRAPI_IMAGE_FRAGMENT} ${FICHE_SOLUTION_CARD_INFO_FRAGMENT}
-${RETOUR_EXPERIENCE_CARD_INFO_FRAGMENT} query {
-  aideDecisionEtapes ${strapiFilter.wholeFilterString()} {
-    documentId
-    nom
-    description
-    slug
-    image {
-      ...ImageInfo
-    }
-    question_suivante
-    etape_precedente {
-      slug
-    }
-    fiches_solutions ${strapiFilter.publicationStateString()} {
-      ...FicheSolutionCardInfo
-      solution_retour_experiences ${solutionRetourExperienceFilter()} {
-        retour_experience {
-          ...RetourExperienceCardInfo
-        }
-      }
-    }
-    etapes_suivantes ${strapiFilter.publicationStateString()} {
+// Après toute modification d'une requête de ce fichier : `pnpm run strapi:codegen`.
+// Les fragments utilisés (`FicheSolutionCardInfo`, `ImageInfo`, …) sont définis dans `strapiFragments.ts`.
+const GET_AIDE_DECISION_ETAPES = graphql(`
+  query GetAideDecisionEtapes(
+    $status: PublicationStatus
+    $filters: AideDecisionEtapeFiltersInput
+    $sort: [String]
+    $publishedFicheSolutionFilters: FicheSolutionFiltersInput
+    $publishedAideDecisionEtapeFilters: AideDecisionEtapeFiltersInput
+    $solutionRetourExperienceFilters: SolutionRetourExperienceFiltersInput
+  ) {
+    aideDecisionEtapes(status: $status, filters: $filters, sort: $sort) {
       documentId
       nom
       description
@@ -48,19 +33,35 @@ ${RETOUR_EXPERIENCE_CARD_INFO_FRAGMENT} query {
       image {
         ...ImageInfo
       }
+      question_suivante
+      etape_precedente {
+        slug
+      }
+      fiches_solutions(filters: $publishedFicheSolutionFilters) {
+        ...FicheSolutionCardInfo
+        solution_retour_experiences(filters: $solutionRetourExperienceFilters) {
+          retour_experience {
+            ...RetourExperienceCardInfo
+          }
+        }
+      }
+      etapes_suivantes(filters: $publishedAideDecisionEtapeFilters) {
+        documentId
+        nom
+        description
+        slug
+        image {
+          ...ImageInfo
+        }
+      }
     }
   }
-}`;
+`);
 
-const GET_AIDE_DECISION_ETAPE_HISTORY = (strapiFilter: StrapiFilter) => `  ${STRAPI_IMAGE_FRAGMENT} query {
-  aideDecisionEtapes ${strapiFilter.wholeFilterString()} {
-    documentId
-    nom
-    slug
-    image {
-      ...ImageInfo
-    }
-    etape_precedente {
+const GET_AIDE_DECISION_ETAPE_HISTORY = graphql(`
+  query GetAideDecisionEtapeHistory($status: PublicationStatus, $slug: String) {
+    aideDecisionEtapes(status: $status, filters: { slug: { eq: $slug } }) {
+      documentId
       nom
       slug
       image {
@@ -78,59 +79,57 @@ const GET_AIDE_DECISION_ETAPE_HISTORY = (strapiFilter: StrapiFilter) => `  ${STR
           image {
             ...ImageInfo
           }
+          etape_precedente {
+            nom
+            slug
+            image {
+              ...ImageInfo
+            }
+          }
         }
       }
     }
   }
-}`;
+`);
+
+const getAideDecisionEtapes = async (tag: string, filters: AideDecisionEtapeFiltersInput, sort?: string[]) => {
+  const apiResponse = await strapiTypedGraphQLCall(GET_AIDE_DECISION_ETAPES, {
+    tag,
+    variables: {
+      status: getStrapiPublicationStatus(),
+      filters,
+      sort,
+      publishedFicheSolutionFilters: getStrapiPublishedRelationFilter(),
+      publishedAideDecisionEtapeFilters: getStrapiPublishedRelationFilter(),
+      solutionRetourExperienceFilters: getStrapiSolutionRetourExperienceFilter(),
+    },
+  });
+  return apiResponse?.aideDecisionEtapes;
+};
 
 export async function getAideDecisionFirstSteps(): Promise<AideDecisionEtape[]> {
-  const filter = new StrapiFilter(
-    true,
-    [
-      {
-        attribute: "etape_precedente",
-        operator: "null",
-        relation: true,
-      },
-    ],
-    { attribute: "rank", order: "asc" },
+  return safeReturnStrapiEntities(
+    await getAideDecisionEtapes("aide-decision-first-step", { etape_precedente: { documentId: { null: true } } }, [
+      "rank:asc",
+    ]),
   );
-  const apiResponse = (
-    await strapiGraphQLCall(GET_FILTERED_AIDE_DECISION_ETAPE(filter), { tag: "aide-decision-first-step" })
-  )?.aideDecisionEtapes as APIResponseCollection<AideDecisionEtape>;
-  return safeReturnStrapiEntities(apiResponse);
 }
 
 export async function getAideDecisionBySlug(slug: string): Promise<AideDecisionEtape | null> {
-  const filter = new StrapiFilter(true, [{ attribute: "slug", operator: "eq", value: slug, relation: false }]);
-  const apiResponse = (
-    await strapiGraphQLCall(GET_FILTERED_AIDE_DECISION_ETAPE(filter), { tag: `get-decision-by-slug-${slug}` })
-  )?.aideDecisionEtapes as APIResponseCollection<AideDecisionEtape>;
-  return safeReturnStrapiEntity(apiResponse);
+  return safeReturnStrapiEntity(await getAideDecisionEtapes(`get-decision-by-slug-${slug}`, { slug: { eq: slug } }));
 }
 
 export async function getAideDecisionHistoryBySlug(
   slug?: string,
   includeCurrentStep = false,
 ): Promise<AideDecisionEtapeHistory[] | null> {
-  if (slug) {
-    const filter = new StrapiFilter(true, [
-      {
-        attribute: "slug",
-        operator: "eq",
-        value: slug,
-        relation: false,
-      },
-    ]);
-    const apiResponse = (
-      await strapiGraphQLCall(GET_AIDE_DECISION_ETAPE_HISTORY(filter), {
-        tag: `get-aide-decision-history-by-slug-${slug}`,
-      })
-    )?.aideDecisionEtapes as APIResponseCollection<AideDecisionEtape>;
-    if (apiResponse?.length > 0) {
-      return getHistoryFromAideDecisionEtape(apiResponse[0], includeCurrentStep);
-    }
+  if (!slug) {
+    return null;
   }
-  return null;
+  const apiResponse = await strapiTypedGraphQLCall(GET_AIDE_DECISION_ETAPE_HISTORY, {
+    tag: `get-aide-decision-history-by-slug-${slug}`,
+    variables: { status: getStrapiPublicationStatus(), slug },
+  });
+  const aideDecisionEtape = safeReturnStrapiEntity(apiResponse?.aideDecisionEtapes);
+  return aideDecisionEtape ? getHistoryFromAideDecisionEtape(aideDecisionEtape, includeCurrentStep) : null;
 }

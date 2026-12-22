@@ -5,6 +5,7 @@ import { useCallback, useRef, useState } from "react";
 import { Map } from "@vis.gl/react-maplibre";
 import { MapRef, NavigationControl } from "react-map-gl/maplibre";
 import { LCZMapFocus } from "@/src/components/surchauffe-urbaine/territoire/surchauffe-urbaine-lcz-map-focus";
+import "@/src/lib/maplibre/setup-maplibre-worker";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "carte-facile/carte-facile.css";
 import {

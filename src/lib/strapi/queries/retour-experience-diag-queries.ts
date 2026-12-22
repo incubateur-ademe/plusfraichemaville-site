@@ -1,22 +1,20 @@
 "use server";
 
-import { StrapiFilter } from "@/src/lib/strapi/queries/commonStrapiFilters";
-import {
-  CITATION_FRAGMENT,
-  CONTACT_FRAGMENT,
-  IMAGE_WITH_CAPTION_FRAGMENT,
-  STRAPI_IMAGE_FRAGMENT,
-} from "@/src/lib/strapi/queries/strapiFragments";
-import { strapiGraphQLCall } from "@/src/lib/strapi/strapiClient";
+import { graphql } from "@/src/generated/strapi/gql";
+import { strapiTypedGraphQLCall } from "@/src/lib/strapi/strapiClient";
 import { safeReturnStrapiEntities, safeReturnStrapiEntity } from "@/src/lib/strapi/helpers/strapiArrayUtils";
+import { getStrapiPublicationStatus } from "@/src/lib/strapi/queries/commonStrapiFilters";
+import {
+  RetourExperienceDiagnostic,
+  RetourExperienceDiagnosticListData,
+  RetourExperienceDiagnosticStory,
+} from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
 
-import { APIResponseCollection } from "@/src/lib/strapi/types/strapi-custom-types";
-import { RetourExperienceDiagnostic } from "../types/api/retour-experience-diagnostic";
-
-const GET_RETOUR_EXPERIENCE_DIAG_STORY_DATA = (strapiFilter: StrapiFilter) => `
-  ${STRAPI_IMAGE_FRAGMENT}
-  query {
-    retourExperienceDiagnostics ${strapiFilter.wholeFilterString()} {
+// Après toute modification d'une requête de ce fichier : `pnpm run strapi:codegen`.
+// Les fragments utilisés (`ImageInfo`, `ContactInfo`) sont définis dans `strapiFragments.ts`.
+const GET_RETOURS_EXPERIENCE_DIAG_STORY = graphql(`
+  query GetRetoursExperienceDiagStory($status: PublicationStatus, $slugs: [String]) {
+    retourExperienceDiagnostics(status: $status, filters: { slug: { in: $slugs } }) {
       documentId
       titre
       lieu
@@ -25,12 +23,12 @@ const GET_RETOUR_EXPERIENCE_DIAG_STORY_DATA = (strapiFilter: StrapiFilter) => `
         ...ImageInfo
       }
     }
-  }`;
+  }
+`);
 
-const GET_RETOUR_EXPERIENCE_DIAG_CARD_DATA = (strapiFilter: StrapiFilter) => `
-  ${STRAPI_IMAGE_FRAGMENT}
-  query {
-    retourExperienceDiagnostics ${strapiFilter.wholeFilterString()} {
+const GET_RETOURS_EXPERIENCE_DIAG_LIST = graphql(`
+  query GetRetoursExperienceDiagList($status: PublicationStatus, $sort: [String]) {
+    retourExperienceDiagnostics(status: $status, sort: $sort) {
       documentId
       titre
       lieu
@@ -51,15 +49,12 @@ const GET_RETOUR_EXPERIENCE_DIAG_CARD_DATA = (strapiFilter: StrapiFilter) => `
         }
       }
     }
-  }`;
+  }
+`);
 
-const GET_RETOUR_EXPERIENCE_DIAG_COMPLETE_DATA = (strapiFilter: StrapiFilter) => `
-  ${STRAPI_IMAGE_FRAGMENT}
-  ${CITATION_FRAGMENT}
-  ${CONTACT_FRAGMENT}
-  ${IMAGE_WITH_CAPTION_FRAGMENT}
-  query {
-    retourExperienceDiagnostics ${strapiFilter.wholeFilterString()} {
+const GET_RETOURS_EXPERIENCE_DIAG_COMPLETE = graphql(`
+  query GetRetoursExperienceDiagComplete($status: PublicationStatus, $slug: String) {
+    retourExperienceDiagnostics(status: $status, filters: { slug: { eq: $slug } }) {
       documentId
       publishedAt
       updatedAt
@@ -71,7 +66,8 @@ const GET_RETOUR_EXPERIENCE_DIAG_COMPLETE_DATA = (strapiFilter: StrapiFilter) =>
         ...ImageInfo
       }
       citations {
-        ...CitationInfo
+        auteur
+        texte
       }
       collectivite_info
       climat_actuel
@@ -82,7 +78,10 @@ const GET_RETOUR_EXPERIENCE_DIAG_COMPLETE_DATA = (strapiFilter: StrapiFilter) =>
       besoin
       resultats
       resultats_images {
-        ...ImageWithCaptionInfo
+        image {
+          ...ImageInfo
+        }
+        caption
       }
       points_vigilance
       apres
@@ -111,42 +110,32 @@ const GET_RETOUR_EXPERIENCE_DIAG_COMPLETE_DATA = (strapiFilter: StrapiFilter) =>
       guide_pdf {
         ...ImageInfo
       }
-      resultats_images {
-        ...ImageWithCaptionInfo
-      }
     }
-  }`;
+  }
+`);
 
-export async function getRetoursExperiencesDiag(): Promise<RetourExperienceDiagnostic[]> {
-  const filter = new StrapiFilter(true, [], { attribute: "updatedAt", order: "desc" });
-  const apiResponse = (await strapiGraphQLCall(GET_RETOUR_EXPERIENCE_DIAG_CARD_DATA(filter), { tag: "get-rex-diag" }))
-    ?.retourExperienceDiagnostics as APIResponseCollection<RetourExperienceDiagnostic>;
-  return safeReturnStrapiEntities(apiResponse);
+export async function getRetoursExperiencesDiag(): Promise<RetourExperienceDiagnosticListData[]> {
+  const apiResponse = await strapiTypedGraphQLCall(GET_RETOURS_EXPERIENCE_DIAG_LIST, {
+    tag: "get-rex-diag",
+    variables: { status: getStrapiPublicationStatus(), sort: ["updatedAt:desc"] },
+  });
+  return safeReturnStrapiEntities(apiResponse?.retourExperienceDiagnostics);
 }
 
 export const getRetourExperienceDiagBySlug = async (slug: string): Promise<RetourExperienceDiagnostic | null> => {
-  const filter = new StrapiFilter(true, [{ attribute: "slug", operator: "eq", value: slug, relation: false }]);
-  const apiResponse = (
-    await strapiGraphQLCall(GET_RETOUR_EXPERIENCE_DIAG_COMPLETE_DATA(filter), { tag: `get-rex-diag-by-slug-${slug}` })
-  )?.retourExperienceDiagnostics as APIResponseCollection<RetourExperienceDiagnostic>;
-  return safeReturnStrapiEntity(apiResponse);
+  const apiResponse = await strapiTypedGraphQLCall(GET_RETOURS_EXPERIENCE_DIAG_COMPLETE, {
+    tag: `get-rex-diag-by-slug-${slug}`,
+    variables: { status: getStrapiPublicationStatus(), slug },
+  });
+  return safeReturnStrapiEntity(apiResponse?.retourExperienceDiagnostics);
 };
 
 export async function getRetourExperienceDiagStoriesBySlugs(
   rexDiagSlugs: string[],
-): Promise<RetourExperienceDiagnostic[]> {
-  const filter = new StrapiFilter(true, [
-    {
-      attribute: "slug",
-      operator: "in",
-      value: rexDiagSlugs,
-      relation: false,
-    },
-  ]);
-  const apiResponse = (
-    await strapiGraphQLCall(GET_RETOUR_EXPERIENCE_DIAG_STORY_DATA(filter), {
-      tag: `get-rex-diag-stories-${rexDiagSlugs.join("-")}`,
-    })
-  )?.retourExperienceDiagnostics as APIResponseCollection<RetourExperienceDiagnostic>;
-  return safeReturnStrapiEntities(apiResponse);
+): Promise<RetourExperienceDiagnosticStory[]> {
+  const apiResponse = await strapiTypedGraphQLCall(GET_RETOURS_EXPERIENCE_DIAG_STORY, {
+    tag: `get-rex-diag-stories-${rexDiagSlugs.join("-")}`,
+    variables: { status: getStrapiPublicationStatus(), slugs: rexDiagSlugs },
+  });
+  return safeReturnStrapiEntities(apiResponse?.retourExperienceDiagnostics);
 }

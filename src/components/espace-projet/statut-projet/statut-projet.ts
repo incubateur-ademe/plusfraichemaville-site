@@ -1,4 +1,4 @@
-import { StatutProjet } from "@/src/generated/prisma/client";
+import { StatutProjet } from "@/src/generated/prisma/browser";
 import { FrIconClassName, RiIconClassName } from "@codegouvfr/react-dsfr";
 
 type STATUT_PROJET_TYPE = {

@@ -1,11 +1,5 @@
-import { Media } from "@/src/lib/strapi/types/common/Media";
-import { isBoolean } from "@/src/helpers/common";
+import { StrapiImage } from "@/src/lib/strapi/types/common/strapi-image";
 import { AideDecisionEtape } from "@/src/lib/strapi/types/api/aide-decision-etape";
-
-type StrapiEqFilter = { attribute: string; value: string | boolean; operator: "eq"; relation: false };
-type StrapiInFilter = { attribute: string; value: string[]; operator: "in"; relation: false };
-type StrapiRelationFilter = { attribute: string; operator: "null" | "notNull"; relation: true };
-type StrapiSortFilter = { attribute: string; order: "asc" | "desc" };
 
 const strapiShowStatuses = process.env.STRAPI_SHOW_STATUSES || "LIVE";
 // Strapi v5 replaced the GraphQL `publicationState: LIVE | PREVIEW` argument with `status: PUBLISHED | DRAFT`.
@@ -16,77 +10,39 @@ const strapiStatus = strapiShowStatuses === "LIVE" ? "PUBLISHED" : "DRAFT";
 // Helpers pour les requêtes typées (graphql-codegen), qui passent statut et filtres en variables GraphQL.
 export const getStrapiPublicationStatus = () => strapiStatus;
 
-// Équivalent de `StrapiFilter.publicationStateString()` pour les champs relationnels, sous forme de variable.
+// Les champs relationnels n'acceptent pas l'argument `status` (seule la requête racine l'accepte) :
+// on ne garde que les entités publiées avec un filtre sur `publishedAt`. En mode brouillon, pas de filtre.
 export const getStrapiPublishedRelationFilter = () =>
   strapiShowStatuses === "LIVE" ? { publishedAt: { notNull: true } } : undefined;
 
-export const solutionRetourExperienceFilter = () =>
+// Ne garde que les liens solution / retour d'expérience dont les deux côtés sont publiés.
+export const getStrapiSolutionRetourExperienceFilter = () =>
   strapiShowStatuses === "LIVE"
-    ? "(filters:{and: [{fiche_solution: {publishedAt: {notNull: true}}}" +
-      ", {retour_experience: {publishedAt: {notNull: true}}} ]} )"
-    : "";
+    ? {
+        and: [
+          { fiche_solution: { publishedAt: { notNull: true } } },
+          { retour_experience: { publishedAt: { notNull: true } } },
+        ],
+      }
+    : undefined;
 
-export const ficheDiagnosticRetourExperienceDiagnosticFilter = () =>
+// Ne garde que les liens fiche diagnostic / REX diagnostic dont les deux côtés sont publiés.
+export const getStrapiLienRexDiagnosticFilter = () =>
   strapiShowStatuses === "LIVE"
-    ? "(filters:{and: [{fiche_diagnostic: {publishedAt: {notNull: true}}}" +
-      ", {retour_experience_diagnostic: {publishedAt: {notNull: true}}} ]} )"
-    : "";
-
-export class StrapiFilter {
-  includePublicationState: boolean;
-  andFilters: (StrapiEqFilter | StrapiInFilter | StrapiRelationFilter)[];
-  sortFilter?: StrapiSortFilter | undefined;
-
-  constructor(
-    includePublicationState: boolean,
-    andFilters: (StrapiEqFilter | StrapiInFilter | StrapiRelationFilter)[],
-    sortFilter?: StrapiSortFilter,
-  ) {
-    this.includePublicationState = includePublicationState;
-    this.andFilters = andFilters;
-    this.sortFilter = sortFilter;
-  }
-
-  // Only ever used on relation fields, never on the root Query field. Strapi v5's GraphQL relation
-  // fields accept `filters`/`pagination`/`sort` but NOT `status` (that argument only exists on the
-  // root query). We approximate "LIVE" (published only) with a `publishedAt` filter instead; in
-  // preview/draft mode we apply no filter, so both draft and published entries come back.
-  publicationStateString(): string {
-    return strapiShowStatuses === "LIVE" ? ` ( filters: { publishedAt: { notNull: true } } ) ` : "";
-  }
-
-  wholeFilterString(): string {
-    const filterString =
-      this.andFilters.length > 0
-        ? `filters:{and: [${this.andFilters
-            .map((f) => {
-              switch (f.relation) {
-                case false:
-                  return ` {${f.attribute}: {${f.operator}: ${
-                    isBoolean(f.value) ? f.value : JSON.stringify(f.value)
-                  }}} `;
-                case true:
-                  return ` {${f.attribute} : {documentId : {${f.operator} : true}}} `;
-              }
-            })
-            .join(",")}]}`
-        : null;
-    const statusString = this.includePublicationState ? `status: ${strapiStatus}` : null;
-    const sortString = this.sortFilter ? `sort: "${this.sortFilter.attribute}:${this.sortFilter.order}"` : null;
-    if (statusString || filterString || sortString) {
-      return `( ${[statusString, filterString, sortString].filter(Boolean).join(",")} ) `;
-    } else {
-      return "";
-    }
-  }
-}
+    ? {
+        and: [
+          { fiche_diagnostic: { publishedAt: { notNull: true } } },
+          { retour_experience_diagnostic: { publishedAt: { notNull: true } } },
+        ],
+      }
+    : undefined;
 
 export class AideDecisionEtapeHistory {
   label: string;
   slug: string;
-  image: Media | null | undefined;
+  image: StrapiImage | null | undefined;
 
-  constructor(label: string, slug: string, image?: Media | null) {
+  constructor(label: string, slug: string, image?: StrapiImage | null) {
     this.label = label;
     this.image = image;
     this.slug = slug;

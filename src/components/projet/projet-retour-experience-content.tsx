@@ -53,12 +53,8 @@ export const RetourExperienceContent = ({ retourExperience, isModal }: RetourExp
       </section>
 
       <section className="fr-container fr-my-7w grid items-center gap-10 lg:grid-cols-7">
-        {!isEmpty(retourExperience.citations) && (
-          <CustomDSFRQuote
-            key={retourExperience.citations[0].auteur}
-            citation={retourExperience.citations[0]}
-            className="lg:col-span-4 lg:last:col-span-7"
-          />
+        {retourExperience.citations && (
+          <CustomDSFRQuote citation={retourExperience.citations} className="lg:col-span-4 lg:last:col-span-7" />
         )}
         <EspaceProjetIncentiveComponent
           message="Obtenez vos solutions de rafraîchissement sur-mesure."
@@ -89,7 +85,7 @@ export const RetourExperienceContent = ({ retourExperience, isModal }: RetourExp
         {!isEmpty(retourExperience.calendrier) && !isModal && (
           <div className="fr-accordions-group">
             <h2 className="fr-h2 mt-10">Calendrier</h2>
-            <CalendrierRetourExperienceAccordion etapes={retourExperience.calendrier} />
+            <CalendrierRetourExperienceAccordion etapes={retourExperience.calendrier ?? []} />
           </div>
         )}
         <section className="fr-container fr-my-7w">

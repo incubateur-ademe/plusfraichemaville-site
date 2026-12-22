@@ -1,9 +1,17 @@
 import { AideDecisionEtapeHistory } from "@/src/lib/strapi/queries/commonStrapiFilters";
-import { AideDecisionEtape } from "@/src/lib/strapi/types/api/aide-decision-etape";
+import { AideDecisionEtapeWithHistory } from "@/src/lib/strapi/types/api/aide-decision-etape";
 
-export function getHistoryFromAideDecisionEtape(aideDecisionEtape: AideDecisionEtape, includeCurrentStep = false) {
+// Chaque niveau d'`etape_precedente` a ses propres champs : on ne garde que ceux utilisés pour l'historique.
+type HistoryEtape = Pick<AideDecisionEtapeWithHistory, "nom" | "slug" | "image"> & {
+  etape_precedente?: HistoryEtape | null;
+};
+
+export function getHistoryFromAideDecisionEtape(
+  aideDecisionEtape: AideDecisionEtapeWithHistory,
+  includeCurrentStep = false,
+) {
   const history: AideDecisionEtapeHistory[] = [];
-  let etapeParente: AideDecisionEtape | null | undefined = includeCurrentStep
+  let etapeParente: HistoryEtape | null | undefined = includeCurrentStep
     ? aideDecisionEtape
     : aideDecisionEtape.etape_precedente;
   while (etapeParente) {

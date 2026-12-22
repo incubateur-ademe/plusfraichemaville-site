@@ -1,33 +1,34 @@
 "use server";
 
-import { safeReturnStrapiEntities } from "../helpers/strapiArrayUtils";
-import { strapiGraphQLCall } from "../strapiClient";
-import { APIResponseCollection } from "../types/strapi-custom-types";
-import { StrapiFilter } from "./commonStrapiFilters";
+import { graphql } from "@/src/generated/strapi/gql";
+import { strapiTypedGraphQLCall } from "@/src/lib/strapi/strapiClient";
+import { safeReturnStrapiEntities } from "@/src/lib/strapi/helpers/strapiArrayUtils";
+import { getStrapiPublicationStatus } from "@/src/lib/strapi/queries/commonStrapiFilters";
 import { Webinaire } from "@/src/lib/strapi/types/api/webinaire";
 
-export const GET_WEBINAIRES = async (strapiFilter: StrapiFilter) => `query {
-  webinaires ${strapiFilter.wholeFilterString()} {
-    documentId
-    titre
-    description
-    lien_inscription
-    jour_evenement
-    heure_debut
-    heure_fin
-    lien_replay
-    lien_btn_secondaire
-    label_btn_secondaire
+// Après toute modification d'une requête de ce fichier : `pnpm run strapi:codegen`.
+const GET_ALL_WEBINAIRES = graphql(`
+  query GetAllWebinaires($status: PublicationStatus) {
+    webinaires(status: $status, sort: "jour_evenement:asc") {
+      documentId
+      titre
+      description
+      lien_inscription
+      jour_evenement
+      heure_debut
+      heure_fin
+      lien_replay
+      lien_btn_secondaire
+      label_btn_secondaire
+    }
   }
-}`;
+`);
 
-export async function getAllWebinaires(): Promise<Webinaire[] | []> {
-  const filter = new StrapiFilter(true, [], { attribute: "jour_evenement", order: "asc" });
-  const apiResponse = (
-    await strapiGraphQLCall(await GET_WEBINAIRES(filter), {
-      tag: `webinaires`,
-    })
-  )?.webinaires as APIResponseCollection<Webinaire>;
+export async function getAllWebinaires(): Promise<Webinaire[]> {
+  const apiResponse = await strapiTypedGraphQLCall(GET_ALL_WEBINAIRES, {
+    tag: "webinaires",
+    variables: { status: getStrapiPublicationStatus() },
+  });
 
-  return safeReturnStrapiEntities(apiResponse);
+  return safeReturnStrapiEntities(apiResponse?.webinaires);
 }

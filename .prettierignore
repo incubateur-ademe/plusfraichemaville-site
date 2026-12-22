@@ -36,6 +36,6 @@ pnpm-lock.yaml
 
 yarn.lock
 
-src/generated/prisma/client/*
+src/generated/prisma/**
 src/generated/strapi/*
 src/lib/strapi/types/schema.graphql

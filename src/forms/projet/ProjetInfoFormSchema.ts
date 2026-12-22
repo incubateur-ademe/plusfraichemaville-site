@@ -1,6 +1,6 @@
 import z from "zod";
 import { CollectiviteFormSchema } from "@/src/forms/commune/collectivite-form-schema";
-import { StatutProjet } from "@/src/generated/prisma/client";
+import { StatutProjet } from "@/src/generated/prisma/browser";
 
 export const ProjetInfoFormSchema = z.object({
   projetId: z.number().optional(),

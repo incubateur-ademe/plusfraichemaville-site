@@ -1,10 +1,10 @@
 import FicheSolutionCard from "@/src/components/ficheSolution/fiche-solution-card";
 import { GenericLink } from "@/src/components/common/generic-links/generic-link";
-import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
+import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 import clsx from "clsx";
 
 type FicheSolutionSolutionsComplementairesProps = {
-  fichesSolutionsComplementaires?: FicheSolution[];
+  fichesSolutionsComplementaires?: FicheSolutionCardData[];
 };
 
 export const FicheSolutionSolutionsComplementaires = ({

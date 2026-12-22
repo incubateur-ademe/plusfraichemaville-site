@@ -3,7 +3,7 @@ import CmsRichText from "./CmsRichText";
 
 type CreditsComponentProps = {
   label: string;
-  credits: string;
+  credits?: string | null;
   className?: string;
 };
 

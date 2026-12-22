@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { getStrapiImageUrl, STRAPI_IMAGE_KEY_SIZE } from "@/src/lib/strapi/strapiClient";
-import { AideDecisionEtape } from "@/src/lib/strapi/types/api/aide-decision-etape";
+import { AideDecisionEtapeSuivante } from "@/src/lib/strapi/types/api/aide-decision-etape";
 import { useUserStore } from "@/src/stores/user/provider";
 
-export default function AideDecisionEtapeCard({ etapeAttributes }: { etapeAttributes: AideDecisionEtape }) {
+export default function AideDecisionEtapeCard({ etapeAttributes }: { etapeAttributes: AideDecisionEtapeSuivante }) {
   const setAideDecisionStep = useUserStore((state) => state.setChoixSolutionAideDecisionCurrentStep);
   return (
     <article className="pfmv-card fr-enlarge-button flex w-full flex-col">

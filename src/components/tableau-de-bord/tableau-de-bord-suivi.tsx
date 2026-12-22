@@ -5,7 +5,7 @@ import { TableauDeBordFichesSolutionImages } from "./tableau-de-bord-suivi-card-
 import { TableauDeBordSuiviWithText } from "./tableau-de-bord-suivi-card-with-text";
 import { getLastCompletedEstimation } from "@/src/helpers/estimation";
 import { TableauDeBordSuiviWithEstimation } from "@/src/components/tableau-de-bord/tableau-de-bord-suivi-card-with-estimation";
-import { FicheType } from "@/src/generated/prisma/client";
+import { FicheType } from "@/src/generated/prisma/browser";
 import { isEmpty } from "@/src/helpers/listUtils";
 import { getProjetFichesIdsByType, hasFichesSolutions } from "@/src/components/common/generic-save-fiche/helpers";
 import { TypeFiche } from "@/src/helpers/common";

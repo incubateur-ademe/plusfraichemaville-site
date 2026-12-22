@@ -4,10 +4,10 @@ import "@splidejs/splide/css/core";
 import { Splide, SplideSlide, SplideTrack } from "@splidejs/react-splide";
 import { SurchauffeUrbaineStoriesControllers } from "./surchauffe-urbaine-stories-controllers";
 import { SurchauffeUrbaineStoryCard } from "./surchauffe-urbaine-story-card";
-import { RetourExperienceDiagnostic } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
+import { RetourExperienceDiagnosticStory } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
 import { SplideFrTranslation } from "@/src/components/common/splide-controllers";
 
-export const SurchauffeUrbaineStories = ({ rexDiagStories }: { rexDiagStories: RetourExperienceDiagnostic[] }) => {
+export const SurchauffeUrbaineStories = ({ rexDiagStories }: { rexDiagStories: RetourExperienceDiagnosticStory[] }) => {
   return (
     <Splide
       id="rex-diag-stories-slider"

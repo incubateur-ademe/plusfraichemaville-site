@@ -5,7 +5,7 @@ import { useState } from "react";
 
 interface CopyFieldProps {
   label: string;
-  value?: string;
+  value?: string | null;
   className?: string;
   noIcon?: boolean;
   onClick?: () => void;
@@ -26,7 +26,7 @@ export const CopyField = ({ label, value, className, onClick, noIcon }: CopyFiel
     if (onClick != null) {
       onClick();
     }
-    handleCopy(value, label);
+    handleCopy(value ?? undefined, label);
   };
 
   return (

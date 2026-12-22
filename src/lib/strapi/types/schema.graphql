@@ -602,11 +602,6 @@ enum ENUM_COMPONENTRETOUREXPERIENCECONTACT_TYPE_DE_CONTACT {
   structure_publique
 }
 
-enum ENUM_FICHEDIAGNOSTIC_ECHELLE {
-  espace
-  territoire
-}
-
 enum ENUM_FICHEDIAGNOSTIC_METHODE {
   analyse_spatiale
   enquete
@@ -632,6 +627,7 @@ enum ENUM_FICHESOLUTION_COUT_UNITE {
 enum ENUM_FICHESOLUTION_PORTEE_BAISSE_TEMPERATURE {
   air
   interieur
+  ressentie
   surface
 }
 
@@ -682,66 +678,6 @@ type Error {
   message: String
 }
 
-type Evenement {
-  bouton_lien: String
-  bouton_texte: String
-  createdAt: DateTime
-  date_fin: DateTime!
-  description: String
-  documentId: ID!
-  image_principale: UploadFile!
-  publishedAt: DateTime
-  rank: Int
-  type: String!
-  updatedAt: DateTime
-}
-
-type EvenementEntity {
-  attributes: Evenement
-  id: ID
-}
-
-type EvenementEntityResponse {
-  data: Evenement
-}
-
-type EvenementEntityResponseCollection {
-  nodes: [Evenement!]!
-  pageInfo: Pagination!
-}
-
-input EvenementFiltersInput {
-  and: [EvenementFiltersInput]
-  bouton_lien: StringFilterInput
-  bouton_texte: StringFilterInput
-  createdAt: DateTimeFilterInput
-  date_fin: DateTimeFilterInput
-  description: StringFilterInput
-  documentId: IDFilterInput
-  not: EvenementFiltersInput
-  or: [EvenementFiltersInput]
-  publishedAt: DateTimeFilterInput
-  rank: IntFilterInput
-  type: StringFilterInput
-  updatedAt: DateTimeFilterInput
-}
-
-input EvenementInput {
-  bouton_lien: String
-  bouton_texte: String
-  date_fin: DateTime
-  description: String
-  image_principale: ID
-  locale: String
-  publishedAt: DateTime
-  rank: Int
-  type: String
-}
-
-type EvenementRelationResponseCollection {
-  nodes: [Evenement!]!
-}
-
 type FicheDiagnostic {
   avantage_description: String!
   besoin: String
@@ -753,17 +689,13 @@ type FicheDiagnostic {
   description: String!
   description_courte: String!
   documentId: ID!
-  echelle: ENUM_FICHEDIAGNOSTIC_ECHELLE
-  echelle_spatiale: JSON
   echelle_thermique: JSON
   en_savoir_plus_description: String
   etapes_mise_en_oeuvre(filters: ComponentFicheDiagnosticEtapeMiseEnOeuvreFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentFicheDiagnosticEtapeMiseEnOeuvre]
-  explication_cout: String
   explication_source: String
   fiches_diagnostics_associees(filters: FicheDiagnosticFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [FicheDiagnostic]!
   fiches_diagnostics_associees_connection(filters: FicheDiagnosticFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): FicheDiagnosticRelationResponseCollection
   image_icone: UploadFile
-  image_principale: UploadFile
   indicateurs: String
   lien_rex_diagnostics(filters: LienRexDiagnosticFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [LienRexDiagnostic]!
   lien_rex_diagnostics_connection(filters: LienRexDiagnosticFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): LienRexDiagnosticRelationResponseCollection
@@ -773,7 +705,6 @@ type FicheDiagnostic {
   objectifs(filters: ComponentFicheDiagnosticUtiliteMethodeFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentFicheDiagnosticUtiliteMethode]
   partenaire: String
   publishedAt: DateTime
-  rank: Int
   slug: String!
   titre: String!
   type_livrables: String
@@ -807,12 +738,9 @@ input FicheDiagnosticFiltersInput {
   description: StringFilterInput
   description_courte: StringFilterInput
   documentId: IDFilterInput
-  echelle: StringFilterInput
-  echelle_spatiale: JSONFilterInput
   echelle_thermique: JSONFilterInput
   en_savoir_plus_description: StringFilterInput
   etapes_mise_en_oeuvre: ComponentFicheDiagnosticEtapeMiseEnOeuvreFiltersInput
-  explication_cout: StringFilterInput
   explication_source: StringFilterInput
   fiches_diagnostics_associees: FicheDiagnosticFiltersInput
   indicateurs: StringFilterInput
@@ -825,7 +753,6 @@ input FicheDiagnosticFiltersInput {
   or: [FicheDiagnosticFiltersInput]
   partenaire: StringFilterInput
   publishedAt: DateTimeFilterInput
-  rank: IntFilterInput
   slug: StringFilterInput
   titre: StringFilterInput
   type_livrables: StringFilterInput
@@ -842,16 +769,12 @@ input FicheDiagnosticInput {
   delai_min: Float
   description: String
   description_courte: String
-  echelle: ENUM_FICHEDIAGNOSTIC_ECHELLE
-  echelle_spatiale: JSON
   echelle_thermique: JSON
   en_savoir_plus_description: String
   etapes_mise_en_oeuvre: [ComponentFicheDiagnosticEtapeMiseEnOeuvreInput]
-  explication_cout: String
   explication_source: String
   fiches_diagnostics_associees: [ID]
   image_icone: ID
-  image_principale: ID
   indicateurs: String
   lien_rex_diagnostics: [ID]
   locale: String
@@ -861,7 +784,6 @@ input FicheDiagnosticInput {
   objectifs: [ComponentFicheDiagnosticUtiliteMethodeInput]
   partenaire: String
   publishedAt: DateTime
-  rank: Int
   slug: String
   titre: String
   type_livrables: String
@@ -902,8 +824,6 @@ type FicheSolution {
   fiches_solutions_complementaires_connection(filters: FicheSolutionFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): FicheSolutionRelationResponseCollection
   image_principale: UploadFile
   libelle_avantage_solution: String
-  lien_fond_vert: String
-  logo_partenaire: UploadFile
   materiaux(filters: MateriauFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [Materiau]!
   materiaux_connection(filters: MateriauFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): MateriauRelationResponseCollection
   oups(filters: ComponentFicheSolutionOupsFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentFicheSolutionOups]
@@ -911,7 +831,6 @@ type FicheSolution {
   portee_baisse_temperature: ENUM_FICHESOLUTION_PORTEE_BAISSE_TEMPERATURE
   publishedAt: DateTime
   rafraichissement_attendu_description: String
-  rank: Int
   slug: String!
   solution_retour_experiences(filters: SolutionRetourExperienceFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [SolutionRetourExperience]!
   solution_retour_experiences_connection(filters: SolutionRetourExperienceFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): SolutionRetourExperienceRelationResponseCollection
@@ -963,7 +882,6 @@ input FicheSolutionFiltersInput {
   etapes_mise_en_oeuvre: ComponentFicheSolutionEtapeMiseEnOeuvreFiltersInput
   fiches_solutions_complementaires: FicheSolutionFiltersInput
   libelle_avantage_solution: StringFilterInput
-  lien_fond_vert: StringFilterInput
   materiaux: MateriauFiltersInput
   not: FicheSolutionFiltersInput
   or: [FicheSolutionFiltersInput]
@@ -972,7 +890,6 @@ input FicheSolutionFiltersInput {
   portee_baisse_temperature: StringFilterInput
   publishedAt: DateTimeFilterInput
   rafraichissement_attendu_description: StringFilterInput
-  rank: IntFilterInput
   slug: StringFilterInput
   solution_retour_experiences: SolutionRetourExperienceFiltersInput
   titre: StringFilterInput
@@ -1007,16 +924,13 @@ input FicheSolutionInput {
   fiches_solutions_complementaires: [ID]
   image_principale: ID
   libelle_avantage_solution: String
-  lien_fond_vert: String
   locale: String
-  logo_partenaire: ID
   materiaux: [ID]
   oups: [ComponentFicheSolutionOupsInput]
   point_vigilance: String
   portee_baisse_temperature: ENUM_FICHESOLUTION_PORTEE_BAISSE_TEMPERATURE
   publishedAt: DateTime
   rafraichissement_attendu_description: String
-  rank: Int
   slug: String
   solution_retour_experiences: [ID]
   titre: String
@@ -1059,7 +973,7 @@ input FloatFilterInput {
   startsWith: Float
 }
 
-union GenericMorph = AideDecisionEtape | Charte | Cobenefice | ComponentCommonCitation | ComponentCommonImageWithCaption | ComponentFicheDiagnosticEtapeMiseEnOeuvre | ComponentFicheDiagnosticUtiliteMethode | ComponentFicheSolutionEtapeDiagnostic | ComponentFicheSolutionEtapeEntretien | ComponentFicheSolutionEtapeMiseEnOeuvre | ComponentFicheSolutionOups | ComponentRetourExperienceCalendrier | ComponentRetourExperienceContact | ComponentRetourExperienceSituation | Departement | Evenement | FicheDiagnostic | FicheSolution | I18NLocale | LienRexDiagnostic | Materiau | ObjectifDeveloppementDurable | Region | RetourExperience | RetourExperienceDiagnostic | ReviewWorkflowsWorkflow | ReviewWorkflowsWorkflowStage | SolutionRetourExperience | UploadFile | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Webinaire
+union GenericMorph = AideDecisionEtape | Charte | Cobenefice | ComponentCommonCitation | ComponentCommonImageWithCaption | ComponentFicheDiagnosticEtapeMiseEnOeuvre | ComponentFicheDiagnosticUtiliteMethode | ComponentFicheSolutionEtapeDiagnostic | ComponentFicheSolutionEtapeEntretien | ComponentFicheSolutionEtapeMiseEnOeuvre | ComponentFicheSolutionOups | ComponentRetourExperienceCalendrier | ComponentRetourExperienceContact | ComponentRetourExperienceSituation | Departement | FicheDiagnostic | FicheSolution | I18NLocale | LienRexDiagnostic | Materiau | ObjectifDeveloppementDurable | Region | RetourExperience | RetourExperienceDiagnostic | ReviewWorkflowsWorkflow | ReviewWorkflowsWorkflowStage | SolutionRetourExperience | UploadFile | UploadFolder | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Webinaire
 
 type I18NLocale {
   code: String
@@ -1343,7 +1257,6 @@ type Mutation {
   createCharte(data: CharteInput!, status: PublicationStatus = PUBLISHED): Charte
   createCobenefice(data: CobeneficeInput!, status: PublicationStatus = PUBLISHED): Cobenefice
   createDepartement(data: DepartementInput!, status: PublicationStatus = PUBLISHED): Departement
-  createEvenement(data: EvenementInput!, status: PublicationStatus = PUBLISHED): Evenement
   createFicheDiagnostic(data: FicheDiagnosticInput!, status: PublicationStatus = PUBLISHED): FicheDiagnostic
   createFicheSolution(data: FicheSolutionInput!, status: PublicationStatus = PUBLISHED): FicheSolution
   createLienRexDiagnostic(data: LienRexDiagnosticInput!, status: PublicationStatus = PUBLISHED): LienRexDiagnostic
@@ -1366,7 +1279,6 @@ type Mutation {
   deleteCharte(documentId: ID!): DeleteMutationResponse
   deleteCobenefice(documentId: ID!): DeleteMutationResponse
   deleteDepartement(documentId: ID!): DeleteMutationResponse
-  deleteEvenement(documentId: ID!): DeleteMutationResponse
   deleteFicheDiagnostic(documentId: ID!): DeleteMutationResponse
   deleteFicheSolution(documentId: ID!): DeleteMutationResponse
   deleteLienRexDiagnostic(documentId: ID!): DeleteMutationResponse
@@ -1405,7 +1317,6 @@ type Mutation {
   updateCharte(data: CharteInput!, documentId: ID!, status: PublicationStatus = PUBLISHED): Charte
   updateCobenefice(data: CobeneficeInput!, documentId: ID!, status: PublicationStatus = PUBLISHED): Cobenefice
   updateDepartement(data: DepartementInput!, documentId: ID!, status: PublicationStatus = PUBLISHED): Departement
-  updateEvenement(data: EvenementInput!, documentId: ID!, status: PublicationStatus = PUBLISHED): Evenement
   updateFicheDiagnostic(data: FicheDiagnosticInput!, documentId: ID!, status: PublicationStatus = PUBLISHED): FicheDiagnostic
   updateFicheSolution(data: FicheSolutionInput!, documentId: ID!, status: PublicationStatus = PUBLISHED): FicheSolution
   updateLienRexDiagnostic(data: LienRexDiagnosticInput!, documentId: ID!, status: PublicationStatus = PUBLISHED): LienRexDiagnostic
@@ -1516,9 +1427,6 @@ type Query {
   departement(documentId: ID!, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter, status: PublicationStatus = PUBLISHED): Departement
   departements(filters: DepartementFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): [Departement]!
   departements_connection(filters: DepartementFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): DepartementEntityResponseCollection
-  evenement(documentId: ID!, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter, status: PublicationStatus = PUBLISHED): Evenement
-  evenements(filters: EvenementFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): [Evenement]!
-  evenements_connection(filters: EvenementFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): EvenementEntityResponseCollection
   ficheDiagnostic(documentId: ID!, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter, status: PublicationStatus = PUBLISHED): FicheDiagnostic
   ficheDiagnostics(filters: FicheDiagnosticFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): [FicheDiagnostic]!
   ficheDiagnostics_connection(filters: FicheDiagnosticFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): FicheDiagnosticEntityResponseCollection
@@ -1559,6 +1467,9 @@ type Query {
   uploadFile(documentId: ID!, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter, status: PublicationStatus = PUBLISHED): UploadFile
   uploadFiles(filters: UploadFileFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): [UploadFile]!
   uploadFiles_connection(filters: UploadFileFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): UploadFileEntityResponseCollection
+  uploadFolder(documentId: ID!, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter, status: PublicationStatus = PUBLISHED): UploadFolder
+  uploadFolders(filters: UploadFolderFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): [UploadFolder]!
+  uploadFolders_connection(filters: UploadFolderFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): UploadFolderEntityResponseCollection
   usersPermissionsRole(documentId: ID!, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter, status: PublicationStatus = PUBLISHED): UsersPermissionsRole
   usersPermissionsRoles(filters: UsersPermissionsRoleFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): [UsersPermissionsRole]!
   usersPermissionsRoles_connection(filters: UsersPermissionsRoleFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): UsersPermissionsRoleEntityResponseCollection
@@ -1623,7 +1534,7 @@ type ResponseCollectionMeta {
 type RetourExperience {
   calendrier(filters: ComponentRetourExperienceCalendrierFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentRetourExperienceCalendrier]
   charte: Charte
-  citations(filters: ComponentCommonCitationFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentCommonCitation]
+  citations: ComponentCommonCitation
   climat_actuel: ENUM_RETOUREXPERIENCE_CLIMAT_ACTUEL
   climat_futur: ENUM_RETOUREXPERIENCE_CLIMAT_FUTUR
   contact: String
@@ -1666,7 +1577,7 @@ type RetourExperienceDiagnostic {
   annee_realisation: String
   apres: String
   besoin: String
-  citations(filters: ComponentCommonCitationFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentCommonCitation]
+  citations: ComponentCommonCitation
   climat_actuel: String
   climat_futur: String
   collectivite_info: String
@@ -1685,7 +1596,6 @@ type RetourExperienceDiagnostic {
   lieu: String!
   points_vigilance: String
   publishedAt: DateTime
-  rank: Int
   resultats: String
   resultats_images(filters: ComponentCommonImageWithCaptionFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentCommonImageWithCaption]
   slug: String!
@@ -1730,7 +1640,6 @@ input RetourExperienceDiagnosticFiltersInput {
   or: [RetourExperienceDiagnosticFiltersInput]
   points_vigilance: StringFilterInput
   publishedAt: DateTimeFilterInput
-  rank: IntFilterInput
   resultats: StringFilterInput
   resultats_images: ComponentCommonImageWithCaptionFiltersInput
   slug: StringFilterInput
@@ -1742,7 +1651,7 @@ input RetourExperienceDiagnosticInput {
   annee_realisation: String
   apres: String
   besoin: String
-  citations: [ComponentCommonCitationInput]
+  citations: ComponentCommonCitationInput
   climat_actuel: String
   climat_futur: String
   collectivite_info: String
@@ -1759,7 +1668,6 @@ input RetourExperienceDiagnosticInput {
   locale: String
   points_vigilance: String
   publishedAt: DateTime
-  rank: Int
   resultats: String
   resultats_images: [ComponentCommonImageWithCaptionInput]
   slug: String
@@ -1828,7 +1736,7 @@ input RetourExperienceFiltersInput {
 input RetourExperienceInput {
   calendrier: [ComponentRetourExperienceCalendrierInput]
   charte: ID
-  citations: [ComponentCommonCitationInput]
+  citations: ComponentCommonCitationInput
   climat_actuel: ENUM_RETOUREXPERIENCE_CLIMAT_ACTUEL
   climat_futur: ENUM_RETOUREXPERIENCE_CLIMAT_FUTUR
   contact: String
@@ -2142,6 +2050,7 @@ input UploadFileInput {
   caption: String
   ext: String
   focalPoint: JSON
+  folder: ID
   folderPath: String
   formats: JSON
   hash: String
@@ -2160,6 +2069,57 @@ input UploadFileInput {
 
 type UploadFileRelationResponseCollection {
   nodes: [UploadFile!]!
+}
+
+type UploadFolder {
+  createdAt: DateTime
+  documentId: ID!
+  name: String!
+  namePath: String
+  parent: UploadFolder
+  path: String!
+  updatedAt: DateTime
+}
+
+type UploadFolderEntity {
+  attributes: UploadFolder
+  id: ID
+}
+
+type UploadFolderEntityResponse {
+  data: UploadFolder
+}
+
+type UploadFolderEntityResponseCollection {
+  nodes: [UploadFolder!]!
+  pageInfo: Pagination!
+}
+
+input UploadFolderFiltersInput {
+  and: [UploadFolderFiltersInput]
+  children: UploadFolderFiltersInput
+  createdAt: DateTimeFilterInput
+  documentId: IDFilterInput
+  name: StringFilterInput
+  not: UploadFolderFiltersInput
+  or: [UploadFolderFiltersInput]
+  parent: UploadFolderFiltersInput
+  path: StringFilterInput
+  pathId: IntFilterInput
+  updatedAt: DateTimeFilterInput
+}
+
+input UploadFolderInput {
+  children: [ID]
+  locale: String
+  name: String
+  parent: ID
+  path: String
+  pathId: Int
+}
+
+type UploadFolderRelationResponseCollection {
+  nodes: [UploadFolder!]!
 }
 
 type UsersPermissionsCreateRolePayload {
