@@ -58,3 +58,32 @@ jobs:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
           known-host: ${{ env.SCALINGO_HOST }}
           app-name: ${{ env.SCALINGO_APP_NAME }}
+  release:
+    name: Create GitHub release
+    runs-on: ubuntu-latest
+    needs: deploy
+    if: github.ref == 'refs/heads/prod'
+    permissions:
+      contents: write
+    concurrency:
+      group: prod-release
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Create release vYYYYMMDD-nn
+        shell: bash
+        run: |
+          set -euo pipefail
+          day="$(TZ=Europe/Paris date +%Y%m%d)"
+          prefix="v${day}-"
+          last="$(gh api "repos/${GH_REPO}/git/matching-refs/tags/${prefix}" --jq '.[].ref' \
+            | sed "s|refs/tags/${prefix}||" | grep -E '^[0-9]+$' | sort -n | tail -n1 || true)"
+          next="$(printf '%02d' $(( 10#${last:-0} + 1 )))"
+          tag="${prefix}${next}"
+          echo "Creating release ${tag} on ${GITHUB_SHA}"
+          gh release create "${tag}" \
+            --target "${GITHUB_SHA}" \
+            --title "${tag}" \
+            --generate-notes
