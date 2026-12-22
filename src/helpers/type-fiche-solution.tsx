@@ -1,11 +1,11 @@
+import type { Enum_Fichesolution_Type_Solution } from "@/src/generated/strapi/graphql";
 import { ReactNode } from "react";
-import { TypeSolution } from "@/src/lib/strapi/types/api/fiche-solution";
 import Tag from "@codegouvfr/react-dsfr/Tag";
 
 export type TypeFicheSolutionExample = { slug: string; title: string };
 
 export type TypeFicheSolution = {
-  code: TypeSolution;
+  code: Enum_Fichesolution_Type_Solution;
   label: string;
   bannerClass: string;
   colorClass: string;
@@ -21,7 +21,7 @@ export type TypeFicheSolution = {
 };
 
 export const TYPE_SOLUTION_VERTE: TypeFicheSolution = {
-  code: TypeSolution.Verte,
+  code: "verte",
   label: "Solution verte",
   bannerClass: " greenSolutionBanner ",
   colorClass: " typeSolutionGreenIcon ",
@@ -51,7 +51,7 @@ export const TYPE_SOLUTION_VERTE: TypeFicheSolution = {
 };
 
 export const TYPE_SOLUTION_BLEUE: TypeFicheSolution = {
-  code: TypeSolution.Bleue,
+  code: "bleue",
   label: "Solution bleue",
   bannerClass: " blueSolutionBanner ",
   colorClass: " typeSolutionBlueIcon ",
@@ -80,7 +80,7 @@ export const TYPE_SOLUTION_BLEUE: TypeFicheSolution = {
 };
 
 export const TYPE_SOLUTION_GRISE: TypeFicheSolution = {
-  code: TypeSolution.Grise,
+  code: "grise",
   label: "Solution grise",
   bannerClass: " graySolutionBanner ",
   colorClass: " typeSolutionGrayIcon ",
@@ -109,7 +109,7 @@ export const TYPE_SOLUTION_GRISE: TypeFicheSolution = {
 };
 
 export const TYPE_SOLUTION_DOUCE: TypeFicheSolution = {
-  code: TypeSolution.Douce,
+  code: "douce",
   label: "Solution douce",
   bannerClass: " softSolutionBanner ",
   colorClass: " typeSolutionSoftIcon ",

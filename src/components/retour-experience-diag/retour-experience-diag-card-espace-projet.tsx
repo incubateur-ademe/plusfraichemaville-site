@@ -1,7 +1,7 @@
 import { RetourExperienceDiagnosticCardFields } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
 import { getStrapiImageUrl, STRAPI_IMAGE_KEY_SIZE } from "@/src/lib/strapi/strapiClient";
 import { RetourExperienceDiagLabel } from "./retour-experience-diag";
-import { Contact, TypeDeContact } from "@/src/lib/strapi/types/components/retour-experience/Contact";
+import { Contact } from "@/src/lib/strapi/types/components/retour-experience/Contact";
 import { GenericFicheLink } from "../common/generic-save-fiche/generic-fiche-link";
 import clsx from "clsx";
 import { RetourExperienceDiagCardPicto } from "./retour-experience-diag-card-picto";
@@ -25,8 +25,8 @@ export const RetourExperienceDiagCardEspaceProjet = ({
 
   const { titre, image_principale, contacts, slug, lieu } = rex;
 
-  const collectivite = contacts?.filter((contact) => contact.type_de_contact === TypeDeContact.Collectivite)[0];
-  const prestataire = contacts?.filter((contact) => contact.type_de_contact !== TypeDeContact.Collectivite)[0];
+  const collectivite = contacts?.filter((contact) => contact.type_de_contact === "collectivite")[0];
+  const prestataire = contacts?.filter((contact) => contact.type_de_contact !== "collectivite")[0];
 
   return (
     <div className={clsx(className, "pfmv-flat-card flex max-w-[28.75rem] flex-col bg-white")}>

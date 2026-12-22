@@ -1,8 +1,9 @@
+import type { Enum_Componentretourexperiencecontact_Type_De_Contact } from "@/src/generated/strapi/graphql";
 import clsx from "clsx";
 import Image from "next/image";
 import { PropsWithChildren } from "react";
 import { CopyField } from "../common/copy-field";
-import { Contact, TypeDeContact } from "@/src/lib/strapi/types/components/retour-experience/Contact";
+import { Contact } from "@/src/lib/strapi/types/components/retour-experience/Contact";
 import { getContactType } from "../annuaire/helpers";
 import groupBy from "lodash/groupBy";
 
@@ -11,9 +12,9 @@ type RetourExperienceDiagContactsProps = {
 };
 
 export const RetourExperienceDiagContacts = ({ contacts }: RetourExperienceDiagContactsProps) => {
-  const collectivites = contacts.filter((contact) => contact.type_de_contact === TypeDeContact.Collectivite);
+  const collectivites = contacts.filter((contact) => contact.type_de_contact === "collectivite");
 
-  const prestataires = contacts.filter((contact) => contact.type_de_contact !== TypeDeContact.Collectivite);
+  const prestataires = contacts.filter((contact) => contact.type_de_contact !== "collectivite");
   const groupedPrestataires = Object.entries(groupBy(prestataires, "type_de_contact")).map(([type, prestas]) => ({
     type,
     prestas,
@@ -26,16 +27,12 @@ export const RetourExperienceDiagContacts = ({ contacts }: RetourExperienceDiagC
   return (
     <div className="basis-[40%]">
       <h2 className="mb-5 text-[18px]">Contacts</h2>
-      <RetourExperienceDiagContactBloc
-        contacts={collectivites}
-        typeDeContact={TypeDeContact.Collectivite}
-        className="mb-8"
-      />
+      <RetourExperienceDiagContactBloc contacts={collectivites} typeDeContact="collectivite" className="mb-8" />
       {groupedPrestataires.map((presta) => (
         <RetourExperienceDiagContactBloc
           key={presta.type}
           contacts={presta.prestas}
-          typeDeContact={presta.type as TypeDeContact}
+          typeDeContact={presta.type as Enum_Componentretourexperiencecontact_Type_De_Contact}
           className="mb-8"
         />
       ))}
@@ -76,7 +73,7 @@ export const RetourExperienceDiagContactBloc = ({
   className,
 }: {
   contacts: Contact[];
-  typeDeContact: TypeDeContact;
+  typeDeContact: Enum_Componentretourexperiencecontact_Type_De_Contact;
   className?: string;
 }) => {
   if (contacts.length === 0) {
@@ -85,7 +82,7 @@ export const RetourExperienceDiagContactBloc = ({
 
   return (
     <div className={className}>
-      <RetourExperienceDiagContactBlocBadge withBadge={typeDeContact === TypeDeContact.Collectivite}>
+      <RetourExperienceDiagContactBlocBadge withBadge={typeDeContact === "collectivite"}>
         {getContactType(typeDeContact)?.label}
       </RetourExperienceDiagContactBlocBadge>
       {contacts.map((contact, index) => (

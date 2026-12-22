@@ -29,14 +29,3 @@ export type RetourExperienceWithContacts = StrapiRetourExperience<GetRetoursExpe
 export type RetourExperienceContact = NonNullable<RetourExperienceWithContacts["contacts"]>[number];
 // Retours d'expérience exportés vers Aquagir.
 export type RetourExperienceAquagir = StrapiRetourExperience<GetRetoursExperienceAquagirQuery>;
-
-// Valeurs des énumérations Strapi, utilisées pour construire les listes de libellés.
-export enum ClimatActuel {
-  Oceanique = "oceanique",
-  Mediterraneen = "mediterraneen",
-  SemiAride = "semi_aride",
-  SemiContinental = "semi_continental",
-  Equatorial = "equatorial",
-  Tempere = "tempere",
-  Tropical = "tropical",
-}

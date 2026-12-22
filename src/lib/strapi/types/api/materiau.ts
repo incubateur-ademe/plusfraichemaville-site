@@ -3,13 +3,3 @@
 import type { FicheSolution } from "./fiche-solution";
 
 export type Materiau = FicheSolution["materiaux"][number];
-
-// Valeurs de l'énumération Strapi, utilisées pour construire les libellés d'unités.
-export enum CoutUnite {
-  MetreCarre = "metreCarre",
-  Lineaire = "lineaire",
-  MetreCube = "metreCube",
-  Unite = "unite",
-  MegaWattHeure = "megaWattHeure",
-  KiloWatt = "kiloWatt",
-}

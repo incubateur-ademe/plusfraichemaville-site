@@ -24,17 +24,3 @@ export const isFicheSolutionCardData = (
 export type FicheSolutionCardWithCobeneficesData = WithoutNullListItems<
   NonNullable<GetFichesSolutionsCardWithCobeneficesQuery["ficheSolutions"][number]>
 >;
-
-// Valeurs des énumérations Strapi, utilisées pour construire les listes de libellés.
-export enum TypeSolution {
-  Bleue = "bleue",
-  Verte = "verte",
-  Grise = "grise",
-  Douce = "douce",
-}
-export enum PorteeBaisseTemperature {
-  Air = "air",
-  Surface = "surface",
-  Interieur = "interieur",
-  Ressentie = "ressentie",
-}
