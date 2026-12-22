@@ -52,16 +52,13 @@ export interface FicheSolution {
   contexte_titre: string;
   contexte_description: any;
   rafraichissement_attendu_description?: any;
-  logo_partenaire?: Media;
   cout_minimum_entretien?: number;
   cout_maximum_entretien?: number;
   etapes_mise_en_oeuvre: EtapeMiseEnOeuvre[];
   etapes_entretien: EtapeEntretien[];
   point_vigilance?: any;
-  lien_fond_vert?: string;
   types_espace?: any;
   etapes_diagnostic: EtapeDiagnostic[];
-  rank?: number;
   materiaux?: Materiau[];
   fiches_solutions_complementaires: FicheSolution[];
   cobenefices?: Cobenefice[];

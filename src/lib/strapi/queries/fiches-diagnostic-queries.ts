@@ -29,11 +29,6 @@ export const GET_FICHE_DIAGNOSTIC_COMPLETE_DATA = async (
       ...FicheDiagnosticCardInfo
     }
     materiel
-    rank
-    image_principale {
-      ...ImageInfo
-    }
-    echelle
     methode
     slug
     besoin

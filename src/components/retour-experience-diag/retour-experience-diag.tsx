@@ -12,7 +12,6 @@ import { RetourExperienceDiagPrincipauxResultats } from "./retour-experience-dia
 import { PropsWithChildren } from "react";
 import clsx from "clsx";
 import { getFullUrl, PFMV_ROUTES } from "@/src/helpers/routes";
-import { isEmpty } from "@/src/helpers/listUtils";
 import { PublishInformation } from "@/src/components/common/publish-information";
 import { DiagnosticBadge } from "../fiche-diagnostic/diagnostic-badge";
 import { RetourExperienceDiagRealises } from "@/src/components/retour-experience-diag/retour-experience-diag-realises";
@@ -64,14 +63,12 @@ export const RetourExperienceDiag = ({ rex, showContacts }: RetourExperienceDiag
       </section>
       <section className="fr-container fr-my-7w">
         <RetourExperienceDiagInformations rex={rex} />
-        <div className={clsx("fr-mt-7w", !isEmpty(citations) && "grid gap-6 md:grid-cols-2")}>
+        <div className={clsx("fr-mt-7w", !!citations && "grid gap-6 md:grid-cols-2")}>
           <div>
             <h2 className="fr-h2">Besoin</h2>
             <CmsRichText label={besoin} />
           </div>
-          {citations && citations.length > 0 && (
-            <CustomDSFRQuote key={citations[0].auteur} citation={citations[0]} className="mb-11" />
-          )}
+          {citations && <CustomDSFRQuote citation={citations} className="mb-11" />}
         </div>
       </section>
       {lien_rex_diagnostics?.some((lien) => !!lien.fiche_diagnostic) && (

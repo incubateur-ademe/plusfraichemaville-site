@@ -5,11 +5,6 @@ import { Media } from "../common/Media";
 import { UtiliteMethode } from "../components/fiche-diagnostic/UtiliteMethode";
 import { LienRexDiagnostic } from "./lien-rex-diagnostic";
 
-export enum Echelle {
-  Territoire = "territoire",
-  Espace = "espace",
-}
-
 export enum Methode {
   Observation = "observation",
   Enquete = "enquete",
@@ -27,9 +22,6 @@ export interface FicheDiagnostic {
   description_courte: string;
   description: any;
   etapes_mise_en_oeuvre: EtapeMiseEnOeuvre[];
-  rank?: number;
-  image_principale?: Media;
-  echelle?: Echelle;
   methode?: Methode;
   slug: string;
   besoin?: any;
@@ -46,11 +38,9 @@ export interface FicheDiagnostic {
   materiel?: any;
   partenaire?: any;
   objectifs: UtiliteMethode[];
-  explication_cout?: string;
   nom_scientifique?: string;
   type_livrables?: string;
   echelle_thermique?: any;
-  echelle_spatiale?: any;
   lien_rex_diagnostics: LienRexDiagnostic[];
   image_icone?: Media;
 }

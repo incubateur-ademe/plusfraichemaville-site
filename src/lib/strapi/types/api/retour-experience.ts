@@ -42,7 +42,7 @@ export interface RetourExperience {
   slug: string;
   image_principale?: Media;
   types_solutions?: any;
-  citations: Citation[];
+  citations?: Citation | null;
   region?: Region;
   climat_actuel?: ClimatActuel;
   climat_futur?: ClimatFutur;

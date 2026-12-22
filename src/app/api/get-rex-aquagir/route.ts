@@ -25,7 +25,7 @@ const rexToAquagirRex = (rex: RetourExperience): AquagirRetourExperience => ({
   contenu: join(
     [
       rex.titre,
-      rex.citations.map((citation) => `${citation.auteur}  ${citation.texte}`).join(" "),
+      rex.citations && `${rex.citations.auteur}  ${rex.citations.texte}`,
       rex.description,
       rex.solution_retour_experiences?.map((sol) => ` ${sol.titre} ${sol.description} `).join(" "),
       rex.situation_avant?.description,

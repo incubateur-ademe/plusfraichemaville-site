@@ -70,14 +70,10 @@ export const FICHE_DIAGNOSTIC_CARD_INFO_FRAGMENT = `fragment FicheDiagnosticCard
   delai_max
   cout_min
   cout_max
-  image_principale {
-    ...ImageInfo
-  }
   image_icone {
     ...ImageInfo
   }
   methode
-  echelle
   nom_scientifique
   slug
   echelle_thermique

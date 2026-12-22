@@ -1,7 +1,6 @@
 import { RetourExperience } from "@/src/lib/strapi/types/api/retour-experience";
 import { FicheSolution } from "@/src/lib/strapi/types/api/fiche-solution";
 import { Media } from "@/src/lib/strapi/types/common/Media";
-import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 
 export const getCreditsImageForFicheSolution = (ficheSolution: FicheSolution | null) => {
   if (!ficheSolution) {
@@ -19,12 +18,6 @@ export const getCreditsImageForRetourExperience = (retourExperience: RetourExper
   addImageCreditToSet(credits, retourExperience.situation_avant?.image);
   addImageCreditToSet(credits, retourExperience.situation_apres?.image);
   retourExperience.solution_retour_experiences?.map((solution) => addImageCreditToSet(credits, solution.image));
-  return Array.from(credits);
-};
-
-export const getCreditsImageForFicheDiagnostic = (ficheAttributes: FicheDiagnostic) => {
-  const credits = new Set<string>();
-  addImageCreditToSet(credits, ficheAttributes.image_principale);
   return Array.from(credits);
 };
 

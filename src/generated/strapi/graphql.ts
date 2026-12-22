@@ -1,9 +1,9 @@
 /* eslint-disable */
+import type { DocumentTypeDecoration } from '@graphql-typed-document-node/core';
 /** Internal type. DO NOT USE DIRECTLY. */
 type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 /** Internal type. DO NOT USE DIRECTLY. */
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
-import type { DocumentTypeDecoration } from '@graphql-typed-document-node/core';
 export type BooleanFilterInput = {
   and?: Array<boolean | null | undefined> | null | undefined;
   between?: Array<boolean | null | undefined> | null | undefined;
@@ -191,7 +191,6 @@ export type FicheSolutionFiltersInput = {
   etapes_mise_en_oeuvre?: ComponentFicheSolutionEtapeMiseEnOeuvreFiltersInput | null | undefined;
   fiches_solutions_complementaires?: FicheSolutionFiltersInput | null | undefined;
   libelle_avantage_solution?: StringFilterInput | null | undefined;
-  lien_fond_vert?: StringFilterInput | null | undefined;
   materiaux?: MateriauFiltersInput | null | undefined;
   not?: FicheSolutionFiltersInput | null | undefined;
   or?: Array<FicheSolutionFiltersInput | null | undefined> | null | undefined;
@@ -200,7 +199,6 @@ export type FicheSolutionFiltersInput = {
   portee_baisse_temperature?: StringFilterInput | null | undefined;
   publishedAt?: DateTimeFilterInput | null | undefined;
   rafraichissement_attendu_description?: StringFilterInput | null | undefined;
-  rank?: IntFilterInput | null | undefined;
   slug?: StringFilterInput | null | undefined;
   solution_retour_experiences?: SolutionRetourExperienceFiltersInput | null | undefined;
   titre?: StringFilterInput | null | undefined;

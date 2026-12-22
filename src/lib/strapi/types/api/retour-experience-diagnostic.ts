@@ -15,7 +15,7 @@ export interface RetourExperienceDiagnostic {
   titre: string;
   lieu: string;
   description: any;
-  citations: Citation[];
+  citations?: Citation | null;
   collectivite_info?: any;
   climat_actuel?: string;
   climat_futur?: string;
