@@ -25,12 +25,3 @@ export type FicheDiagnosticCardFields = Pick<
   | "delai_min"
   | "delai_max"
 >;
-
-// Valeurs de l'énumération Strapi.
-export enum Methode {
-  Observation = "observation",
-  Enquete = "enquete",
-  SimulationNumerique = "simulation_numerique",
-  AnalyseSpatiale = "analyse_spatiale",
-  ModelisationSpatiale = "modelisation_spatiale",
-}

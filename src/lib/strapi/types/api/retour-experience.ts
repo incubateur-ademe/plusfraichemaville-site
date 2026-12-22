@@ -17,7 +17,8 @@ type StrapiRetourExperience<T extends { retourExperiences: unknown[] }> = Withou
 
 // Retour d'expérience complet (page de détail).
 export type RetourExperience = StrapiRetourExperience<GetRetoursExperienceCompleteQuery>;
-// Retour d'expérience réduit aux informations des cartes. Les autres types de retour d'expérience en sont des sur-ensembles.
+// Retour d'expérience réduit aux informations des cartes. Les autres types de retour d'expérience en sont
+// des sur-ensembles.
 export type RetourExperienceCardData = WithoutNullListItems<RetourExperienceCardInfoFragment>;
 // Liste des retours d'expérience (cartes + champs utilisés par les filtres).
 export type RetourExperienceListData = StrapiRetourExperience<GetRetoursExperienceListQuery>;
@@ -38,18 +39,4 @@ export enum ClimatActuel {
   Equatorial = "equatorial",
   Tempere = "tempere",
   Tropical = "tropical",
-}
-export enum ClimatFutur {
-  Oceanique = "oceanique",
-  Mediterraneen = "mediterraneen",
-  SemiAride = "semi_aride",
-  SemiContinental = "semi_continental",
-  Equatorial = "equatorial",
-  Tempere = "tempere",
-  Tropical = "tropical",
-}
-export enum Temporalite {
-  CourtTerme = "court_terme",
-  MoyenTerme = "moyen_terme",
-  LongTerme = "long_terme",
 }

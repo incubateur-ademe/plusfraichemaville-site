@@ -1,4 +1,5 @@
-// Types dérivés des requêtes générées par graphql-codegen (voir `src/lib/strapi/queries/retour-experience-diag-queries.ts`
+// Types dérivés des requêtes générées par graphql-codegen
+// (voir `src/lib/strapi/queries/retour-experience-diag-queries.ts`
 // et le fragment `RetourExperienceDiagnosticCardInfo` dans `strapiFragments.ts`).
 // Ne pas écrire ces types à la main : ils suivent automatiquement les champs demandés dans les requêtes.
 import type {

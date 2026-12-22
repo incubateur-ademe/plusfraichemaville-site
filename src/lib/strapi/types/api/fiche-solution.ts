@@ -13,7 +13,8 @@ import type { WithoutNullListItems } from "@/src/lib/strapi/helpers/strapiArrayU
 export type FicheSolution = WithoutNullListItems<
   NonNullable<GetFichesSolutionsCompleteQuery["ficheSolutions"][number]>
 >;
-// Fiche solution réduite aux informations des cartes (listes, recherche, …). Une `FicheSolution` complète est aussi une `FicheSolutionCardData`.
+// Fiche solution réduite aux informations des cartes (listes, recherche, …). Une `FicheSolution` complète est aussi
+// une `FicheSolutionCardData`.
 export type FicheSolutionCardData = WithoutNullListItems<FicheSolutionCardInfoFragment>;
 // Fiche solution réduite au minimum (fiches liées à un retour d'expérience).
 export type FicheSolutionSmallCardData = WithoutNullListItems<FicheSolutionSmallCardInfoFragment>;
@@ -36,16 +37,4 @@ export enum PorteeBaisseTemperature {
   Surface = "surface",
   Interieur = "interieur",
   Ressentie = "ressentie",
-}
-export enum CoutEntretienUnite {
-  MetreCarre = "metreCarre",
-  Lineaire = "lineaire",
-  MetreCube = "metreCube",
-  Unite = "unite",
-  MegaWattHeure = "megaWattHeure",
-  KiloWatt = "kiloWatt",
-}
-export enum CoutUnite {
-  MetreCarre = "metreCarre",
-  MegaWattHeure = "megaWattHeure",
 }
