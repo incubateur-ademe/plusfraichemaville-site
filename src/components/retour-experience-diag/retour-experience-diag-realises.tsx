@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { LienRexDiagnostic } from "@/src/lib/strapi/types/api/lien-rex-diagnostic";
+import { LienRexDiagnostic } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
 import CmsRichText from "../common/CmsRichText";
 import { FicheDiagnosticCard } from "@/src/components/fiches-diagnostic/fiche-diagnostic-card";
 import { RetourExperienceDiagEspaceProjetButton } from "@/src/components/retour-experience-diag/retour-experience-diag-espace-projet-button";

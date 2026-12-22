@@ -14,7 +14,7 @@ import { ZoomedImage } from "../common/zoomed-image";
 import Button from "@codegouvfr/react-dsfr/Button";
 
 type RetourExperienceDiagPrincipauxResultatsType = {
-  content: string;
+  content?: string | null;
   images: ImageWithCaption[];
 };
 

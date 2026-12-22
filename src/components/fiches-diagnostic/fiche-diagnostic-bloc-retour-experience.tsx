@@ -1,10 +1,14 @@
-import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
+import { FicheDiagnosticCardData } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 import { RetourExperienceDiagCard } from "../retour-experience-diag/retour-experience-diag-card";
 import { isEmpty } from "@/src/helpers/listUtils";
 import clsx from "clsx";
 import { FicheDiagnosticVoirPlusRexButton } from "@/src/components/fiches-diagnostic/fiche-diagnostic-voir-plus-rex-button";
 
-export const FicheDiagnosticBlocRetourExperience = ({ ficheDiagnostic }: { ficheDiagnostic: FicheDiagnostic }) => {
+export const FicheDiagnosticBlocRetourExperience = ({
+  ficheDiagnostic,
+}: {
+  ficheDiagnostic: FicheDiagnosticCardData;
+}) => {
   const rex = ficheDiagnostic.lien_rex_diagnostics ?? [];
   if (isEmpty(rex)) {
     return null;

@@ -1,96 +1,12 @@
 import { graphql } from "@/src/generated/strapi/gql";
-import { ficheDiagnosticRetourExperienceDiagnosticFilter } from "./commonStrapiFilters";
-
-// Strapi v5 GraphQL responses are flat: no more `Entity`/`data`/`attributes` wrappers, relations and
-// media fields resolve directly to their type. See https://docs.strapi.io/cms/api/graphql.
-// Content-type ("document") entities no longer expose a numeric `id` field over GraphQL — only
-// `documentId` (string). Components (embedded, non-versioned sub-objects) are unaffected and keep `id`.
-
-export const REX_DIAGNOSTIC_CARD_INFO_FRAGMENT = `fragment REXFicheDiagnosticCardInfo on
-RetourExperienceDiagnostic {
-  documentId
-  titre
-  lieu
-  description
-  slug
-  image_principale {
-    ...ImageInfo
-  }
-  contacts {
-    ...ContactInfo
-  }
-  lien_rex_diagnostics {
-    documentId
-    fiche_diagnostic {
-      documentId
-      nom_scientifique
-      image_icone {
-        ...ImageInfo
-      }
-    }
-  }
-}`;
-
-export const FICHE_DIAGNOSTIC_CARD_INFO_FRAGMENT = `fragment FicheDiagnosticCardInfo on FicheDiagnostic {
-  documentId
-  titre
-  description_courte
-  delai_min
-  delai_max
-  cout_min
-  cout_max
-  image_icone {
-    ...ImageInfo
-  }
-  methode
-  nom_scientifique
-  slug
-  echelle_thermique
-  objectifs {
-    description
-  }
-  type_livrables
-  lien_rex_diagnostics ${ficheDiagnosticRetourExperienceDiagnosticFilter()} {
-    documentId
-    retour_experience_diagnostic {
-      ...REXFicheDiagnosticCardInfo
-    }
-  }
-}`;
-
-export const STRAPI_IMAGE_FRAGMENT = `fragment ImageInfo on UploadFile {
-  url
-  formats
-  caption
-}`;
-
-export const CITATION_FRAGMENT = `fragment CitationInfo on ComponentCommonCitation {
-  auteur
-  texte
-}`;
-
-export const CONTACT_FRAGMENT = `fragment ContactInfo on ComponentRetourExperienceContact {
-  id
-  label
-  email
-  telephone
-  site_internet
-  type_de_contact
-  sous_type_de_contact
-  nom
-}`;
-
-export const IMAGE_WITH_CAPTION_FRAGMENT = `fragment ImageWithCaptionInfo on ComponentCommonImageWithCaption {
-  image {
-    ...ImageInfo
-  }
-  caption
-}`;
 
 // Fragments typés (graphql-codegen) : référencés par leur nom dans les requêtes écrites avec `graphql(...)`,
 // le codegen ajoute automatiquement leur définition au document généré.
-// Les versions « string » ci-dessus restent utilisées par les requêtes pas encore migrées
-// (fiches diagnostic, REX diagnostic).
+// Après toute modification d'un fragment : `pnpm run strapi:codegen`.
+//
+// Strapi v5 : les réponses GraphQL sont « plates » (plus de `data`/`attributes`), et les content-types
+// n'exposent plus d'`id` numérique, seulement `documentId`. Les composants gardent leur `id`.
+
 export const ImageInfoFragment = graphql(`
   fragment ImageInfo on UploadFile {
     url
@@ -148,6 +64,76 @@ export const RetourExperienceCardInfoFragment = graphql(`
     }
     image_principale {
       ...ImageInfo
+    }
+  }
+`);
+
+export const ContactInfoFragment = graphql(`
+  fragment ContactInfo on ComponentRetourExperienceContact {
+    id
+    label
+    email
+    telephone
+    site_internet
+    type_de_contact
+    sous_type_de_contact
+    nom
+  }
+`);
+
+// Utilise la variable `$lienRexDiagnosticFilters` : à déclarer dans chaque requête qui utilise ce fragment.
+export const RetourExperienceDiagnosticCardInfoFragment = graphql(`
+  fragment RetourExperienceDiagnosticCardInfo on RetourExperienceDiagnostic {
+    documentId
+    titre
+    lieu
+    description
+    slug
+    image_principale {
+      ...ImageInfo
+    }
+    contacts {
+      ...ContactInfo
+    }
+    lien_rex_diagnostics {
+      documentId
+      fiche_diagnostic {
+        documentId
+        nom_scientifique
+        image_icone {
+          ...ImageInfo
+        }
+      }
+    }
+  }
+`);
+
+// Utilise la variable `$lienRexDiagnosticFilters` : à déclarer dans chaque requête qui utilise ce fragment.
+export const FicheDiagnosticCardInfoFragment = graphql(`
+  fragment FicheDiagnosticCardInfo on FicheDiagnostic {
+    documentId
+    titre
+    description_courte
+    delai_min
+    delai_max
+    cout_min
+    cout_max
+    image_icone {
+      ...ImageInfo
+    }
+    methode
+    nom_scientifique
+    slug
+    echelle_thermique
+    objectifs {
+      description
+    }
+    type_livrables
+    lien_rex_diagnostics(filters: $lienRexDiagnosticFilters) {
+      documentId
+      retour_experience_diagnostic {
+        ...RetourExperienceDiagnosticCardInfo
+      }
     }
   }
 `);

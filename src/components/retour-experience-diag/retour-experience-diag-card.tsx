@@ -1,12 +1,12 @@
 "use client";
-import { RetourExperienceDiagnostic } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
+import { RetourExperienceDiagnosticCardFields } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
 import { useProjetsStore } from "@/src/stores/projets/provider";
 import { RetourExperienceDiagCardEspaceProjet } from "@/src/components/retour-experience-diag/retour-experience-diag-card-espace-projet";
 import { RetourExperienceDiagCardSiteVitrine } from "@/src/components/retour-experience-diag/retour-experience-diag-card-site-vitrine";
 
 type RetourExperienceDiagCardProps = {
   flatStyle?: boolean;
-  rex?: RetourExperienceDiagnostic;
+  rex?: RetourExperienceDiagnosticCardFields | null;
   className?: string;
   onClickButton?(): void;
 };

@@ -1,13 +1,13 @@
 import { PFMV_ROUTES } from "@/src/helpers/routes";
 import clsx from "clsx";
 import Image from "next/image";
-import { RetourExperienceDiagnostic } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
+import { RetourExperienceDiagnosticStory } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
 import { getStrapiImageUrl, STRAPI_IMAGE_KEY_SIZE } from "@/src/lib/strapi/strapiClient";
 import { trackEvent } from "@/src/helpers/matomo/track-matomo";
 import { SITE_VITRINE_REX_DIAG_STORY } from "@/src/helpers/matomo/matomo-tags";
 import LinkWithoutPrefetch from "@/src/components/common/link-without-prefetch";
 
-export const SurchauffeUrbaineStoryCard = ({ rexDiagStory }: { rexDiagStory: RetourExperienceDiagnostic }) => {
+export const SurchauffeUrbaineStoryCard = ({ rexDiagStory }: { rexDiagStory: RetourExperienceDiagnosticStory }) => {
   return (
     <div className="group text-left">
       <LinkWithoutPrefetch

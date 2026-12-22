@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { FicheDiagnosticCard } from "./fiche-diagnostic-card";
-import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
+import { FicheDiagnosticCardData } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 import { CheckboxFilterDropdown } from "@/src/components/filters/checkbox-filter-dropdown";
 import {
   BUDGET_OPTIONS,
@@ -17,7 +17,7 @@ const EMPTY_FILTERS: FicheDiagnosticFilters = { echelleThermique: [], duree: [],
 export const FicheDiagnosticChoixWithFilters = ({
   allFichesDiagnostics,
 }: {
-  allFichesDiagnostics: FicheDiagnostic[];
+  allFichesDiagnostics: FicheDiagnosticCardData[];
 }) => {
   const [filters, setFilters] = useState<FicheDiagnosticFilters>(EMPTY_FILTERS);
 

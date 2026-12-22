@@ -1,4 +1,5 @@
-import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
+import { strapiJsonToStringArray } from "@/src/lib/strapi/helpers/strapiArrayUtils";
+import { FicheDiagnosticCardData } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 import {
   ECHELLE_THERMIQUE_DIAG_CONFORT_THERMIQUE,
   ECHELLE_THERMIQUE_DIAG_ICU,
@@ -15,18 +16,18 @@ export const ECHELLE_THERMIQUE_OPTIONS = [
 const DUREES = {
   LESS_THAN_2_MONTHS: {
     label: "Moins de 2 mois",
-    match: (fd: FicheDiagnostic) =>
+    match: (fd: FicheDiagnosticCardData) =>
       fd.delai_min != null && fd.delai_max != null && (fd.delai_min + fd.delai_max) / 2 <= DUREE_THRESHOLD_MONTHS,
   },
   MORE_THAN_2_MONTHS: {
     label: "Plus de 2 mois",
-    match: (fd: FicheDiagnostic) =>
+    match: (fd: FicheDiagnosticCardData) =>
       fd.delai_min != null && fd.delai_max != null && (fd.delai_min + fd.delai_max) / 2 > DUREE_THRESHOLD_MONTHS,
   },
 };
 
 // A fiche belongs to the range containing its cout_max (min excluded, max included)
-const budgetRangeMatch = (minEuros: number, maxEuros: number) => (fd: FicheDiagnostic) =>
+const budgetRangeMatch = (minEuros: number, maxEuros: number) => (fd: FicheDiagnosticCardData) =>
   fd.cout_max != null && fd.cout_max > minEuros && fd.cout_max <= maxEuros;
 
 const BUDGETS = {
@@ -47,11 +48,11 @@ export type FicheDiagnosticFilters = {
   budget: string[];
 };
 
-export const filterFichesDiagnostic = (fichesDiagnostic: FicheDiagnostic[], filters: FicheDiagnosticFilters) =>
+export const filterFichesDiagnostic = (fichesDiagnostic: FicheDiagnosticCardData[], filters: FicheDiagnosticFilters) =>
   fichesDiagnostic.filter(
     (fd) =>
       (filters.echelleThermique.length === 0 ||
-        fd.echelle_thermique?.some((echelle: string) => filters.echelleThermique.includes(echelle))) &&
+        strapiJsonToStringArray(fd.echelle_thermique).some((echelle) => filters.echelleThermique.includes(echelle))) &&
       (filters.duree.length === 0 || filters.duree.some((key) => key in DUREES && DUREES[key as DureeKey].match(fd))) &&
       (filters.budget.length === 0 ||
         filters.budget.some((key) => key in BUDGETS && BUDGETS[key as BudgetKey].match(fd))),

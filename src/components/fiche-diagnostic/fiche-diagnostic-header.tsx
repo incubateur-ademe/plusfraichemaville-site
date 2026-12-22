@@ -61,7 +61,7 @@ export const FicheDiagnosticHeader = ({ ficheDiagnostic }: { ficheDiagnostic: Fi
               <div className="fr-text--lg mt-8">
                 <h2 className="fr-text--lg mb-4 font-bold">Objectifs</h2>
                 <ul className="m-0 list-none !p-0">
-                  {ficheDiagnostic.objectifs.map((objectif) => (
+                  {ficheDiagnostic.objectifs?.map((objectif) => (
                     <li key={objectif.description} className="mb-2 flex gap-3">
                       <i className="ri-checkbox-circle-line shrink-0 text-picto-highlight-diagnostic" aria-hidden />
                       <span>{objectif.description}</span>

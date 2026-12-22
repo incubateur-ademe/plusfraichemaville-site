@@ -2,13 +2,13 @@ import Image from "next/image";
 import clsx from "clsx";
 import Card from "@codegouvfr/react-dsfr/Card";
 import Tag from "@codegouvfr/react-dsfr/Tag";
-import { RetourExperienceDiagnostic } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
+import { RetourExperienceDiagnosticCardFields } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
 import { getStrapiImageUrl, STRAPI_IMAGE_KEY_SIZE } from "@/src/lib/strapi/strapiClient";
 import { PFMV_ROUTES } from "@/src/helpers/routes";
 import { DiagnosticBadge } from "@/src/components/fiche-diagnostic/diagnostic-badge";
 
 type RetourExperienceDiagCardSiteVitrineProps = {
-  rex?: RetourExperienceDiagnostic;
+  rex?: RetourExperienceDiagnosticCardFields;
   className?: string;
 };
 

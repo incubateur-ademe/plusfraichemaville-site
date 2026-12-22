@@ -24,7 +24,7 @@ import { useUnsavedChanges } from "@/src/hooks/use-unsaved-changes";
 import { POSTHOG_EVENTS } from "@/src/helpers/posthog/posthog-events";
 import { useCapturePostHogEvent } from "@/src/hooks/useCapturePostHogEvent";
 import { GET_CLIMADIAG_INFO_FOR_USER_PROJECTS, GET_FICHE_DIAGNOSTIC_BY_IDS } from "@/src/helpers/routes";
-import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
+import { FicheDiagnosticCardData } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 import { getValidatedIndiEnSimulationResults } from "@/src/helpers/indicateurs-environnementaux/indi-en-helpers";
 import { useUserStore } from "@/src/stores/user/provider";
 import { Climadiag } from "@/src/components/climadiag/types";
@@ -41,9 +41,9 @@ export const ProjetSyntheseForm = ({ currentProjet }: ProjetSyntheseFormProps) =
   const selectedFichesDiagnosticIds =
     getProjetFichesIdsByType({ projet: currentProjet, typeFiche: TypeFiche.diagnostic }) ?? [];
 
-  const { data: fichesDiagnostic, isLoading: isLoadingDiagnostic } = useImmutableSwrWithFetcher<FicheDiagnostic[]>(
-    selectedFichesDiagnosticIds.length > 0 ? GET_FICHE_DIAGNOSTIC_BY_IDS(selectedFichesDiagnosticIds) : null,
-  );
+  const { data: fichesDiagnostic, isLoading: isLoadingDiagnostic } = useImmutableSwrWithFetcher<
+    FicheDiagnosticCardData[]
+  >(selectedFichesDiagnosticIds.length > 0 ? GET_FICHE_DIAGNOSTIC_BY_IDS(selectedFichesDiagnosticIds) : null);
 
   const selectedFichesSolutionsIds =
     getProjetFichesIdsByType({ projet: currentProjet, typeFiche: TypeFiche.solution }) ?? [];

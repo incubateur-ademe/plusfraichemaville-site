@@ -7,7 +7,7 @@ import { getDelaiTravauxFiche } from "@/src/helpers/delaiTravauxFiche";
 import { getCoutFiche } from "@/src/helpers/cout/cout-fiche-solution";
 import { formatNumberWithSpaces, ICON_COLOR_FICHE_DIAGNOSTIC, TypeFiche } from "@/src/helpers/common";
 import { GenericSaveFiche } from "../common/generic-save-fiche";
-import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
+import { FicheDiagnosticCardFields } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 import { getEchellesThermiquesByFicheDiagnostic } from "@/src/helpers/ficheDiagnostic/echelle-thermique-diagnostic";
 import { useProjetsStore } from "@/src/stores/projets/provider";
 import { useUserStore } from "@/src/stores/user/provider";
@@ -17,7 +17,7 @@ import { FicheDiagnosticCardInfoRow } from "./fiche-diagnostic-card-info-row";
 import { DiagnosticBadge } from "@/src/components/fiche-diagnostic/diagnostic-badge";
 
 type FicheDiagnosticCardProps = {
-  ficheDiagnostic: FicheDiagnostic;
+  ficheDiagnostic: FicheDiagnosticCardFields;
   displayAllInfos?: boolean;
 };
 

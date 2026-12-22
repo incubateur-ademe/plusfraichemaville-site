@@ -42,10 +42,6 @@ export const extractNameInitiales = (name: string) => {
   return match ? match.map((word) => word[0].toUpperCase()).join("") : "";
 };
 
-export const isBoolean = (param: any): boolean => {
-  return typeof param == "boolean";
-};
-
 export const constructPluralString = (nb: number, singular: string, plural: string, showNumber: boolean = true) =>
   `${showNumber ? nb : ""} ${nb < 2 ? singular : plural}`;
 

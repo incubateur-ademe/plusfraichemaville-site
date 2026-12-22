@@ -79,13 +79,13 @@ export const RetourExperienceDiag = ({ rex, showContacts }: RetourExperienceDiag
       <section className="fr-container fr-py-7w flex flex-col items-start gap-12 md:flex-row">
         <RetourExperienceDiagPdf pdf={rex.guide_pdf?.url} classname="basis-[60%] max-w-[41rem]" />
         {showContacts ? (
-          <RetourExperienceDiagContacts contacts={contacts} />
+          <RetourExperienceDiagContacts contacts={contacts ?? []} />
         ) : (
           <RetourExperienceDiagContactsIncentive />
         )}
       </section>
       <section className="fr-container fr-pb-4w">
-        <RetourExperienceDiagPrincipauxResultats content={resultats} images={resultats_images} />
+        <RetourExperienceDiagPrincipauxResultats content={resultats} images={resultats_images ?? []} />
         {!!points_vigilance && (
           <CallOut
             id="points-de-vigilance"

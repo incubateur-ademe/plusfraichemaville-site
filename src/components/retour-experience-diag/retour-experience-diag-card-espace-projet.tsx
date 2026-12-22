@@ -1,4 +1,4 @@
-import { RetourExperienceDiagnostic } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
+import { RetourExperienceDiagnosticCardFields } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
 import { getStrapiImageUrl, STRAPI_IMAGE_KEY_SIZE } from "@/src/lib/strapi/strapiClient";
 import { RetourExperienceDiagLabel } from "./retour-experience-diag";
 import { Contact, TypeDeContact } from "@/src/lib/strapi/types/components/retour-experience/Contact";
@@ -11,7 +11,7 @@ import { CopyField } from "@/src/components/common/copy-field";
 import { DiagnosticBadge } from "@/src/components/fiche-diagnostic/diagnostic-badge";
 
 type RetourExperienceDiagCardEspaceProjetProps = {
-  rex?: RetourExperienceDiagnostic;
+  rex?: RetourExperienceDiagnosticCardFields;
   className?: string;
   onClickButton?: () => void;
 };
@@ -81,7 +81,7 @@ export const RetourExperienceDiagCardEspaceProjet = ({
 
 type RetourExperienceDiagCardContactProps = {
   title: string;
-  contact: Contact;
+  contact?: Contact;
 };
 
 const ContactSection = ({ title, contact }: RetourExperienceDiagCardContactProps) => {

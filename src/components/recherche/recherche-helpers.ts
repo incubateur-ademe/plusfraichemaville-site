@@ -12,12 +12,14 @@ import { espaceCodesToEspacesSearchKeywords } from "@/src/helpers/type-espace-fi
 import { FicheSolutionCardData } from "@/src/lib/strapi/types/api/fiche-solution";
 import { getTypeSolutionFromCode } from "@/src/helpers/type-fiche-solution";
 import { getClimatLabelFromCode } from "@/src/helpers/retourExperience/climatRetourExperience";
-import { FicheDiagnostic } from "@/src/lib/strapi/types/api/fiche-diagnostic";
+import { FicheDiagnosticCardData } from "@/src/lib/strapi/types/api/fiche-diagnostic";
 import { getEchellesThermiquesByFicheDiagnostic } from "@/src/helpers/ficheDiagnostic/echelle-thermique-diagnostic";
-import { RetourExperienceDiagnostic } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
+import { RetourExperienceDiagnosticListData } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
 import { Webinaire } from "@/src/lib/strapi/types/api/webinaire";
 
-export const mapRexDiagToSearchableRexDiag = (rexDiag: RetourExperienceDiagnostic): SearchableRexDiagnostic => ({
+export const mapRexDiagToSearchableRexDiag = (
+  rexDiag: RetourExperienceDiagnosticListData,
+): SearchableRexDiagnostic => ({
   ...rexDiag,
   searchableKey: ["diagnostic réalisé retour d'experience", rexDiag.titre, rexDiag.lieu].map(normalizeText).join(" "),
 });
@@ -46,7 +48,9 @@ export const mapRexToSearchableRex = (rex: SearchableRetourExperienceData): Sear
   };
 };
 
-export const mapFicheDiagnosticToSearchableFD = (ficheDiagnostic: FicheDiagnostic): SearchableFicheDiagnostic => {
+export const mapFicheDiagnosticToSearchableFD = (
+  ficheDiagnostic: FicheDiagnosticCardData,
+): SearchableFicheDiagnostic => {
   return {
     ...ficheDiagnostic,
     searchableKey: [
