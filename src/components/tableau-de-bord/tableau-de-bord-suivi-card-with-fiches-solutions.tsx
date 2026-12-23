@@ -52,7 +52,7 @@ const TableauDeBordFicheSolutionImage = ({ ficheSolutionId }: { ficheSolutionId:
     <div className="mr-2 h-10 w-10 shrink-0 overflow-hidden rounded-[50%]">
       <Image
         className="h-10 w-10 object-cover"
-        alt="image"
+        alt={ficheSolution?.titre ?? ""}
         width={48}
         height={48}
         sizes="30vw md:5vw"

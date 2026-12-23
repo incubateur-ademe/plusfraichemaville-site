@@ -24,7 +24,7 @@ export const AnnuaireCardFilters = ({
           key={filter.filterKey}
         >
           <div className="skrink-0 flex size-6 rounded-[4px] border-[1px] border-pfmv-navy text-pfmv-navy">
-            {filter.selected && <i className="ri-check-line mr-2" />}
+            {filter.selected && <i className="ri-check-line mr-2" aria-hidden="true" />}
           </div>
           {`${getContactTypeLabelByCode(filter.filterKey)} (${contactCountForFilter(filter.filterKey)})`}
         </button>

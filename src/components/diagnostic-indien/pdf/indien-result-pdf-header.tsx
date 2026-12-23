@@ -8,7 +8,7 @@ export const IndienResultPdfHeader = () => {
           height={80}
           width={100}
           src="/images/climadiag/republique-francaise-logo.jpg"
-          alt="Logo République Française"
+          alt="République Française"
         />
         <Image height={75} width={200} src="/images/logo-ademe-pfmv.svg" alt="ADEME - Plus fraîche ma ville" />
       </div>
@@ -18,7 +18,7 @@ export const IndienResultPdfHeader = () => {
           src="/images/fiches-diagnostic/indicateurs-environnementaux/logo-tribu.jpg"
           width={136}
           height={136}
-          alt="Logo du bureau d'étude TRIBU"
+          alt="TRIBU"
           className="ml-4 w-12"
         />
       </div>

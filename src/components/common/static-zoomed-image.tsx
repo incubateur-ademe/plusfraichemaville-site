@@ -32,7 +32,12 @@ export const StaticZoomedImage = ({
 
   return (
     <>
-      <button className="cursor-zoom-in text-left" onClick={() => setIsOpen(true)} aria-label="Agrandir">
+      <button
+        className="cursor-zoom-in text-left"
+        onClick={() => setIsOpen(true)}
+        aria-label={`Agrandir l'image : ${alt}`}
+        aria-describedby={ariaDescribedBy}
+      >
         <Image
           src={src}
           alt={alt}
@@ -40,7 +45,6 @@ export const StaticZoomedImage = ({
           height={imageSize.thumbHeight}
           className={clsx("rounded-lg object-contain", imageClassName)}
           unoptimized
-          aria-describedby={ariaDescribedBy}
         />
         {caption && <p className="mt-1 text-center text-sm">{caption}</p>}
       </button>

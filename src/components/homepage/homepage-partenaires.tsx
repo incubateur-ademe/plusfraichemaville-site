@@ -4,28 +4,28 @@ export const HomepagePartenaires = () => {
   const partenairesInHome = [
     {
       image: "/images/homepage/partenaires/logo-amf.webp",
-      alt: "Logo de l'Association des Maires de France",
+      alt: "Association des Maires de France et des présidents d'intercommunalité (AMF)",
       url: "https://www.amf.asso.fr",
     },
     {
       image: "/images/homepage/partenaires/logo-anru.webp",
-      alt: "Logo de l'Agence nationale de l'urbanisme (ANRU)",
+      alt: "Agence nationale pour la rénovation urbaine (ANRU)",
       url: "https://anru.fr",
     },
     {
       image: "/images/homepage/partenaires/logo-meteo-france.svg",
-      alt: "Logo de Météo France",
+      alt: "Météo France",
       url: "https://meteofrance.com/",
     },
     {
       image: "/images/homepage/partenaires/logo-anct.svg",
-      alt: "Logo de L'Agence nationale de la cohésion des territoires (ANCT)",
+      alt: "Agence nationale de la cohésion des territoires (ANCT)",
       url: "https://anct.gouv.fr",
     },
-    { image: "/images/homepage/partenaires/logo-cerema.svg", alt: "Logo du CEREMA", url: "https://www.cerema.fr" },
+    { image: "/images/homepage/partenaires/logo-cerema.svg", alt: "Cerema", url: "https://www.cerema.fr" },
     {
       image: "/images/homepage/partenaires/logo-tribu.jpg",
-      alt: "Logo du bureau d'études TRIBU",
+      alt: "TRIBU, bureau d'études",
       url: "https://www.tribu.coop",
     },
   ];

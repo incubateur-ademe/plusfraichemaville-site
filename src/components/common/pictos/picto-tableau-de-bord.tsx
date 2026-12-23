@@ -24,7 +24,7 @@ export const PictoTableauDeBordSelector = ({ pictoId, className }: PictoTableauD
     <Image
       src={`/images/tableau-de-bord/${selectedPicto}`}
       className={clsx("mx-auto text-dsfr-background-disabled-grey", className)}
-      alt={`${pictoId}`}
+      alt=""
       width={20}
       height={20}
     />

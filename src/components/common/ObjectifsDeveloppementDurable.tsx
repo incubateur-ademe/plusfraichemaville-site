@@ -15,16 +15,19 @@ export default function ObjectifsDeveloppementDurable({
       <div>
         <div className={titleClassName}>Objectifs du Développement Durable</div>
         <div className={"flex flex-wrap gap-2"}>
-          {objectifs.map((odd) => (
-            <Image
-              key={odd.numero}
-              src={`/images/odd/odd${odd.numero}.svg`}
-              alt={odd.description || ""}
-              title={odd.description || ""}
-              width={imageSize}
-              height={imageSize}
-            />
-          ))}
+          {objectifs.map((odd) => {
+            const label = odd.description ? `${odd.numero}. ${odd.description}` : `Objectif ${odd.numero}`;
+            return (
+              <Image
+                key={odd.numero}
+                src={`/images/odd/odd${odd.numero}.svg`}
+                alt={label}
+                title={label}
+                width={imageSize}
+                height={imageSize}
+              />
+            );
+          })}
         </div>
       </div>
     );

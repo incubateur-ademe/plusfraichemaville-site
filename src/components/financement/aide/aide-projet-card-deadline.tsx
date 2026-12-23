@@ -21,7 +21,12 @@ export const AideProjetCardDeadline = ({ aides, ariaId }: AideEstimationsCardDea
       expanded={false}
       className="mb-[14px] mt-4 rounded-2xl [&>h3>button]:!text-pfmv-navy"
       bgColor="!bg-dsfr-background-alt-blue-france"
-      picto={<i className="ri-calendar-2-fill mr-2 size-5 text-pfmv-navy before:!size-5 before:!align-[0px]"></i>}
+      picto={
+        <i
+          className="ri-calendar-2-fill mr-2 size-5 text-pfmv-navy before:!size-5 before:!align-[0px]"
+          aria-hidden="true"
+        />
+      }
     >
       <div className="mb-2 mt-4 flex flex-col gap-4">
         <ul className="mt-4 p-0">

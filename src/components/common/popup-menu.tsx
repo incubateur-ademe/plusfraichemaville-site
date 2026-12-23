@@ -23,7 +23,7 @@ export const PopupMenu = ({ links }: PopupMenuProps) => {
         className={clsx("block size-10 rounded-full border-[1px] border-solid border-dsfr-border-default-grey")}
       >
         <Hidden accessible>{"Plus d'actions"}</Hidden>
-        <i className="ri-more-2-line size-6" />
+        <i className="ri-more-2-line size-6" aria-hidden="true" />
       </button>
       {open && (
         <>
@@ -38,7 +38,7 @@ export const PopupMenu = ({ links }: PopupMenuProps) => {
                       link.onClick();
                     }}
                   >
-                    <i className={clsx(link.iconId, "mr-2 before:!mb-[2px] before:!size-5")} />
+                    <i className={clsx(link.iconId, "mr-2 before:!mb-[2px] before:!size-5")} aria-hidden="true" />
                     {link.label}
                   </button>
                 </li>

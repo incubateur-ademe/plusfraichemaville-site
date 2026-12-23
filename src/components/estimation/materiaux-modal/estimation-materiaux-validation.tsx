@@ -45,7 +45,7 @@ export function EstimationMateriauxValidation({
         Estimation totale des solutions envisagées
       </div>
       <div className="mt-1 text-dsfr-text-mention-grey">
-        <i className={`fr-icon-info-fill mr-2`} />
+        <i className={`fr-icon-info-fill mr-2`} aria-hidden="true" />
         Inclut : fourniture et pose (hors travaux complémentaires de voirie, consolidation, etc.)
       </div>
       <EstimationMateriauGlobalPriceFooter

@@ -11,9 +11,9 @@ const DELAI_TRAVAUX_FAST: DelaiTravauxFiche = {
   delaiMax: (typeFiche) => (typeFiche === TypeFiche.solution ? 3 : 2),
   icons: ({ highlightClass, fadedClass }) => (
     <>
-      <span className={clsx("fr-icon-time-fill fr-icon--sm", highlightClass)} />
-      <span className={clsx("fr-icon-time-fill fr-icon--sm", fadedClass)} />
-      <span className={clsx("fr-icon-time-fill fr-icon--sm", fadedClass)} />
+      <span className={clsx("fr-icon-time-fill fr-icon--sm", highlightClass)} aria-hidden="true" />
+      <span className={clsx("fr-icon-time-fill fr-icon--sm", fadedClass)} aria-hidden="true" />
+      <span className={clsx("fr-icon-time-fill fr-icon--sm", fadedClass)} aria-hidden="true" />
     </>
   ),
 };
@@ -22,9 +22,9 @@ const DELAI_TRAVAUX_AVERAGE: DelaiTravauxFiche = {
   delaiMax: (typeFiche) => (typeFiche === TypeFiche.solution ? 7 : 5),
   icons: ({ highlightClass, fadedClass }) => (
     <>
-      <span className={clsx("fr-icon-time-fill fr-icon--sm", highlightClass)} />
-      <span className={clsx("fr-icon-time-fill fr-icon--sm", highlightClass)} />
-      <span className={clsx("fr-icon-time-fill fr-icon--sm", fadedClass)} />
+      <span className={clsx("fr-icon-time-fill fr-icon--sm", highlightClass)} aria-hidden="true" />
+      <span className={clsx("fr-icon-time-fill fr-icon--sm", highlightClass)} aria-hidden="true" />
+      <span className={clsx("fr-icon-time-fill fr-icon--sm", fadedClass)} aria-hidden="true" />
     </>
   ),
 };
@@ -33,9 +33,9 @@ const DELAI_TRAVAUX_SLOW: DelaiTravauxFiche = {
   delaiMax: (_) => Number.MAX_SAFE_INTEGER,
   icons: ({ highlightClass }) => (
     <>
-      <span className={clsx("fr-icon-time-fill fr-icon--sm", highlightClass)} />
-      <span className={clsx("fr-icon-time-fill fr-icon--sm", highlightClass)} />
-      <span className={clsx("fr-icon-time-fill fr-icon--sm", highlightClass)} />
+      <span className={clsx("fr-icon-time-fill fr-icon--sm", highlightClass)} aria-hidden="true" />
+      <span className={clsx("fr-icon-time-fill fr-icon--sm", highlightClass)} aria-hidden="true" />
+      <span className={clsx("fr-icon-time-fill fr-icon--sm", highlightClass)} aria-hidden="true" />
     </>
   ),
 };

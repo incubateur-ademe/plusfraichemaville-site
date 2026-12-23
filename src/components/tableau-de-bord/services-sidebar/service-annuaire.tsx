@@ -56,7 +56,7 @@ export const ServiceAnnuaire = () => {
                 )}
               >
                 <span>Voir la carte</span>
-                <i className="ri-arrow-right-line fr-icon--sm"></i>
+                <i className="ri-arrow-right-line fr-icon--sm" aria-hidden="true" />
               </div>
             </>
           )}

@@ -1,3 +1,4 @@
+import { Hidden } from "@/src/components/common/hidden";
 import { RetourExperienceDiagnosticCardFields } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
 import { getStrapiImageUrl, STRAPI_IMAGE_KEY_SIZE } from "@/src/lib/strapi/strapiClient";
 import { RetourExperienceDiagLabel } from "./retour-experience-diag";
@@ -42,7 +43,8 @@ export const RetourExperienceDiagCardEspaceProjet = ({
         <DiagnosticBadge className="fr-badge--sm absolute left-4 top-4" />
         <div className="absolute bottom-2 left-4 flex  gap-2 text-white">
           <RetourExperienceDiagLabel>
-            <i className="ri-map-pin-line mr-2 before:!mb-1 before:!size-4"></i>
+            <i className="ri-map-pin-line mr-2 before:!mb-1 before:!size-4" aria-hidden="true" />
+            <Hidden accessible>Localisation : </Hidden>
             {lieu}
           </RetourExperienceDiagLabel>
         </div>

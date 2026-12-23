@@ -14,7 +14,7 @@ export const UltramarinePricesNotice = ({
 
   return (
     <div className={clsx("", className)}>
-      <i className="ri-information-fill mr-1" />
+      <i className="ri-information-fill mr-1" aria-hidden="true" />
       Estimations fondées sur des références de coûts hexagonales ; des écarts peuvent être observés en territoires
       ultramarins
     </div>

@@ -28,7 +28,7 @@ export const AideEditFilter = ({
         onClick={() => toggleFilter("showAidesFinancieres")}
       >
         <div className="skrink-0 flex size-6 rounded-[4px] border-[1px] border-pfmv-navy text-pfmv-navy">
-          {filters.showAidesFinancieres && <i className="ri-check-line mr-2" />}
+          {filters.showAidesFinancieres && <i className="ri-check-line mr-2" aria-hidden="true" />}
         </div>
         Aides financières
         <span className={clsx(isLoading && "w-9 animate-pulse rounded-lg bg-pfmv-grey/20")}>
@@ -37,7 +37,7 @@ export const AideEditFilter = ({
       </button>
       <button className="flex cursor-pointer gap-2 hover:!bg-white" onClick={() => toggleFilter("showAidesIngenierie")}>
         <div className="skrink-0 flex size-6 rounded-[4px] border-[1px] border-pfmv-navy text-pfmv-navy">
-          {filters.showAidesIngenierie && <i className="ri-check-line mr-2" />}
+          {filters.showAidesIngenierie && <i className="ri-check-line mr-2" aria-hidden="true" />}
         </div>
         Aides techniques
         <div className={clsx(isLoading && "w-9 animate-pulse rounded-lg bg-pfmv-grey/20")}>
@@ -46,7 +46,7 @@ export const AideEditFilter = ({
       </button>
       <button className="flex cursor-pointer gap-2 hover:!bg-white" onClick={() => toggleFilter("selectedAides")}>
         <div className="skrink-0 flex size-6 rounded-[4px] border-[1px] border-pfmv-navy text-pfmv-navy">
-          {filters.selectedAides && <i className="ri-check-line mr-2" />}
+          {filters.selectedAides && <i className="ri-check-line mr-2" aria-hidden="true" />}
         </div>
         Mes aides sélectionnées
         <div className={clsx(isLoading && "w-9 animate-pulse rounded-lg bg-pfmv-grey/20")}>

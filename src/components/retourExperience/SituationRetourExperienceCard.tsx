@@ -30,7 +30,7 @@ export default function SituationRetourExperienceCard({
           height={300}
           className="h-52 w-full object-cover"
           src={getStrapiImageUrl(situation.image, STRAPI_IMAGE_KEY_SIZE.medium)}
-          alt={titre}
+          alt=""
           unoptimized
         />
       }

@@ -29,7 +29,7 @@ export const ClimadiagIndicateursTabButton = ({ active, year, changeTab }: Clima
           <span className={clsx("absolute top-[10.5px] text-[9.5px]", year === 2050 ? "left-[16px]" : "left-[19px]")}>
             +{temperature}°C
           </span>
-          <svg viewBox="0 0 50 50">
+          <svg viewBox="0 0 50 50" aria-hidden="true">
             <rect width="50" height="50" fill="var(--border-default-blue-france)" rx="25" ry="25"></rect>
             <path
               fill="none"

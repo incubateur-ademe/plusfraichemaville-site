@@ -35,7 +35,7 @@ export default function IndienCoeffExplanationModal({ coefficient }: { coefficie
             href="/documents/diagnostic/indicateurs-environnementaux/pfmv-calcul-indicateurs-environnementaux.pdf"
           >
             Télécharger la notice de calcul
-            <i className="ri-download-2-line size-4 before:!mb-1 before:ml-2 before:!size-4" />
+            <i className="ri-download-2-line size-4 before:!mb-1 before:ml-2 before:!size-4" aria-hidden="true" />
           </LinkWithoutPrefetch>
         </span>
         <div className="float-right mb-12 mt-20 flex items-center gap-2">
@@ -47,7 +47,7 @@ export default function IndienCoeffExplanationModal({ coefficient }: { coefficie
             src="/images/fiches-diagnostic/indicateurs-environnementaux/logo-tribu.jpg"
             width={250}
             height={222}
-            alt="Logo du bureau d'étude TRIBU"
+            alt=""
             className="ml-4 w-10"
           />
         </div>

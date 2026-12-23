@@ -1,3 +1,4 @@
+import { Hidden } from "@/src/components/common/hidden";
 import clsx from "clsx";
 import { ProjetWithPublicRelations } from "@/src/lib/prisma/prismaCustomTypes";
 import Badge from "@codegouvfr/react-dsfr/Badge";
@@ -38,7 +39,8 @@ export const AnnuaireInProgressCardContent = ({
           {data.nom}
         </Button>
         <section className="mb-10 flex flex-row gap-1 text-sm">
-          <i className="ri-map-pin-line fr-icon--sm mr-1" />
+          <i className="ri-map-pin-line fr-icon--sm mr-1" aria-hidden="true" />
+          <Hidden accessible>Localisation : </Hidden>
           {data.collectivite.nom}
         </section>
         <div className="mt-auto flex flex-row items-center justify-between gap-1">
@@ -46,7 +48,7 @@ export const AnnuaireInProgressCardContent = ({
             {regionLabel}
           </Tag>
           <div className="text-nowrap font-bold text-pfmv-navy group-hover:underline">
-            Voir les contacts <i className="ri-arrow-right-line ml-1"></i>
+            Voir les contacts <i className="ri-arrow-right-line ml-1" aria-hidden="true" />
           </div>
         </div>
       </div>

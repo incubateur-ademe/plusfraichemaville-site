@@ -47,7 +47,7 @@ export const IndienResultPdfPage = ({ data, projet, close }: ClimadiagViewerProp
                   src="/images/fiches-diagnostic/indicateurs-environnementaux/ampoule-idee.svg"
                   height={39}
                   width={34}
-                  alt="Point d'attention"
+                  alt=""
                   className="mb-2 h-10"
                 />
                 <div>

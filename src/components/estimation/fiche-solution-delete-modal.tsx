@@ -84,7 +84,7 @@ export function FicheSolutionDeleteModal({
         ]}
       >
         <div className="flex items-center">
-          <i className={"fr-icon--lg fr-icon-arrow-right-line mr-4"} />
+          <i className={"fr-icon--lg fr-icon-arrow-right-line mr-4"} aria-hidden="true" />
           <span className="text-2xl font-bold">
             Êtes-vous certain de vouloir retirer la solution "{ficheSolutionTitle}" de cette estimation ?
           </span>

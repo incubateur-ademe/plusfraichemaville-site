@@ -58,7 +58,7 @@ export const RetourExperienceDiagContactBlocBadge = ({
             className="mr-1"
             width={16}
             height={16}
-            alt="Badge type de contact"
+            alt=""
           />
         )}
         {children}

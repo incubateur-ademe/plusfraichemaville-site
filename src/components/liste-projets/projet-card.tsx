@@ -1,3 +1,4 @@
+import { Hidden } from "@/src/components/common/hidden";
 import { ProjetWithPublicRelations } from "@/src/lib/prisma/prismaCustomTypes";
 import { PictoEspaceSelector } from "../common/pictos";
 import { PictoId } from "../common/pictos/picto-espace-selector";
@@ -83,7 +84,8 @@ export const ProjetCard = ({ projet, invitationStatus, isBrowsing, updateProjet 
             <div className={clsx(!isMemberOfProjet && "opacity-25")}>
               <h3 className="mb-0 text-[22px] text-dsfr-text-label-blue-france">{updatedProjet.nom}</h3>
               <div className="mb-4 text-lg font-bold text-dsfr-text-label-blue-france">
-                <i className="ri-map-pin-line mr-1 before:!w-4"></i>
+                <i className="ri-map-pin-line mr-1 before:!w-4" aria-hidden="true" />
+                <Hidden accessible>Localisation : </Hidden>
                 {updatedProjet.collectivite.nom}
               </div>
             </div>
@@ -118,7 +120,8 @@ export const ProjetCard = ({ projet, invitationStatus, isBrowsing, updateProjet 
                       Nouvel accès
                     </div>
                     <div className="flex items-center gap-2">
-                      <i className="ri-team-fill text-pfmv-navy"></i>
+                      <i className="ri-team-fill text-pfmv-navy" aria-hidden="true" />
+                      <Hidden accessible>Nombre de membres : </Hidden>
                       {getAllUserProjectCount(updatedProjet)}
                     </div>
                     <div>
@@ -143,12 +146,12 @@ export const ProjetCard = ({ projet, invitationStatus, isBrowsing, updateProjet 
                     <Case condition={isBrowsing === true || invitationStatus === InvitationStatus.REQUESTED}>
                       {hasAlreadyRequest ? (
                         <span className={clsx("flex items-center gap-2", "mt-4 justify-end")}>
-                          <i className="ri-hourglass-fill text-pfmv-climadiag-red"></i>
+                          <i className="ri-hourglass-fill text-pfmv-climadiag-red" aria-hidden="true" />
                           En attente
                         </span>
                       ) : (
                         <span className={clsx("flex items-center gap-2", "mt-4 justify-end")}>
-                          <i className="ri-lock-fill text-pfmv-climadiag-red"></i>
+                          <i className="ri-lock-fill text-pfmv-climadiag-red" aria-hidden="true" />
                           Accès restreint
                         </span>
                       )}
