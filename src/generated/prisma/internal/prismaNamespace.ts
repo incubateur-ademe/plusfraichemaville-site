@@ -413,12 +413,11 @@ export const ModelName = {
   projet_aides: 'projet_aides',
   estimation_materiaux: 'estimation_materiaux',
   estimation_fiche_solution: 'estimation_fiche_solution',
-  conversation: 'conversation',
   diagnostic_simulation: 'diagnostic_simulation',
   Analytics: 'Analytics',
   cron_jobs: 'cron_jobs',
-  epci: 'epci',
-  commune: 'commune'
+  referentiel_epci: 'referentiel_epci',
+  referentiel_commune: 'referentiel_commune'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -434,7 +433,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "account" | "user" | "verificationToken" | "collectivite" | "user_projet" | "email" | "user_collectivite" | "projet" | "projet_fiche" | "projet_sourcing_contact" | "estimation" | "climadiag" | "aide" | "projet_aides" | "estimation_materiaux" | "estimation_fiche_solution" | "conversation" | "diagnostic_simulation" | "analytics" | "cron_jobs" | "epci" | "commune"
+    modelProps: "account" | "user" | "verificationToken" | "collectivite" | "user_projet" | "email" | "user_collectivite" | "projet" | "projet_fiche" | "projet_sourcing_contact" | "estimation" | "climadiag" | "aide" | "projet_aides" | "estimation_materiaux" | "estimation_fiche_solution" | "diagnostic_simulation" | "analytics" | "cron_jobs" | "referentiel_epci" | "referentiel_commune"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1622,80 +1621,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    conversation: {
-      payload: Prisma.$conversationPayload<ExtArgs>
-      fields: Prisma.conversationFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.conversationFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$conversationPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.conversationFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$conversationPayload>
-        }
-        findFirst: {
-          args: Prisma.conversationFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$conversationPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.conversationFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$conversationPayload>
-        }
-        findMany: {
-          args: Prisma.conversationFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$conversationPayload>[]
-        }
-        create: {
-          args: Prisma.conversationCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$conversationPayload>
-        }
-        createMany: {
-          args: Prisma.conversationCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.conversationCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$conversationPayload>[]
-        }
-        delete: {
-          args: Prisma.conversationDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$conversationPayload>
-        }
-        update: {
-          args: Prisma.conversationUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$conversationPayload>
-        }
-        deleteMany: {
-          args: Prisma.conversationDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.conversationUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.conversationUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$conversationPayload>[]
-        }
-        upsert: {
-          args: Prisma.conversationUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$conversationPayload>
-        }
-        aggregate: {
-          args: Prisma.ConversationAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateConversation>
-        }
-        groupBy: {
-          args: Prisma.conversationGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ConversationGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.conversationCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ConversationCountAggregateOutputType> | number
-        }
-      }
-    }
     diagnostic_simulation: {
       payload: Prisma.$diagnostic_simulationPayload<ExtArgs>
       fields: Prisma.diagnostic_simulationFieldRefs
@@ -1918,151 +1843,151 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    epci: {
-      payload: Prisma.$epciPayload<ExtArgs>
-      fields: Prisma.epciFieldRefs
+    referentiel_epci: {
+      payload: Prisma.$referentiel_epciPayload<ExtArgs>
+      fields: Prisma.referentiel_epciFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.epciFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$epciPayload> | null
+          args: Prisma.referentiel_epciFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_epciPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.epciFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$epciPayload>
+          args: Prisma.referentiel_epciFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_epciPayload>
         }
         findFirst: {
-          args: Prisma.epciFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$epciPayload> | null
+          args: Prisma.referentiel_epciFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_epciPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.epciFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$epciPayload>
+          args: Prisma.referentiel_epciFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_epciPayload>
         }
         findMany: {
-          args: Prisma.epciFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$epciPayload>[]
+          args: Prisma.referentiel_epciFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_epciPayload>[]
         }
         create: {
-          args: Prisma.epciCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$epciPayload>
+          args: Prisma.referentiel_epciCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_epciPayload>
         }
         createMany: {
-          args: Prisma.epciCreateManyArgs<ExtArgs>
+          args: Prisma.referentiel_epciCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.epciCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$epciPayload>[]
+          args: Prisma.referentiel_epciCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_epciPayload>[]
         }
         delete: {
-          args: Prisma.epciDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$epciPayload>
+          args: Prisma.referentiel_epciDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_epciPayload>
         }
         update: {
-          args: Prisma.epciUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$epciPayload>
+          args: Prisma.referentiel_epciUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_epciPayload>
         }
         deleteMany: {
-          args: Prisma.epciDeleteManyArgs<ExtArgs>
+          args: Prisma.referentiel_epciDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.epciUpdateManyArgs<ExtArgs>
+          args: Prisma.referentiel_epciUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.epciUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$epciPayload>[]
+          args: Prisma.referentiel_epciUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_epciPayload>[]
         }
         upsert: {
-          args: Prisma.epciUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$epciPayload>
+          args: Prisma.referentiel_epciUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_epciPayload>
         }
         aggregate: {
-          args: Prisma.EpciAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateEpci>
+          args: Prisma.Referentiel_epciAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReferentiel_epci>
         }
         groupBy: {
-          args: Prisma.epciGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.EpciGroupByOutputType>[]
+          args: Prisma.referentiel_epciGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Referentiel_epciGroupByOutputType>[]
         }
         count: {
-          args: Prisma.epciCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.EpciCountAggregateOutputType> | number
+          args: Prisma.referentiel_epciCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Referentiel_epciCountAggregateOutputType> | number
         }
       }
     }
-    commune: {
-      payload: Prisma.$communePayload<ExtArgs>
-      fields: Prisma.communeFieldRefs
+    referentiel_commune: {
+      payload: Prisma.$referentiel_communePayload<ExtArgs>
+      fields: Prisma.referentiel_communeFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.communeFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$communePayload> | null
+          args: Prisma.referentiel_communeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_communePayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.communeFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$communePayload>
+          args: Prisma.referentiel_communeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_communePayload>
         }
         findFirst: {
-          args: Prisma.communeFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$communePayload> | null
+          args: Prisma.referentiel_communeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_communePayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.communeFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$communePayload>
+          args: Prisma.referentiel_communeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_communePayload>
         }
         findMany: {
-          args: Prisma.communeFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$communePayload>[]
+          args: Prisma.referentiel_communeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_communePayload>[]
         }
         create: {
-          args: Prisma.communeCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$communePayload>
+          args: Prisma.referentiel_communeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_communePayload>
         }
         createMany: {
-          args: Prisma.communeCreateManyArgs<ExtArgs>
+          args: Prisma.referentiel_communeCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.communeCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$communePayload>[]
+          args: Prisma.referentiel_communeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_communePayload>[]
         }
         delete: {
-          args: Prisma.communeDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$communePayload>
+          args: Prisma.referentiel_communeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_communePayload>
         }
         update: {
-          args: Prisma.communeUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$communePayload>
+          args: Prisma.referentiel_communeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_communePayload>
         }
         deleteMany: {
-          args: Prisma.communeDeleteManyArgs<ExtArgs>
+          args: Prisma.referentiel_communeDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.communeUpdateManyArgs<ExtArgs>
+          args: Prisma.referentiel_communeUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.communeUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$communePayload>[]
+          args: Prisma.referentiel_communeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_communePayload>[]
         }
         upsert: {
-          args: Prisma.communeUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$communePayload>
+          args: Prisma.referentiel_communeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$referentiel_communePayload>
         }
         aggregate: {
-          args: Prisma.CommuneAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateCommune>
+          args: Prisma.Referentiel_communeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReferentiel_commune>
         }
         groupBy: {
-          args: Prisma.communeGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.CommuneGroupByOutputType>[]
+          args: Prisma.referentiel_communeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Referentiel_communeGroupByOutputType>[]
         }
         count: {
-          args: Prisma.communeCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.CommuneCountAggregateOutputType> | number
+          args: Prisma.referentiel_communeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Referentiel_communeCountAggregateOutputType> | number
         }
       }
     }
@@ -2234,15 +2159,12 @@ export const ProjetScalarFieldEnum = {
   nom: 'nom',
   type_espace: 'type_espace',
   adresse: 'adresse',
-  niveau_maturite: 'niveau_maturite',
   adresse_all_infos: 'adresse_all_infos',
-  date_echeance: 'date_echeance',
   collectiviteId: 'collectiviteId',
   recommandations_viewed_by: 'recommandations_viewed_by',
   deleted_at: 'deleted_at',
   deleted_by: 'deleted_by',
   is_public: 'is_public',
-  budget: 'budget',
   sourcing_rex: 'sourcing_rex',
   statut: 'statut',
   statut_updated_at: 'statut_updated_at'
@@ -2367,16 +2289,6 @@ export const Estimation_fiche_solutionScalarFieldEnum = {
 export type Estimation_fiche_solutionScalarFieldEnum = (typeof Estimation_fiche_solutionScalarFieldEnum)[keyof typeof Estimation_fiche_solutionScalarFieldEnum]
 
 
-export const ConversationScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  ragtimeId: 'ragtimeId',
-  created_at: 'created_at'
-} as const
-
-export type ConversationScalarFieldEnum = (typeof ConversationScalarFieldEnum)[keyof typeof ConversationScalarFieldEnum]
-
-
 export const Diagnostic_simulationScalarFieldEnum = {
   id: 'id',
   user_id: 'user_id',
@@ -2413,7 +2325,7 @@ export const Cron_jobsScalarFieldEnum = {
 export type Cron_jobsScalarFieldEnum = (typeof Cron_jobsScalarFieldEnum)[keyof typeof Cron_jobsScalarFieldEnum]
 
 
-export const EpciScalarFieldEnum = {
+export const Referentiel_epciScalarFieldEnum = {
   id: 'id',
   siren: 'siren',
   nom: 'nom',
@@ -2423,10 +2335,10 @@ export const EpciScalarFieldEnum = {
   created_at: 'created_at'
 } as const
 
-export type EpciScalarFieldEnum = (typeof EpciScalarFieldEnum)[keyof typeof EpciScalarFieldEnum]
+export type Referentiel_epciScalarFieldEnum = (typeof Referentiel_epciScalarFieldEnum)[keyof typeof Referentiel_epciScalarFieldEnum]
 
 
-export const CommuneScalarFieldEnum = {
+export const Referentiel_communeScalarFieldEnum = {
   id: 'id',
   insee: 'insee',
   siren: 'siren',
@@ -2438,7 +2350,7 @@ export const CommuneScalarFieldEnum = {
   longitude: 'longitude'
 } as const
 
-export type CommuneScalarFieldEnum = (typeof CommuneScalarFieldEnum)[keyof typeof CommuneScalarFieldEnum]
+export type Referentiel_communeScalarFieldEnum = (typeof Referentiel_communeScalarFieldEnum)[keyof typeof Referentiel_communeScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2578,7 +2490,6 @@ export const projetOrderByRelevanceFieldEnum = {
   nom: 'nom',
   type_espace: 'type_espace',
   adresse: 'adresse',
-  niveau_maturite: 'niveau_maturite',
   recommandations_viewed_by: 'recommandations_viewed_by',
   deleted_by: 'deleted_by'
 } as const
@@ -2652,15 +2563,6 @@ export const estimation_fiche_solutionOrderByRelevanceFieldEnum = {
 export type estimation_fiche_solutionOrderByRelevanceFieldEnum = (typeof estimation_fiche_solutionOrderByRelevanceFieldEnum)[keyof typeof estimation_fiche_solutionOrderByRelevanceFieldEnum]
 
 
-export const conversationOrderByRelevanceFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  ragtimeId: 'ragtimeId'
-} as const
-
-export type conversationOrderByRelevanceFieldEnum = (typeof conversationOrderByRelevanceFieldEnum)[keyof typeof conversationOrderByRelevanceFieldEnum]
-
-
 export const diagnostic_simulationOrderByRelevanceFieldEnum = {
   id: 'id',
   user_id: 'user_id'
@@ -2685,17 +2587,17 @@ export const cron_jobsOrderByRelevanceFieldEnum = {
 export type cron_jobsOrderByRelevanceFieldEnum = (typeof cron_jobsOrderByRelevanceFieldEnum)[keyof typeof cron_jobsOrderByRelevanceFieldEnum]
 
 
-export const epciOrderByRelevanceFieldEnum = {
+export const referentiel_epciOrderByRelevanceFieldEnum = {
   id: 'id',
   siren: 'siren',
   nom: 'nom',
   code_departement: 'code_departement'
 } as const
 
-export type epciOrderByRelevanceFieldEnum = (typeof epciOrderByRelevanceFieldEnum)[keyof typeof epciOrderByRelevanceFieldEnum]
+export type referentiel_epciOrderByRelevanceFieldEnum = (typeof referentiel_epciOrderByRelevanceFieldEnum)[keyof typeof referentiel_epciOrderByRelevanceFieldEnum]
 
 
-export const communeOrderByRelevanceFieldEnum = {
+export const referentiel_communeOrderByRelevanceFieldEnum = {
   id: 'id',
   insee: 'insee',
   siren: 'siren',
@@ -2703,7 +2605,7 @@ export const communeOrderByRelevanceFieldEnum = {
   nom: 'nom'
 } as const
 
-export type communeOrderByRelevanceFieldEnum = (typeof communeOrderByRelevanceFieldEnum)[keyof typeof communeOrderByRelevanceFieldEnum]
+export type referentiel_communeOrderByRelevanceFieldEnum = (typeof referentiel_communeOrderByRelevanceFieldEnum)[keyof typeof referentiel_communeOrderByRelevanceFieldEnum]
 
 
 
@@ -3123,12 +3025,11 @@ export type GlobalOmitConfig = {
   projet_aides?: Prisma.projet_aidesOmit
   estimation_materiaux?: Prisma.estimation_materiauxOmit
   estimation_fiche_solution?: Prisma.estimation_fiche_solutionOmit
-  conversation?: Prisma.conversationOmit
   diagnostic_simulation?: Prisma.diagnostic_simulationOmit
   analytics?: Prisma.AnalyticsOmit
   cron_jobs?: Prisma.cron_jobsOmit
-  epci?: Prisma.epciOmit
-  commune?: Prisma.communeOmit
+  referentiel_epci?: Prisma.referentiel_epciOmit
+  referentiel_commune?: Prisma.referentiel_communeOmit
 }
 
 /* Types for Logging */

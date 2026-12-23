@@ -67,12 +67,11 @@ export const ModelName = {
   projet_aides: 'projet_aides',
   estimation_materiaux: 'estimation_materiaux',
   estimation_fiche_solution: 'estimation_fiche_solution',
-  conversation: 'conversation',
   diagnostic_simulation: 'diagnostic_simulation',
   Analytics: 'Analytics',
   cron_jobs: 'cron_jobs',
-  epci: 'epci',
-  commune: 'commune'
+  referentiel_epci: 'referentiel_epci',
+  referentiel_commune: 'referentiel_commune'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -220,15 +219,12 @@ export const ProjetScalarFieldEnum = {
   nom: 'nom',
   type_espace: 'type_espace',
   adresse: 'adresse',
-  niveau_maturite: 'niveau_maturite',
   adresse_all_infos: 'adresse_all_infos',
-  date_echeance: 'date_echeance',
   collectiviteId: 'collectiviteId',
   recommandations_viewed_by: 'recommandations_viewed_by',
   deleted_at: 'deleted_at',
   deleted_by: 'deleted_by',
   is_public: 'is_public',
-  budget: 'budget',
   sourcing_rex: 'sourcing_rex',
   statut: 'statut',
   statut_updated_at: 'statut_updated_at'
@@ -353,16 +349,6 @@ export const Estimation_fiche_solutionScalarFieldEnum = {
 export type Estimation_fiche_solutionScalarFieldEnum = (typeof Estimation_fiche_solutionScalarFieldEnum)[keyof typeof Estimation_fiche_solutionScalarFieldEnum]
 
 
-export const ConversationScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  ragtimeId: 'ragtimeId',
-  created_at: 'created_at'
-} as const
-
-export type ConversationScalarFieldEnum = (typeof ConversationScalarFieldEnum)[keyof typeof ConversationScalarFieldEnum]
-
-
 export const Diagnostic_simulationScalarFieldEnum = {
   id: 'id',
   user_id: 'user_id',
@@ -399,7 +385,7 @@ export const Cron_jobsScalarFieldEnum = {
 export type Cron_jobsScalarFieldEnum = (typeof Cron_jobsScalarFieldEnum)[keyof typeof Cron_jobsScalarFieldEnum]
 
 
-export const EpciScalarFieldEnum = {
+export const Referentiel_epciScalarFieldEnum = {
   id: 'id',
   siren: 'siren',
   nom: 'nom',
@@ -409,10 +395,10 @@ export const EpciScalarFieldEnum = {
   created_at: 'created_at'
 } as const
 
-export type EpciScalarFieldEnum = (typeof EpciScalarFieldEnum)[keyof typeof EpciScalarFieldEnum]
+export type Referentiel_epciScalarFieldEnum = (typeof Referentiel_epciScalarFieldEnum)[keyof typeof Referentiel_epciScalarFieldEnum]
 
 
-export const CommuneScalarFieldEnum = {
+export const Referentiel_communeScalarFieldEnum = {
   id: 'id',
   insee: 'insee',
   siren: 'siren',
@@ -424,7 +410,7 @@ export const CommuneScalarFieldEnum = {
   longitude: 'longitude'
 } as const
 
-export type CommuneScalarFieldEnum = (typeof CommuneScalarFieldEnum)[keyof typeof CommuneScalarFieldEnum]
+export type Referentiel_communeScalarFieldEnum = (typeof Referentiel_communeScalarFieldEnum)[keyof typeof Referentiel_communeScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -564,7 +550,6 @@ export const projetOrderByRelevanceFieldEnum = {
   nom: 'nom',
   type_espace: 'type_espace',
   adresse: 'adresse',
-  niveau_maturite: 'niveau_maturite',
   recommandations_viewed_by: 'recommandations_viewed_by',
   deleted_by: 'deleted_by'
 } as const
@@ -638,15 +623,6 @@ export const estimation_fiche_solutionOrderByRelevanceFieldEnum = {
 export type estimation_fiche_solutionOrderByRelevanceFieldEnum = (typeof estimation_fiche_solutionOrderByRelevanceFieldEnum)[keyof typeof estimation_fiche_solutionOrderByRelevanceFieldEnum]
 
 
-export const conversationOrderByRelevanceFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  ragtimeId: 'ragtimeId'
-} as const
-
-export type conversationOrderByRelevanceFieldEnum = (typeof conversationOrderByRelevanceFieldEnum)[keyof typeof conversationOrderByRelevanceFieldEnum]
-
-
 export const diagnostic_simulationOrderByRelevanceFieldEnum = {
   id: 'id',
   user_id: 'user_id'
@@ -671,17 +647,17 @@ export const cron_jobsOrderByRelevanceFieldEnum = {
 export type cron_jobsOrderByRelevanceFieldEnum = (typeof cron_jobsOrderByRelevanceFieldEnum)[keyof typeof cron_jobsOrderByRelevanceFieldEnum]
 
 
-export const epciOrderByRelevanceFieldEnum = {
+export const referentiel_epciOrderByRelevanceFieldEnum = {
   id: 'id',
   siren: 'siren',
   nom: 'nom',
   code_departement: 'code_departement'
 } as const
 
-export type epciOrderByRelevanceFieldEnum = (typeof epciOrderByRelevanceFieldEnum)[keyof typeof epciOrderByRelevanceFieldEnum]
+export type referentiel_epciOrderByRelevanceFieldEnum = (typeof referentiel_epciOrderByRelevanceFieldEnum)[keyof typeof referentiel_epciOrderByRelevanceFieldEnum]
 
 
-export const communeOrderByRelevanceFieldEnum = {
+export const referentiel_communeOrderByRelevanceFieldEnum = {
   id: 'id',
   insee: 'insee',
   siren: 'siren',
@@ -689,5 +665,5 @@ export const communeOrderByRelevanceFieldEnum = {
   nom: 'nom'
 } as const
 
-export type communeOrderByRelevanceFieldEnum = (typeof communeOrderByRelevanceFieldEnum)[keyof typeof communeOrderByRelevanceFieldEnum]
+export type referentiel_communeOrderByRelevanceFieldEnum = (typeof referentiel_communeOrderByRelevanceFieldEnum)[keyof typeof referentiel_communeOrderByRelevanceFieldEnum]
 

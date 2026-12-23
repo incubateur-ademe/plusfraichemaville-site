@@ -1,7 +1,7 @@
 import { prismaClient } from "@/src/lib/prisma/prismaClient";
 
 /**
- * Remplit les colonnes latitude / longitude de la table "commune"
+ * Remplit les colonnes latitude / longitude de la table "referentiel_commune"
  * à partir de l'API Découpage administratif (geo.api.gouv.fr, DINUM / Etalab).
  *
  * Le point utilisé est le "centre" de la commune (centroïde du contour, recalé à l'intérieur de la commune).
@@ -60,7 +60,7 @@ async function main() {
 
   const coordinatesByInsee = await buildCoordinatesByInsee();
 
-  const dbCommunes = await prismaClient.commune.findMany({
+  const dbCommunes = await prismaClient.referentiel_commune.findMany({
     select: { insee: true, nom: true },
     where: onlyMissing ? { OR: [{ latitude: null }, { longitude: null }] } : undefined,
   });
@@ -82,7 +82,7 @@ async function main() {
   for (let i = 0; i < toUpdate.length; i += BATCH_SIZE) {
     const batch = toUpdate.slice(i, i + BATCH_SIZE);
     updated += await prismaClient.$executeRaw`
-      UPDATE pfmv."commune" AS c
+      UPDATE pfmv."referentiel_commune" AS c
       SET "latitude" = v.latitude, "longitude" = v.longitude
       FROM UNNEST(
         ${batch.map((row) => row.insee)}::text[],

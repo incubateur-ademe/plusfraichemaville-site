@@ -315,7 +315,6 @@ export type UserWhereInput = {
   collectivites?: Prisma.User_collectiviteListRelationFilter
   projets?: Prisma.User_projetListRelationFilter
   user_projet_deleted?: Prisma.User_projetListRelationFilter
-  conversations?: Prisma.ConversationListRelationFilter
   Analytics?: Prisma.AnalyticsListRelationFilter
   sourcing_contacts_created?: Prisma.Projet_sourcing_contactListRelationFilter
   emails?: Prisma.EmailListRelationFilter
@@ -356,7 +355,6 @@ export type UserOrderByWithRelationInput = {
   collectivites?: Prisma.user_collectiviteOrderByRelationAggregateInput
   projets?: Prisma.user_projetOrderByRelationAggregateInput
   user_projet_deleted?: Prisma.user_projetOrderByRelationAggregateInput
-  conversations?: Prisma.conversationOrderByRelationAggregateInput
   Analytics?: Prisma.AnalyticsOrderByRelationAggregateInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactOrderByRelationAggregateInput
   emails?: Prisma.emailOrderByRelationAggregateInput
@@ -401,7 +399,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   collectivites?: Prisma.User_collectiviteListRelationFilter
   projets?: Prisma.User_projetListRelationFilter
   user_projet_deleted?: Prisma.User_projetListRelationFilter
-  conversations?: Prisma.ConversationListRelationFilter
   Analytics?: Prisma.AnalyticsListRelationFilter
   sourcing_contacts_created?: Prisma.Projet_sourcing_contactListRelationFilter
   emails?: Prisma.EmailListRelationFilter
@@ -498,7 +495,6 @@ export type UserCreateInput = {
   collectivites?: Prisma.user_collectiviteCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailCreateNestedManyWithoutUserInput
@@ -539,7 +535,6 @@ export type UserUncheckedCreateInput = {
   collectivites?: Prisma.user_collectiviteUncheckedCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetUncheckedCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetUncheckedCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationUncheckedCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailUncheckedCreateNestedManyWithoutUserInput
@@ -580,7 +575,6 @@ export type UserUpdateInput = {
   collectivites?: Prisma.user_collectiviteUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUpdateManyWithoutUserNestedInput
@@ -621,7 +615,6 @@ export type UserUncheckedUpdateInput = {
   collectivites?: Prisma.user_collectiviteUncheckedUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUncheckedUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUncheckedUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUncheckedUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUncheckedUpdateManyWithoutUserNestedInput
@@ -1017,22 +1010,6 @@ export type UserUpdateOneWithoutProjetAidesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProjetAidesInput, Prisma.UserUpdateWithoutProjetAidesInput>, Prisma.UserUncheckedUpdateWithoutProjetAidesInput>
 }
 
-export type UserCreateNestedOneWithoutConversationsInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutConversationsInput, Prisma.UserUncheckedCreateWithoutConversationsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutConversationsInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneWithoutConversationsNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutConversationsInput, Prisma.UserUncheckedCreateWithoutConversationsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutConversationsInput
-  upsert?: Prisma.UserUpsertWithoutConversationsInput
-  disconnect?: Prisma.UserWhereInput | boolean
-  delete?: Prisma.UserWhereInput | boolean
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutConversationsInput, Prisma.UserUpdateWithoutConversationsInput>, Prisma.UserUncheckedUpdateWithoutConversationsInput>
-}
-
 export type UserCreateNestedOneWithoutDiagnostic_simulationInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutDiagnostic_simulationInput, Prisma.UserUncheckedCreateWithoutDiagnostic_simulationInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutDiagnostic_simulationInput
@@ -1094,7 +1071,6 @@ export type UserCreateWithoutAccountsInput = {
   collectivites?: Prisma.user_collectiviteCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailCreateNestedManyWithoutUserInput
@@ -1134,7 +1110,6 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   collectivites?: Prisma.user_collectiviteUncheckedCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetUncheckedCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetUncheckedCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationUncheckedCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailUncheckedCreateNestedManyWithoutUserInput
@@ -1190,7 +1165,6 @@ export type UserUpdateWithoutAccountsInput = {
   collectivites?: Prisma.user_collectiviteUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUpdateManyWithoutUserNestedInput
@@ -1230,7 +1204,6 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   collectivites?: Prisma.user_collectiviteUncheckedUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUncheckedUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUncheckedUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUncheckedUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUncheckedUpdateManyWithoutUserNestedInput
@@ -1270,7 +1243,6 @@ export type UserCreateWithoutCollectivites_createdInput = {
   collectivites?: Prisma.user_collectiviteCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailCreateNestedManyWithoutUserInput
@@ -1310,7 +1282,6 @@ export type UserUncheckedCreateWithoutCollectivites_createdInput = {
   collectivites?: Prisma.user_collectiviteUncheckedCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetUncheckedCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetUncheckedCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationUncheckedCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailUncheckedCreateNestedManyWithoutUserInput
@@ -1366,7 +1337,6 @@ export type UserUpdateWithoutCollectivites_createdInput = {
   collectivites?: Prisma.user_collectiviteUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUpdateManyWithoutUserNestedInput
@@ -1406,7 +1376,6 @@ export type UserUncheckedUpdateWithoutCollectivites_createdInput = {
   collectivites?: Prisma.user_collectiviteUncheckedUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUncheckedUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUncheckedUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUncheckedUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUncheckedUpdateManyWithoutUserNestedInput
@@ -1446,7 +1415,6 @@ export type UserCreateWithoutProjetsInput = {
   projets_deleted?: Prisma.projetCreateNestedManyWithoutDeleterInput
   collectivites?: Prisma.user_collectiviteCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailCreateNestedManyWithoutUserInput
@@ -1486,7 +1454,6 @@ export type UserUncheckedCreateWithoutProjetsInput = {
   projets_deleted?: Prisma.projetUncheckedCreateNestedManyWithoutDeleterInput
   collectivites?: Prisma.user_collectiviteUncheckedCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetUncheckedCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationUncheckedCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailUncheckedCreateNestedManyWithoutUserInput
@@ -1531,7 +1498,6 @@ export type UserCreateWithoutUser_projet_deletedInput = {
   projets_deleted?: Prisma.projetCreateNestedManyWithoutDeleterInput
   collectivites?: Prisma.user_collectiviteCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetCreateNestedManyWithoutUserInput
-  conversations?: Prisma.conversationCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailCreateNestedManyWithoutUserInput
@@ -1571,7 +1537,6 @@ export type UserUncheckedCreateWithoutUser_projet_deletedInput = {
   projets_deleted?: Prisma.projetUncheckedCreateNestedManyWithoutDeleterInput
   collectivites?: Prisma.user_collectiviteUncheckedCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetUncheckedCreateNestedManyWithoutUserInput
-  conversations?: Prisma.conversationUncheckedCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailUncheckedCreateNestedManyWithoutUserInput
@@ -1627,7 +1592,6 @@ export type UserUpdateWithoutProjetsInput = {
   projets_deleted?: Prisma.projetUpdateManyWithoutDeleterNestedInput
   collectivites?: Prisma.user_collectiviteUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUpdateManyWithoutUserNestedInput
@@ -1667,7 +1631,6 @@ export type UserUncheckedUpdateWithoutProjetsInput = {
   projets_deleted?: Prisma.projetUncheckedUpdateManyWithoutDeleterNestedInput
   collectivites?: Prisma.user_collectiviteUncheckedUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUncheckedUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUncheckedUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUncheckedUpdateManyWithoutUserNestedInput
@@ -1718,7 +1681,6 @@ export type UserUpdateWithoutUser_projet_deletedInput = {
   projets_deleted?: Prisma.projetUpdateManyWithoutDeleterNestedInput
   collectivites?: Prisma.user_collectiviteUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUpdateManyWithoutUserNestedInput
-  conversations?: Prisma.conversationUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUpdateManyWithoutUserNestedInput
@@ -1758,7 +1720,6 @@ export type UserUncheckedUpdateWithoutUser_projet_deletedInput = {
   projets_deleted?: Prisma.projetUncheckedUpdateManyWithoutDeleterNestedInput
   collectivites?: Prisma.user_collectiviteUncheckedUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUncheckedUpdateManyWithoutUserNestedInput
-  conversations?: Prisma.conversationUncheckedUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUncheckedUpdateManyWithoutUserNestedInput
@@ -1799,7 +1760,6 @@ export type UserCreateWithoutEmailsInput = {
   collectivites?: Prisma.user_collectiviteCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactCreateNestedManyWithoutCreatorInput
   fiches?: Prisma.projet_ficheCreateNestedManyWithoutCreated_byInput
@@ -1839,7 +1799,6 @@ export type UserUncheckedCreateWithoutEmailsInput = {
   collectivites?: Prisma.user_collectiviteUncheckedCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetUncheckedCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetUncheckedCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationUncheckedCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedCreateNestedManyWithoutCreatorInput
   fiches?: Prisma.projet_ficheUncheckedCreateNestedManyWithoutCreated_byInput
@@ -1895,7 +1854,6 @@ export type UserUpdateWithoutEmailsInput = {
   collectivites?: Prisma.user_collectiviteUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUpdateManyWithoutCreatorNestedInput
   fiches?: Prisma.projet_ficheUpdateManyWithoutCreated_byNestedInput
@@ -1935,7 +1893,6 @@ export type UserUncheckedUpdateWithoutEmailsInput = {
   collectivites?: Prisma.user_collectiviteUncheckedUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUncheckedUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUncheckedUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUncheckedUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedUpdateManyWithoutCreatorNestedInput
   fiches?: Prisma.projet_ficheUncheckedUpdateManyWithoutCreated_byNestedInput
@@ -1974,7 +1931,6 @@ export type UserCreateWithoutCollectivitesInput = {
   projets_deleted?: Prisma.projetCreateNestedManyWithoutDeleterInput
   projets?: Prisma.user_projetCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailCreateNestedManyWithoutUserInput
@@ -2014,7 +1970,6 @@ export type UserUncheckedCreateWithoutCollectivitesInput = {
   projets_deleted?: Prisma.projetUncheckedCreateNestedManyWithoutDeleterInput
   projets?: Prisma.user_projetUncheckedCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetUncheckedCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationUncheckedCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailUncheckedCreateNestedManyWithoutUserInput
@@ -2070,7 +2025,6 @@ export type UserUpdateWithoutCollectivitesInput = {
   projets_deleted?: Prisma.projetUpdateManyWithoutDeleterNestedInput
   projets?: Prisma.user_projetUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUpdateManyWithoutUserNestedInput
@@ -2110,7 +2064,6 @@ export type UserUncheckedUpdateWithoutCollectivitesInput = {
   projets_deleted?: Prisma.projetUncheckedUpdateManyWithoutDeleterNestedInput
   projets?: Prisma.user_projetUncheckedUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUncheckedUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUncheckedUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUncheckedUpdateManyWithoutUserNestedInput
@@ -2150,7 +2103,6 @@ export type UserCreateWithoutProjets_createdInput = {
   collectivites?: Prisma.user_collectiviteCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailCreateNestedManyWithoutUserInput
@@ -2190,7 +2142,6 @@ export type UserUncheckedCreateWithoutProjets_createdInput = {
   collectivites?: Prisma.user_collectiviteUncheckedCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetUncheckedCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetUncheckedCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationUncheckedCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailUncheckedCreateNestedManyWithoutUserInput
@@ -2235,7 +2186,6 @@ export type UserCreateWithoutProjets_deletedInput = {
   collectivites?: Prisma.user_collectiviteCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailCreateNestedManyWithoutUserInput
@@ -2275,7 +2225,6 @@ export type UserUncheckedCreateWithoutProjets_deletedInput = {
   collectivites?: Prisma.user_collectiviteUncheckedCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetUncheckedCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetUncheckedCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationUncheckedCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailUncheckedCreateNestedManyWithoutUserInput
@@ -2331,7 +2280,6 @@ export type UserUpdateWithoutProjets_createdInput = {
   collectivites?: Prisma.user_collectiviteUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUpdateManyWithoutUserNestedInput
@@ -2371,7 +2319,6 @@ export type UserUncheckedUpdateWithoutProjets_createdInput = {
   collectivites?: Prisma.user_collectiviteUncheckedUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUncheckedUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUncheckedUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUncheckedUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUncheckedUpdateManyWithoutUserNestedInput
@@ -2422,7 +2369,6 @@ export type UserUpdateWithoutProjets_deletedInput = {
   collectivites?: Prisma.user_collectiviteUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUpdateManyWithoutUserNestedInput
@@ -2462,7 +2408,6 @@ export type UserUncheckedUpdateWithoutProjets_deletedInput = {
   collectivites?: Prisma.user_collectiviteUncheckedUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUncheckedUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUncheckedUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUncheckedUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUncheckedUpdateManyWithoutUserNestedInput
@@ -2503,7 +2448,6 @@ export type UserCreateWithoutFichesInput = {
   collectivites?: Prisma.user_collectiviteCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailCreateNestedManyWithoutUserInput
@@ -2543,7 +2487,6 @@ export type UserUncheckedCreateWithoutFichesInput = {
   collectivites?: Prisma.user_collectiviteUncheckedCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetUncheckedCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetUncheckedCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationUncheckedCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailUncheckedCreateNestedManyWithoutUserInput
@@ -2599,7 +2542,6 @@ export type UserUpdateWithoutFichesInput = {
   collectivites?: Prisma.user_collectiviteUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUpdateManyWithoutUserNestedInput
@@ -2639,7 +2581,6 @@ export type UserUncheckedUpdateWithoutFichesInput = {
   collectivites?: Prisma.user_collectiviteUncheckedUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUncheckedUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUncheckedUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUncheckedUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUncheckedUpdateManyWithoutUserNestedInput
@@ -2679,7 +2620,6 @@ export type UserCreateWithoutSourcing_contacts_createdInput = {
   collectivites?: Prisma.user_collectiviteCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsCreateNestedManyWithoutCreated_byInput
   emails?: Prisma.emailCreateNestedManyWithoutUserInput
   fiches?: Prisma.projet_ficheCreateNestedManyWithoutCreated_byInput
@@ -2719,7 +2659,6 @@ export type UserUncheckedCreateWithoutSourcing_contacts_createdInput = {
   collectivites?: Prisma.user_collectiviteUncheckedCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetUncheckedCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetUncheckedCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationUncheckedCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutCreated_byInput
   emails?: Prisma.emailUncheckedCreateNestedManyWithoutUserInput
   fiches?: Prisma.projet_ficheUncheckedCreateNestedManyWithoutCreated_byInput
@@ -2775,7 +2714,6 @@ export type UserUpdateWithoutSourcing_contacts_createdInput = {
   collectivites?: Prisma.user_collectiviteUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUpdateManyWithoutCreated_byNestedInput
   emails?: Prisma.emailUpdateManyWithoutUserNestedInput
   fiches?: Prisma.projet_ficheUpdateManyWithoutCreated_byNestedInput
@@ -2815,7 +2753,6 @@ export type UserUncheckedUpdateWithoutSourcing_contacts_createdInput = {
   collectivites?: Prisma.user_collectiviteUncheckedUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUncheckedUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUncheckedUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUncheckedUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutCreated_byNestedInput
   emails?: Prisma.emailUncheckedUpdateManyWithoutUserNestedInput
   fiches?: Prisma.projet_ficheUncheckedUpdateManyWithoutCreated_byNestedInput
@@ -2854,7 +2791,6 @@ export type UserCreateWithoutEstimations_createdInput = {
   collectivites?: Prisma.user_collectiviteCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailCreateNestedManyWithoutUserInput
@@ -2894,7 +2830,6 @@ export type UserUncheckedCreateWithoutEstimations_createdInput = {
   collectivites?: Prisma.user_collectiviteUncheckedCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetUncheckedCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetUncheckedCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationUncheckedCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailUncheckedCreateNestedManyWithoutUserInput
@@ -2939,7 +2874,6 @@ export type UserCreateWithoutEstimations_deletedInput = {
   collectivites?: Prisma.user_collectiviteCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailCreateNestedManyWithoutUserInput
@@ -2979,7 +2913,6 @@ export type UserUncheckedCreateWithoutEstimations_deletedInput = {
   collectivites?: Prisma.user_collectiviteUncheckedCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetUncheckedCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetUncheckedCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationUncheckedCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailUncheckedCreateNestedManyWithoutUserInput
@@ -3035,7 +2968,6 @@ export type UserUpdateWithoutEstimations_createdInput = {
   collectivites?: Prisma.user_collectiviteUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUpdateManyWithoutUserNestedInput
@@ -3075,7 +3007,6 @@ export type UserUncheckedUpdateWithoutEstimations_createdInput = {
   collectivites?: Prisma.user_collectiviteUncheckedUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUncheckedUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUncheckedUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUncheckedUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUncheckedUpdateManyWithoutUserNestedInput
@@ -3126,7 +3057,6 @@ export type UserUpdateWithoutEstimations_deletedInput = {
   collectivites?: Prisma.user_collectiviteUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUpdateManyWithoutUserNestedInput
@@ -3166,7 +3096,6 @@ export type UserUncheckedUpdateWithoutEstimations_deletedInput = {
   collectivites?: Prisma.user_collectiviteUncheckedUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUncheckedUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUncheckedUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUncheckedUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUncheckedUpdateManyWithoutUserNestedInput
@@ -3207,7 +3136,6 @@ export type UserCreateWithoutProjetAidesInput = {
   collectivites?: Prisma.user_collectiviteCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailCreateNestedManyWithoutUserInput
@@ -3247,7 +3175,6 @@ export type UserUncheckedCreateWithoutProjetAidesInput = {
   collectivites?: Prisma.user_collectiviteUncheckedCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetUncheckedCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetUncheckedCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationUncheckedCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailUncheckedCreateNestedManyWithoutUserInput
@@ -3303,7 +3230,6 @@ export type UserUpdateWithoutProjetAidesInput = {
   collectivites?: Prisma.user_collectiviteUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUpdateManyWithoutUserNestedInput
@@ -3343,188 +3269,11 @@ export type UserUncheckedUpdateWithoutProjetAidesInput = {
   collectivites?: Prisma.user_collectiviteUncheckedUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUncheckedUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUncheckedUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUncheckedUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUncheckedUpdateManyWithoutUserNestedInput
   fiches?: Prisma.projet_ficheUncheckedUpdateManyWithoutCreated_byNestedInput
   diagnostic_simulation?: Prisma.diagnostic_simulationUncheckedUpdateManyWithoutUserNestedInput
-}
-
-export type UserCreateWithoutConversationsInput = {
-  id?: string
-  email: string
-  emailVerified?: Date | string | null
-  image?: string | null
-  agentconnect_info?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  nom?: string | null
-  prenom?: string | null
-  poste?: string | null
-  fonction_principale?: string | null
-  nom_etablissement?: string | null
-  siren?: string | null
-  siren_info?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  created_at?: Date | string
-  updated_at?: Date | string | null
-  canal_acquisition?: string | null
-  discardedInformation?: Prisma.UserCreatediscardedInformationInput | string[]
-  accept_communication_produit?: boolean
-  accept_communication_suivi_projet?: boolean
-  statut?: $Enums.StatutUser | null
-  statut_updated_at?: Date | string | null
-  last_browsing_date?: Date | string | null
-  is_agent_public?: boolean
-  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
-  collectivites_created?: Prisma.collectiviteCreateNestedManyWithoutCreatorInput
-  projets_created?: Prisma.projetCreateNestedManyWithoutCreatorInput
-  estimations_created?: Prisma.estimationCreateNestedManyWithoutCreatorInput
-  estimations_deleted?: Prisma.estimationCreateNestedManyWithoutDeleterInput
-  projets_deleted?: Prisma.projetCreateNestedManyWithoutDeleterInput
-  collectivites?: Prisma.user_collectiviteCreateNestedManyWithoutUserInput
-  projets?: Prisma.user_projetCreateNestedManyWithoutUserInput
-  user_projet_deleted?: Prisma.user_projetCreateNestedManyWithoutDeleterInput
-  Analytics?: Prisma.AnalyticsCreateNestedManyWithoutCreated_byInput
-  sourcing_contacts_created?: Prisma.projet_sourcing_contactCreateNestedManyWithoutCreatorInput
-  emails?: Prisma.emailCreateNestedManyWithoutUserInput
-  fiches?: Prisma.projet_ficheCreateNestedManyWithoutCreated_byInput
-  diagnostic_simulation?: Prisma.diagnostic_simulationCreateNestedManyWithoutUserInput
-  projetAides?: Prisma.projet_aidesCreateNestedManyWithoutCreated_byInput
-}
-
-export type UserUncheckedCreateWithoutConversationsInput = {
-  id?: string
-  email: string
-  emailVerified?: Date | string | null
-  image?: string | null
-  agentconnect_info?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  nom?: string | null
-  prenom?: string | null
-  poste?: string | null
-  fonction_principale?: string | null
-  nom_etablissement?: string | null
-  siren?: string | null
-  siren_info?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  created_at?: Date | string
-  updated_at?: Date | string | null
-  canal_acquisition?: string | null
-  discardedInformation?: Prisma.UserCreatediscardedInformationInput | string[]
-  accept_communication_produit?: boolean
-  accept_communication_suivi_projet?: boolean
-  statut?: $Enums.StatutUser | null
-  statut_updated_at?: Date | string | null
-  last_browsing_date?: Date | string | null
-  is_agent_public?: boolean
-  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
-  collectivites_created?: Prisma.collectiviteUncheckedCreateNestedManyWithoutCreatorInput
-  projets_created?: Prisma.projetUncheckedCreateNestedManyWithoutCreatorInput
-  estimations_created?: Prisma.estimationUncheckedCreateNestedManyWithoutCreatorInput
-  estimations_deleted?: Prisma.estimationUncheckedCreateNestedManyWithoutDeleterInput
-  projets_deleted?: Prisma.projetUncheckedCreateNestedManyWithoutDeleterInput
-  collectivites?: Prisma.user_collectiviteUncheckedCreateNestedManyWithoutUserInput
-  projets?: Prisma.user_projetUncheckedCreateNestedManyWithoutUserInput
-  user_projet_deleted?: Prisma.user_projetUncheckedCreateNestedManyWithoutDeleterInput
-  Analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutCreated_byInput
-  sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedCreateNestedManyWithoutCreatorInput
-  emails?: Prisma.emailUncheckedCreateNestedManyWithoutUserInput
-  fiches?: Prisma.projet_ficheUncheckedCreateNestedManyWithoutCreated_byInput
-  diagnostic_simulation?: Prisma.diagnostic_simulationUncheckedCreateNestedManyWithoutUserInput
-  projetAides?: Prisma.projet_aidesUncheckedCreateNestedManyWithoutCreated_byInput
-}
-
-export type UserCreateOrConnectWithoutConversationsInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutConversationsInput, Prisma.UserUncheckedCreateWithoutConversationsInput>
-}
-
-export type UserUpsertWithoutConversationsInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutConversationsInput, Prisma.UserUncheckedUpdateWithoutConversationsInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutConversationsInput, Prisma.UserUncheckedCreateWithoutConversationsInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutConversationsInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutConversationsInput, Prisma.UserUncheckedUpdateWithoutConversationsInput>
-}
-
-export type UserUpdateWithoutConversationsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  agentconnect_info?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  poste?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fonction_principale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  nom_etablissement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siren_info?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  canal_acquisition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discardedInformation?: Prisma.UserUpdatediscardedInformationInput | string[]
-  accept_communication_produit?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  accept_communication_suivi_projet?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  statut?: Prisma.NullableEnumStatutUserFieldUpdateOperationsInput | $Enums.StatutUser | null
-  statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  last_browsing_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  is_agent_public?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
-  collectivites_created?: Prisma.collectiviteUpdateManyWithoutCreatorNestedInput
-  projets_created?: Prisma.projetUpdateManyWithoutCreatorNestedInput
-  estimations_created?: Prisma.estimationUpdateManyWithoutCreatorNestedInput
-  estimations_deleted?: Prisma.estimationUpdateManyWithoutDeleterNestedInput
-  projets_deleted?: Prisma.projetUpdateManyWithoutDeleterNestedInput
-  collectivites?: Prisma.user_collectiviteUpdateManyWithoutUserNestedInput
-  projets?: Prisma.user_projetUpdateManyWithoutUserNestedInput
-  user_projet_deleted?: Prisma.user_projetUpdateManyWithoutDeleterNestedInput
-  Analytics?: Prisma.AnalyticsUpdateManyWithoutCreated_byNestedInput
-  sourcing_contacts_created?: Prisma.projet_sourcing_contactUpdateManyWithoutCreatorNestedInput
-  emails?: Prisma.emailUpdateManyWithoutUserNestedInput
-  fiches?: Prisma.projet_ficheUpdateManyWithoutCreated_byNestedInput
-  diagnostic_simulation?: Prisma.diagnostic_simulationUpdateManyWithoutUserNestedInput
-  projetAides?: Prisma.projet_aidesUpdateManyWithoutCreated_byNestedInput
-}
-
-export type UserUncheckedUpdateWithoutConversationsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  agentconnect_info?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  nom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  poste?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fonction_principale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  nom_etablissement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siren_info?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  canal_acquisition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discardedInformation?: Prisma.UserUpdatediscardedInformationInput | string[]
-  accept_communication_produit?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  accept_communication_suivi_projet?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  statut?: Prisma.NullableEnumStatutUserFieldUpdateOperationsInput | $Enums.StatutUser | null
-  statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  last_browsing_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  is_agent_public?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
-  collectivites_created?: Prisma.collectiviteUncheckedUpdateManyWithoutCreatorNestedInput
-  projets_created?: Prisma.projetUncheckedUpdateManyWithoutCreatorNestedInput
-  estimations_created?: Prisma.estimationUncheckedUpdateManyWithoutCreatorNestedInput
-  estimations_deleted?: Prisma.estimationUncheckedUpdateManyWithoutDeleterNestedInput
-  projets_deleted?: Prisma.projetUncheckedUpdateManyWithoutDeleterNestedInput
-  collectivites?: Prisma.user_collectiviteUncheckedUpdateManyWithoutUserNestedInput
-  projets?: Prisma.user_projetUncheckedUpdateManyWithoutUserNestedInput
-  user_projet_deleted?: Prisma.user_projetUncheckedUpdateManyWithoutDeleterNestedInput
-  Analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutCreated_byNestedInput
-  sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedUpdateManyWithoutCreatorNestedInput
-  emails?: Prisma.emailUncheckedUpdateManyWithoutUserNestedInput
-  fiches?: Prisma.projet_ficheUncheckedUpdateManyWithoutCreated_byNestedInput
-  diagnostic_simulation?: Prisma.diagnostic_simulationUncheckedUpdateManyWithoutUserNestedInput
-  projetAides?: Prisma.projet_aidesUncheckedUpdateManyWithoutCreated_byNestedInput
 }
 
 export type UserCreateWithoutDiagnostic_simulationInput = {
@@ -3559,7 +3308,6 @@ export type UserCreateWithoutDiagnostic_simulationInput = {
   collectivites?: Prisma.user_collectiviteCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailCreateNestedManyWithoutUserInput
@@ -3599,7 +3347,6 @@ export type UserUncheckedCreateWithoutDiagnostic_simulationInput = {
   collectivites?: Prisma.user_collectiviteUncheckedCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetUncheckedCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetUncheckedCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationUncheckedCreateNestedManyWithoutUserInput
   Analytics?: Prisma.AnalyticsUncheckedCreateNestedManyWithoutCreated_byInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailUncheckedCreateNestedManyWithoutUserInput
@@ -3655,7 +3402,6 @@ export type UserUpdateWithoutDiagnostic_simulationInput = {
   collectivites?: Prisma.user_collectiviteUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUpdateManyWithoutUserNestedInput
@@ -3695,7 +3441,6 @@ export type UserUncheckedUpdateWithoutDiagnostic_simulationInput = {
   collectivites?: Prisma.user_collectiviteUncheckedUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUncheckedUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUncheckedUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUncheckedUpdateManyWithoutUserNestedInput
   Analytics?: Prisma.AnalyticsUncheckedUpdateManyWithoutCreated_byNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUncheckedUpdateManyWithoutUserNestedInput
@@ -3735,7 +3480,6 @@ export type UserCreateWithoutAnalyticsInput = {
   collectivites?: Prisma.user_collectiviteCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationCreateNestedManyWithoutUserInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailCreateNestedManyWithoutUserInput
   fiches?: Prisma.projet_ficheCreateNestedManyWithoutCreated_byInput
@@ -3775,7 +3519,6 @@ export type UserUncheckedCreateWithoutAnalyticsInput = {
   collectivites?: Prisma.user_collectiviteUncheckedCreateNestedManyWithoutUserInput
   projets?: Prisma.user_projetUncheckedCreateNestedManyWithoutUserInput
   user_projet_deleted?: Prisma.user_projetUncheckedCreateNestedManyWithoutDeleterInput
-  conversations?: Prisma.conversationUncheckedCreateNestedManyWithoutUserInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedCreateNestedManyWithoutCreatorInput
   emails?: Prisma.emailUncheckedCreateNestedManyWithoutUserInput
   fiches?: Prisma.projet_ficheUncheckedCreateNestedManyWithoutCreated_byInput
@@ -3831,7 +3574,6 @@ export type UserUpdateWithoutAnalyticsInput = {
   collectivites?: Prisma.user_collectiviteUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUpdateManyWithoutUserNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUpdateManyWithoutUserNestedInput
   fiches?: Prisma.projet_ficheUpdateManyWithoutCreated_byNestedInput
@@ -3871,7 +3613,6 @@ export type UserUncheckedUpdateWithoutAnalyticsInput = {
   collectivites?: Prisma.user_collectiviteUncheckedUpdateManyWithoutUserNestedInput
   projets?: Prisma.user_projetUncheckedUpdateManyWithoutUserNestedInput
   user_projet_deleted?: Prisma.user_projetUncheckedUpdateManyWithoutDeleterNestedInput
-  conversations?: Prisma.conversationUncheckedUpdateManyWithoutUserNestedInput
   sourcing_contacts_created?: Prisma.projet_sourcing_contactUncheckedUpdateManyWithoutCreatorNestedInput
   emails?: Prisma.emailUncheckedUpdateManyWithoutUserNestedInput
   fiches?: Prisma.projet_ficheUncheckedUpdateManyWithoutCreated_byNestedInput
@@ -3894,7 +3635,6 @@ export type UserCountOutputType = {
   collectivites: number
   projets: number
   user_projet_deleted: number
-  conversations: number
   Analytics: number
   sourcing_contacts_created: number
   emails: number
@@ -3913,7 +3653,6 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   collectivites?: boolean | UserCountOutputTypeCountCollectivitesArgs
   projets?: boolean | UserCountOutputTypeCountProjetsArgs
   user_projet_deleted?: boolean | UserCountOutputTypeCountUser_projet_deletedArgs
-  conversations?: boolean | UserCountOutputTypeCountConversationsArgs
   Analytics?: boolean | UserCountOutputTypeCountAnalyticsArgs
   sourcing_contacts_created?: boolean | UserCountOutputTypeCountSourcing_contacts_createdArgs
   emails?: boolean | UserCountOutputTypeCountEmailsArgs
@@ -3998,13 +3737,6 @@ export type UserCountOutputTypeCountUser_projet_deletedArgs<ExtArgs extends runt
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountConversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.conversationWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
 export type UserCountOutputTypeCountAnalyticsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AnalyticsWhereInput
 }
@@ -4077,7 +3809,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   collectivites?: boolean | Prisma.User$collectivitesArgs<ExtArgs>
   projets?: boolean | Prisma.User$projetsArgs<ExtArgs>
   user_projet_deleted?: boolean | Prisma.User$user_projet_deletedArgs<ExtArgs>
-  conversations?: boolean | Prisma.User$conversationsArgs<ExtArgs>
   Analytics?: boolean | Prisma.User$AnalyticsArgs<ExtArgs>
   sourcing_contacts_created?: boolean | Prisma.User$sourcing_contacts_createdArgs<ExtArgs>
   emails?: boolean | Prisma.User$emailsArgs<ExtArgs>
@@ -4173,7 +3904,6 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   collectivites?: boolean | Prisma.User$collectivitesArgs<ExtArgs>
   projets?: boolean | Prisma.User$projetsArgs<ExtArgs>
   user_projet_deleted?: boolean | Prisma.User$user_projet_deletedArgs<ExtArgs>
-  conversations?: boolean | Prisma.User$conversationsArgs<ExtArgs>
   Analytics?: boolean | Prisma.User$AnalyticsArgs<ExtArgs>
   sourcing_contacts_created?: boolean | Prisma.User$sourcing_contacts_createdArgs<ExtArgs>
   emails?: boolean | Prisma.User$emailsArgs<ExtArgs>
@@ -4197,7 +3927,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     collectivites: Prisma.$user_collectivitePayload<ExtArgs>[]
     projets: Prisma.$user_projetPayload<ExtArgs>[]
     user_projet_deleted: Prisma.$user_projetPayload<ExtArgs>[]
-    conversations: Prisma.$conversationPayload<ExtArgs>[]
     Analytics: Prisma.$AnalyticsPayload<ExtArgs>[]
     sourcing_contacts_created: Prisma.$projet_sourcing_contactPayload<ExtArgs>[]
     emails: Prisma.$emailPayload<ExtArgs>[]
@@ -4631,7 +4360,6 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   collectivites<T extends Prisma.User$collectivitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$collectivitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$user_collectivitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   projets<T extends Prisma.User$projetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$projetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$user_projetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   user_projet_deleted<T extends Prisma.User$user_projet_deletedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$user_projet_deletedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$user_projetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  conversations<T extends Prisma.User$conversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$conversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$conversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   Analytics<T extends Prisma.User$AnalyticsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$AnalyticsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnalyticsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sourcing_contacts_created<T extends Prisma.User$sourcing_contacts_createdArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sourcing_contacts_createdArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$projet_sourcing_contactPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   emails<T extends Prisma.User$emailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$emailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$emailPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5295,30 +5023,6 @@ export type User$user_projet_deletedArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.User_projetScalarFieldEnum | Prisma.User_projetScalarFieldEnum[]
-}
-
-/**
- * User.conversations
- */
-export type User$conversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the conversation
-   */
-  select?: Prisma.conversationSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the conversation
-   */
-  omit?: Prisma.conversationOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.conversationInclude<ExtArgs> | null
-  where?: Prisma.conversationWhereInput
-  orderBy?: Prisma.conversationOrderByWithRelationInput | Prisma.conversationOrderByWithRelationInput[]
-  cursor?: Prisma.conversationWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ConversationScalarFieldEnum | Prisma.ConversationScalarFieldEnum[]
 }
 
 /**
