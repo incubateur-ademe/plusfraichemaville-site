@@ -2,6 +2,7 @@
 
 import clsx from "clsx";
 import { useState } from "react";
+import { Hidden } from "./hidden";
 
 interface CopyFieldProps {
   label: string;
@@ -30,31 +31,37 @@ export const CopyField = ({ label, value, className, onClick, noIcon }: CopyFiel
   };
 
   return (
-    <div className={clsx("mb-2 flex", !noIcon && "gap-2")}>
-      <span className="flex items-center justify-between">
-        <i
-          className={clsx(
-            !noIcon && "ri-file-copy-line relative h-4 w-4 cursor-pointer text-pfmv-navy before:!h-5 before:!w-5",
-            !noIcon && "before:!mb-3",
-            "relative",
-          )}
+    <div className="mb-2 flex">
+      {value && (
+        <button
+          type="button"
+          className={clsx("hover-transparent relative flex text-left", !noIcon && "gap-2")}
           onClick={handleClick}
           title="Cliquer pour copier"
         >
+          {!noIcon && (
+            <i
+              className="ri-file-copy-line relative h-4 w-4 text-pfmv-navy before:!mb-3 before:!h-5 before:!w-5"
+              aria-hidden="true"
+            />
+          )}
           <span
             className={clsx(
-              "absolute -left-0 -top-7 w-36 rounded-md bg-white",
-              "py-1 text-center text-xs not-italic shadow-pfmv-card-shadow",
+              "absolute -top-7 left-0 w-36 rounded-md bg-white",
+              "py-1 text-center text-xs text-dsfr-text-default-grey shadow-pfmv-card-shadow",
               "pointer-events-none transition-opacity duration-200",
               copySuccess ? "opacity-100" : "opacity-0",
             )}
+            aria-hidden="true"
           >
             {label} copié
           </span>
-        </i>
-      </span>
-      <span className={clsx("block cursor-pointer pt-[2px]", className)} onClick={handleClick}>
-        {value}
+          <Hidden accessible>{`Copier ${label} : `}</Hidden>
+          <span className={clsx("block pt-[2px]", className)}>{value}</span>
+        </button>
+      )}
+      <span role="status" className="fr-sr-only">
+        {copySuccess && `${label} copié`}
       </span>
     </div>
   );

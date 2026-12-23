@@ -25,6 +25,9 @@ export const AideEditFilter = ({
     <div className="flex gap-5">
       <button
         className="flex cursor-pointer gap-2 hover:!bg-white"
+        type="button"
+        role="checkbox"
+        aria-checked={filters.showAidesFinancieres}
         onClick={() => toggleFilter("showAidesFinancieres")}
       >
         <div className="skrink-0 flex size-6 rounded-[4px] border-[1px] border-pfmv-navy text-pfmv-navy">
@@ -35,7 +38,13 @@ export const AideEditFilter = ({
           {!isLoading && `(${aideFinanciereCount})`}
         </span>
       </button>
-      <button className="flex cursor-pointer gap-2 hover:!bg-white" onClick={() => toggleFilter("showAidesIngenierie")}>
+      <button
+        className="flex cursor-pointer gap-2 hover:!bg-white"
+        type="button"
+        role="checkbox"
+        aria-checked={filters.showAidesIngenierie}
+        onClick={() => toggleFilter("showAidesIngenierie")}
+      >
         <div className="skrink-0 flex size-6 rounded-[4px] border-[1px] border-pfmv-navy text-pfmv-navy">
           {filters.showAidesIngenierie && <i className="ri-check-line mr-2" aria-hidden="true" />}
         </div>
@@ -44,7 +53,13 @@ export const AideEditFilter = ({
           {!isLoading && `(${aideTechniqueCount})`}
         </div>
       </button>
-      <button className="flex cursor-pointer gap-2 hover:!bg-white" onClick={() => toggleFilter("selectedAides")}>
+      <button
+        className="flex cursor-pointer gap-2 hover:!bg-white"
+        type="button"
+        role="checkbox"
+        aria-checked={filters.selectedAides}
+        onClick={() => toggleFilter("selectedAides")}
+      >
         <div className="skrink-0 flex size-6 rounded-[4px] border-[1px] border-pfmv-navy text-pfmv-navy">
           {filters.selectedAides && <i className="ri-check-line mr-2" aria-hidden="true" />}
         </div>

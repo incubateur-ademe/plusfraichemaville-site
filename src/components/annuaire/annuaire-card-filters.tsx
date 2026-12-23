@@ -19,6 +19,9 @@ export const AnnuaireCardFilters = ({
     <div className={clsx("grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4", className)}>
       {contactTypeFilters.map((filter) => (
         <button
+          type="button"
+          role="checkbox"
+          aria-checked={filter.selected}
           className="flex cursor-pointer gap-2 hover:!bg-white"
           onClick={() => setFilter(filter.filterKey, !filter.selected)}
           key={filter.filterKey}
