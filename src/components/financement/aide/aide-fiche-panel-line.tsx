@@ -15,7 +15,10 @@ export const AideFichePanelLine = ({ line, pictoClassname, classname, showMore }
   const description = processDescription(line.description);
   return (
     <div className={clsx("flex items-start gap-[10px]", classname)}>
-      <i className={clsx(`${line.picto} block shrink-0`, "before:!pt-[20px] before:!align-[-1px]", pictoClassname)} />
+      <i
+        className={clsx(`${line.picto} block shrink-0`, "before:!pt-[20px] before:!align-[-1px]", pictoClassname)}
+        aria-hidden="true"
+      />
       <div>
         <span className=" font-bold">{line.title}</span>
         {description ? (

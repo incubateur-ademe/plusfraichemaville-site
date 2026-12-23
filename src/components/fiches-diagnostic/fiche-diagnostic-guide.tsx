@@ -31,20 +31,12 @@ export const FicheDiagnosticGuide = async () => {
         bgColor="!bg-dsfr-background-alt-blue-france"
         btnTextColor="!text-pfmv-navy"
         btnTextPadding="!pt-6 !pb-10 !py-5"
-        picto={
-          <Image
-            src="/images/fiches-diagnostic/guide-icone.svg"
-            alt="Information"
-            width={36}
-            height={58}
-            className="mr-5"
-          />
-        }
+        picto={<Image src="/images/fiches-diagnostic/guide-icone.svg" alt="" width={36} height={58} className="mr-5" />}
       >
         <div className="px-8 ">
           <Image
             src="/images/fiches-diagnostic/guide-ville.svg"
-            alt="Représentation d'un îlot de chaleur urbain"
+            alt=""
             width={970}
             height={322}
             className="absolute mt-[3%] hidden w-[80%] lg:block"
@@ -52,7 +44,7 @@ export const FicheDiagnosticGuide = async () => {
 
           <Image
             src="/images/fiches-diagnostic/guide-personne.svg"
-            alt="Représentation d'un îlot de chaleur urbain"
+            alt=""
             width={450}
             height={500}
             className="absolute ml-[34%] mt-[32%] hidden lg:block"

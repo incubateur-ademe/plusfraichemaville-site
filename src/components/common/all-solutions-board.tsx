@@ -31,7 +31,7 @@ export const HomeSolutionExplanationCard = ({ typeSolution }: { typeSolution: Ty
           width={450}
           height={300}
           src={typeSolution.cardImage}
-          alt={typeSolution.label}
+          alt=""
           className={"h-full w-full rounded-t-2xl object-cover"}
         />
       </div>

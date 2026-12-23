@@ -69,7 +69,7 @@ export default function BannerProjet({ className }: { className?: string }) {
                           isBannerExpanded ? "flex md:flex-none" : "collapse",
                         )}
                       >
-                        <i className="ri-edit-box-line fr-icon--sm mr-1" />
+                        <i className="ri-edit-box-line fr-icon--sm mr-1" aria-hidden="true" />
                         Éditer le projet
                       </LinkWithoutPrefetch>
                     )}

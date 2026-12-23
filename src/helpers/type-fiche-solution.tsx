@@ -30,8 +30,10 @@ export const TYPE_SOLUTION_VERTE: TypeFicheSolution = {
     "Une solution verte est une solution de végétalisation qui fonctionne grâce " +
     "à l’action conjointe de l’évapotranspiration et de l’ombrage.",
   cardImage: "/images/homepage/solution-verte.jpg",
-  icon: (extraClasses?) => <i className={`fr-icon-leaf-fill ${extraClasses}`} />,
-  coloredIcon: (extraClasses?) => <i className={`fr-icon-leaf-fill typeSolutionGreenIcon ${extraClasses}`} />,
+  icon: (extraClasses?) => <i className={`fr-icon-leaf-fill ${extraClasses}`} aria-hidden="true" />,
+  coloredIcon: (extraClasses?) => (
+    <i className={`fr-icon-leaf-fill typeSolutionGreenIcon ${extraClasses}`} aria-hidden="true" />
+  ),
   exampleCards: [
     { title: "Planter un  arbre", slug: "planter-un-arbre" },
     { title: "Toiture végétalisée", slug: "toiture-vegetalisee" },
@@ -60,8 +62,10 @@ export const TYPE_SOLUTION_BLEUE: TypeFicheSolution = {
     "Une solution bleue est liée à la présence et à la gestion de l'eau " +
     "en ville qui amplifie l'effet de rafraîchissement des espaces végétalisés.",
   cardImage: "/images/homepage/solution-bleue.jpg",
-  icon: (extraClasses?) => <i className={`ri-drop-fill ${extraClasses}`} />,
-  coloredIcon: (extraClasses?) => <i className={`ri-drop-fill typeSolutionBlueIcon ${extraClasses}`} />,
+  icon: (extraClasses?) => <i className={`ri-drop-fill ${extraClasses}`} aria-hidden="true" />,
+  coloredIcon: (extraClasses?) => (
+    <i className={`ri-drop-fill typeSolutionBlueIcon ${extraClasses}`} aria-hidden="true" />
+  ),
   exampleCards: [
     { title: "Désimperméabilisation", slug: "desimpermabilisation" },
     { title: "Fontaines et réseaux de fontainerie", slug: "fontaines-reseau-fontainerie" },
@@ -89,8 +93,10 @@ export const TYPE_SOLUTION_GRISE: TypeFicheSolution = {
     "Une solution grise agit sur lesmatériaux utilisés dans " +
     "la construction de la voirie, des bâtiments et sur les morphologies urbaines.",
   cardImage: "/images/homepage/solution-grise.jpg",
-  icon: (extraClasses?) => <i className={`ri-home-fill ${extraClasses}`} />,
-  coloredIcon: (extraClasses?) => <i className={`ri-home-fill typeSolutionGrayIcon ${extraClasses}`} />,
+  icon: (extraClasses?) => <i className={`ri-home-fill ${extraClasses}`} aria-hidden="true" />,
+  coloredIcon: (extraClasses?) => (
+    <i className={`ri-home-fill typeSolutionGrayIcon ${extraClasses}`} aria-hidden="true" />
+  ),
   exampleCards: [
     { title: "Revêtement à albédo élevé", slug: "revetement-albedo-eleve" },
     { title: "Revêtement drainant / perméable", slug: "revetement-drainant" },
@@ -118,8 +124,10 @@ export const TYPE_SOLUTION_DOUCE: TypeFicheSolution = {
     "Une solution douce désigne l’accompagnement des changements de comportement, " +
     "d’usages et de pratiques face aux fortes chaleurs.",
   cardImage: "/images/homepage/solution-douce.jpg",
-  icon: (extraClasses?) => <i className={`ri-user-voice-fill ${extraClasses}`} />,
-  coloredIcon: (extraClasses?) => <i className={`ri-user-voice-fill typeSolutionSoftIcon ${extraClasses}`} />,
+  icon: (extraClasses?) => <i className={`ri-user-voice-fill ${extraClasses}`} aria-hidden="true" />,
+  coloredIcon: (extraClasses?) => (
+    <i className={`ri-user-voice-fill typeSolutionSoftIcon ${extraClasses}`} aria-hidden="true" />
+  ),
   exampleCards: [
     { title: "Comportements individuels face à la chaleur", slug: "comportements-individuels" },
     { title: "Comportements collectifs face à la chaleur", slug: "comportements-collectifs" },

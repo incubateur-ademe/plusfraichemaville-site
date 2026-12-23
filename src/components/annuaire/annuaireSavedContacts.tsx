@@ -120,7 +120,7 @@ export const AnnuaireSavedContacts = () => {
               "flex !flex-col items-center justify-center self-center",
             )}
           >
-            <i className="ri-add-circle-fill mb-2 text-sm text-white"></i>
+            <i className="ri-add-circle-fill mb-2 text-sm text-white" aria-hidden="true" />
             <span className="text-center text-white">Ajouter des contacts</span>
           </Button>
         )}

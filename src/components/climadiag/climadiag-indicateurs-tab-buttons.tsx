@@ -16,12 +16,7 @@ export const ClimadiagIndicateursTabButtons = ({ children }: PropsWithChildren) 
         target="_blank"
         href="https://climadiag-commune.meteofrance.com/"
       >
-        <Image
-          src="/images/climadiag/climadiag-meteo-france.png"
-          width={136}
-          height={48}
-          alt="Météo France Climadiag"
-        />
+        <Image src="/images/climadiag/climadiag-meteo-france.png" width={136} height={48} alt="Climadiag Commune" />
         <Image src="/images/climadiag/meteo-france.svg" width={48} height={48} alt="Météo France" />
       </LinkWithoutPrefetch>
     </div>

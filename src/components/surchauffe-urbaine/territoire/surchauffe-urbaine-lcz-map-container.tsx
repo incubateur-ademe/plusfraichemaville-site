@@ -1,5 +1,6 @@
 "use client";
 
+import { Hidden } from "@/src/components/common/hidden";
 import dynamic from "next/dynamic";
 
 import { Climadiag } from "@/src/components/climadiag/types";
@@ -28,7 +29,8 @@ const LCZMapContainer = ({ climadiagInfo, className }: LCZMapContainerProps) => 
         <div>
           <Badge className="!mb-3 !bg-dsfr-background-open-blue-france !text-pfmv-navy">climat actuel</Badge>
           <div className="mb-2 mt-2 text-xl font-bold text-dsfr-text-label-blue-france">
-            <i className="ri-map-pin-line mr-1  " />
+            <i className="ri-map-pin-line mr-1  " aria-hidden="true" />
+            <Hidden accessible>Localisation : </Hidden>
             {climadiagInfo.nom} - {climadiagInfo.code_postal}
           </div>
           <h2 className="mb-2 text-[1.375rem] font-bold text-pfmv-navy">
@@ -48,7 +50,7 @@ const LCZMapContainer = ({ climadiagInfo, className }: LCZMapContainerProps) => 
               src="/images/logo-rf.svg"
               width={100}
               height={48}
-              alt="Cerema, Climat et territoires de demain"
+              alt="République Française"
               className="h-24 w-fit"
             />
           </div>

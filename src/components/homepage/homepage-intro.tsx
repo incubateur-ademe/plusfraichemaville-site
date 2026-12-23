@@ -30,7 +30,7 @@ export const HomepageIntro = () => {
         <Image
           loading="eager"
           src="/images/homepage/home-hero.jpg"
-          alt="balade dans un jardin urbain"
+          alt=""
           fill
           className="object-cover lg:ml-[25rem] lg:object-contain"
         />
