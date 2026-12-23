@@ -98,11 +98,6 @@ export type estimation_materiaux = Prisma.estimation_materiauxModel
  */
 export type estimation_fiche_solution = Prisma.estimation_fiche_solutionModel
 /**
- * Model conversation
- * 
- */
-export type conversation = Prisma.conversationModel
-/**
  * Model diagnostic_simulation
  * 
  */
@@ -118,12 +113,12 @@ export type Analytics = Prisma.AnalyticsModel
  */
 export type cron_jobs = Prisma.cron_jobsModel
 /**
- * Model epci
+ * Model referentiel_epci
  * 
  */
-export type epci = Prisma.epciModel
+export type referentiel_epci = Prisma.referentiel_epciModel
 /**
- * Model commune
+ * Model referentiel_commune
  * 
  */
-export type commune = Prisma.communeModel
+export type referentiel_commune = Prisma.referentiel_communeModel
