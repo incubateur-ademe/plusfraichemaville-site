@@ -1,6 +1,6 @@
 import { prismaClient } from "@/src/lib/prisma/prismaClient";
 import { AddressCommune } from "@/src/lib/adresseApi/types";
-import { commune, Prisma } from "@/src/generated/prisma/client";
+import { Prisma, referentiel_commune } from "@/src/generated/prisma/client";
 import { generateRandomId } from "@/src/helpers/common";
 
 export const getOrCreateCollectivite = async (data: AddressCommune, creatorUserId: string) => {
@@ -33,7 +33,7 @@ export const createCollectiviteByName = async (collectiviteName: string, creator
   });
 };
 
-export const createCollectiviteFromCommune = async (commune: commune, creatorUserId: string) => {
+export const createCollectiviteFromCommune = async (commune: referentiel_commune, creatorUserId: string) => {
   return prismaClient.collectivite.create({
     data: {
       id: generateRandomId(),

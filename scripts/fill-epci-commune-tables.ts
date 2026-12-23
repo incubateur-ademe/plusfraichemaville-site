@@ -215,8 +215,8 @@ async function main() {
   validateData(epciRows, communeRows);
 
   // Check if tables already contain data
-  const existingEpciCount = await prismaClient.epci.count();
-  const existingCommuneCount = await prismaClient.commune.count();
+  const existingEpciCount = await prismaClient.referentiel_epci.count();
+  const existingCommuneCount = await prismaClient.referentiel_commune.count();
 
   if (existingEpciCount > 0 || existingCommuneCount > 0) {
     console.log(`⚠️  Tables already contain data:`);
@@ -224,8 +224,8 @@ async function main() {
     console.log(`   - Communes: ${existingCommuneCount}`);
     console.log("\n🗑️  Deleting existing data...");
 
-    await prismaClient.commune.deleteMany({});
-    await prismaClient.epci.deleteMany({});
+    await prismaClient.referentiel_commune.deleteMany({});
+    await prismaClient.referentiel_epci.deleteMany({});
 
     console.log("✓ Existing data deleted\n");
   }
@@ -239,14 +239,14 @@ async function main() {
       console.log("\n📥 Inserting EPCIs...");
       for (let i = 0; i < epciRows.length; i += 500) {
         const batch = epciRows.slice(i, i + 500);
-        await tx.epci.createMany({ data: batch });
+        await tx.referentiel_epci.createMany({ data: batch });
         const inserted = Math.min(i + 500, epciRows.length);
         console.log(`   ${inserted}/${epciRows.length} EPCIs inserted`);
       }
 
       // Build EPCI SIREN to ID mapping
       console.log("\n🔗 Building EPCI SIREN to ID mapping...");
-      const allEpcis = await tx.epci.findMany({
+      const allEpcis = await tx.referentiel_epci.findMany({
         select: { id: true, siren: true },
       });
 
@@ -276,7 +276,7 @@ async function main() {
       console.log("\n📥 Inserting communes...");
       for (let i = 0; i < communeRowsWithEpciId.length; i += 1000) {
         const batch = communeRowsWithEpciId.slice(i, i + 1000);
-        await tx.commune.createMany({ data: batch });
+        await tx.referentiel_commune.createMany({ data: batch });
         const inserted = Math.min(i + 1000, communeRowsWithEpciId.length);
         console.log(`   ${inserted}/${communeRowsWithEpciId.length} communes inserted`);
       }
@@ -287,8 +287,8 @@ async function main() {
   console.log("\n✅ Data insertion completed successfully!");
 
   // Final verification
-  const finalEpciCount = await prismaClient.epci.count();
-  const finalCommuneCount = await prismaClient.commune.count();
+  const finalEpciCount = await prismaClient.referentiel_epci.count();
+  const finalCommuneCount = await prismaClient.referentiel_commune.count();
 
   console.log("\n📊 Final counts:");
   console.log(`   - EPCIs: ${finalEpciCount}`);
