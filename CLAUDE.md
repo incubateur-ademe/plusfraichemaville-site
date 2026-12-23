@@ -41,6 +41,10 @@ pnpm run lint                # ESLint
 pnpm run prettier            # Check formatting
 pnpm run fixPrettier         # Fix formatting
 
+# Tests
+pnpm run test                # Run all tests once (Vitest)
+pnpm run test:watch          # Run tests in watch mode
+
 # Build
 pnpm run build               # Production build
 pnpm run start               # Start production server
@@ -233,6 +237,14 @@ Create one component per file.
 - **Server Actions** are the primary data mutation pattern (not API routes)
 - **Proxy** (`src/proxy.ts`, formerly middleware) handles both authentication and CSP headers
 - Always run icon updates before build: `react-dsfr optimize-css`
+
+## Automated Tests
+
+- Tests use Vitest and live in a `tests/` subfolder next to the code they cover: `src/helpers/permission-manager.ts` / `src/helpers/tests/permission-manager.test.ts`. They run in CI and need no database, network or env variables.
+- Every bug fix comes with a test that reproduces the bug.
+- Every new Server Action that requires a session has at least an "unauthenticated" and an "unauthorized" test. Mock `auth` and the query functions, but keep the real `PermissionManager`.
+- Project permissions go through `PermissionManager`, which only grants rights to members whose `invitation_status` is `ACCEPTED`. `getUserProjet` alone is not a permission check.
+- Test business rules (permissions, calculations, mappings, validation) rather than display.
 
 ## Testing Locally
 

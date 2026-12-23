@@ -1,4 +1,4 @@
-import { RoleProjet } from "@/src/generated/prisma/browser";
+import { InvitationStatus, RoleProjet } from "@/src/generated/prisma/browser";
 import { getOtherAdmins, getUserProjet } from "@/src/lib/prisma/prisma-user-projet-queries";
 import { Session } from "next-auth";
 
@@ -13,7 +13,9 @@ export class PermissionManager {
     if (!this.authenticatedUserId) {
       return null;
     }
-    return (await getUserProjet(this.authenticatedUserId, projectId))?.role ?? null;
+    const userProjet = await getUserProjet(this.authenticatedUserId, projectId);
+    // Une invitation ou une demande d'accès en attente ne donne aucun droit sur le projet.
+    return userProjet?.invitation_status === InvitationStatus.ACCEPTED ? userProjet.role : null;
   }
 
   async checkOtherAdminsExist(projectId: number, targetUserId: string) {
