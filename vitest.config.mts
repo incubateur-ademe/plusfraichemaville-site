@@ -7,6 +7,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    setupFiles: ["src/tests/setup.ts"],
     include: ["src/**/tests/**/*.test.{ts,tsx}"],
     // Remet les implémentations des mocks à zéro avant chaque test, pour que les tests restent indépendants.
     mockReset: true,
