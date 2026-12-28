@@ -26,9 +26,7 @@ describe("POST /api/revalidate-cache", () => {
     expect(revalidateTag).not.toHaveBeenCalled();
   });
 
-  // BUG CONNU : sans variable d'environnement, « Bearer undefined » est accepté.
-  // Remplacer `it.fails` par `it` après correction.
-  it.fails("refuse tout le monde si le token n'est pas configuré", async () => {
+  it("refuse tout le monde si le token n'est pas configuré", async () => {
     vi.stubEnv("CACHE_REVALIDATION_TOKEN", undefined);
     mockAuthorization("Bearer undefined");
     expect((await revalidate("?tag=strapi")).status).toBe(401);

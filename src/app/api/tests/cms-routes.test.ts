@@ -48,13 +48,12 @@ describe("fiches solutions", () => {
     expect(query).toHaveBeenCalledWith(["a"]);
   });
 
-  it("renvoie une liste vide sans identifiant (complète)", async () => {
-    expect(await (await getFichesSolutionsComplete(makeRequest())).json()).toEqual([]);
-  });
-
-  // BUG CONNU : la route renvoie la chaîne "[]". Remplacer `it.fails` par `it` après correction.
-  it.fails("renvoie une liste vide sans identifiant (carte)", async () => {
-    expect(await (await getFichesSolutions(makeRequest())).json()).toEqual([]);
+  it.each([
+    { label: "carte", get: getFichesSolutions },
+    { label: "complète", get: getFichesSolutionsComplete },
+  ])("renvoie une liste vide sans identifiant ($label)", async ({ get }) => {
+    expect(await (await get(makeRequest())).json()).toEqual([]);
+    expect(await (await get(makeRequest({ ficheSolutionIds: "[]" }))).json()).toEqual([]);
   });
 });
 

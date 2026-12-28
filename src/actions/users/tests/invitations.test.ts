@@ -93,10 +93,13 @@ describe("inviteMemberAction", () => {
     expect(inviteMember).not.toHaveBeenCalled();
   });
 
-  // BUG CONNU : le rôle n'est validé que dans le formulaire. Remplacer `it.fails` par `it` après correction.
-  it.fails("n'accepte pas d'inviter un administrateur", async () => {
-    await inviteMemberAction(PROJET_ID, EMAIL, ADMIN);
+  it.each([
+    { label: "un administrateur", email: EMAIL, role: ADMIN },
+    { label: "un email invalide", email: "invalide", role: LECTEUR },
+  ])("n'accepte pas d'inviter $label", async ({ email, role }) => {
+    expect(await inviteMemberAction(PROJET_ID, email, role)).toMatchObject({ type: "error", message: "PARSING_ERROR" });
     expect(inviteMember).not.toHaveBeenCalled();
+    expect(EmailService.prototype.sendInvitationEmail).not.toHaveBeenCalled();
   });
 });
 

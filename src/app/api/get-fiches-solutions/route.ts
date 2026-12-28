@@ -11,5 +11,5 @@ export async function GET(request: NextRequest) {
       return NextResponse.json(await getFicheSolutionByIds(listFicheSolutionIds));
     }
   }
-  return NextResponse.json("[]");
+  return NextResponse.json([]);
 }

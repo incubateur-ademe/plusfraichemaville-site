@@ -10,6 +10,7 @@ import {
   OTHER_USER_ID,
   PROJET_ID,
 } from "@/src/tests/auth-helpers";
+import { customCaptureException } from "@/src/lib/sentry/sentryCustomMessage";
 import type { ResponseAction } from "@/src/actions/actions-types";
 
 import { comebackLaterDiagnosticSimulationAction } from "../diagnostic-simulation/comeback-later-diagnostic-simulation-action";
@@ -357,7 +358,6 @@ const ROLES_BY_RIGHTS = [LECTEUR, EDITEUR, ADMIN];
 
 describe("autorisations des server actions", () => {
   beforeEach(() => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
     mockSession();
     mockMemberships({
       [CURRENT_USER_ID]: {
@@ -402,7 +402,7 @@ describe("autorisations des server actions", () => {
   });
 
   it.each(allCases.filter(({ throws }) => !throws))(
-    "$file renvoie une erreur technique si la requête échoue",
+    "$file renvoie une erreur technique et prévient Sentry si la requête échoue",
     async ({ run, guarded, ...action }) => {
       if ("minimumRole" in action) {
         mockCurrentUserRole(action.minimumRole);
@@ -411,6 +411,7 @@ describe("autorisations des server actions", () => {
       }
       (guarded as Mock).mockRejectedValue(new Error("Erreur simulée"));
       expect(await run(CURRENT_USER_ID)).toMatchObject({ type: "error", message: "TECHNICAL_ERROR" });
+      expect(customCaptureException).toHaveBeenCalledOnce();
     },
   );
 

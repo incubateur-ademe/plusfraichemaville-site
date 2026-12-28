@@ -1,4 +1,4 @@
-import { captureError } from "@/src/lib/sentry/sentryCustomMessage";
+import { captureError, customCaptureException } from "@/src/lib/sentry/sentryCustomMessage";
 import { NextResponse } from "next/server";
 import { SCALEWAY_CDN_URL, SCALEWAY_S3_URL } from "@/src/lib/strapi/strapiClient";
 
@@ -48,7 +48,7 @@ export async function GET(request: Request) {
       },
     });
   } catch (error) {
-    console.error("Erreur lors du téléchargement du PDF:", error);
+    customCaptureException("Erreur lors du téléchargement du PDF", error);
     return new NextResponse("Erreur lors du téléchargement", { status: 500 });
   }
 }

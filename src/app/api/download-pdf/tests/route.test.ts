@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { GET } from "../route";
+import { customCaptureException } from "@/src/lib/sentry/sentryCustomMessage";
 
 const PDF_URL = "https://cdn.plusfraichemaville.fr/dossier/guide.pdf";
 
@@ -8,7 +9,6 @@ const download = (url?: string) =>
 
 describe("GET /api/download-pdf", () => {
   beforeEach(() => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
     vi.mocked(fetch).mockResolvedValue(new Response("contenu"));
   });
 
@@ -38,8 +38,9 @@ describe("GET /api/download-pdf", () => {
     expect((await download(PDF_URL)).status).toBe(400);
   });
 
-  it("signale une erreur réseau", async () => {
+  it("signale une erreur réseau et l'envoie à Sentry", async () => {
     vi.mocked(fetch).mockRejectedValue(new Error("Erreur simulée"));
     expect((await download(PDF_URL)).status).toBe(500);
+    expect(customCaptureException).toHaveBeenCalledOnce();
   });
 });
