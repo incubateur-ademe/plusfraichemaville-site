@@ -46,7 +46,7 @@ export async function GET(request: NextRequest) {
   const userIdParam = request.nextUrl.searchParams.get("userId");
   const updateUnselectedFsParam = request.nextUrl.searchParams.get("updateUnselectedFs");
 
-  if (userIdParam && updateUnselectedFsParam === "true") {
+  if (userIdParam === session.user.id && updateUnselectedFsParam === "true") {
     try {
       await updateUserProjetAidesFsUnselected(userIdParam, projet.id, unselectedIds);
     } catch (error) {

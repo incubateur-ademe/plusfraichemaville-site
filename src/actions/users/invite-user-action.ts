@@ -9,7 +9,8 @@ import { EmailService } from "@/src/services/brevo";
 import { getProjetById, getProjetWithRelationsById } from "@/src/lib/prisma/prismaProjetQueries";
 import { getUserProjetByEmailAndProjet, inviteMember } from "@/src/lib/prisma/prisma-user-projet-queries";
 import { ProjetWithRelations } from "@/src/lib/prisma/prismaCustomTypes";
-import { customCaptureException } from "@/src/lib/sentry/sentryCustomMessage";
+import { captureError, customCaptureException } from "@/src/lib/sentry/sentryCustomMessage";
+import { PartageUserInvitationSchema } from "@/src/forms/partage/partage-user-invitation";
 import { createAnalytic } from "@/src/lib/prisma/prisma-analytics-queries";
 import { UPDATE_PROJET_CONTEXT_ACTIONS } from "@/src/components/analytics/helpers";
 
@@ -30,6 +31,12 @@ export const inviteMemberAction = async (
 
     if (!canShareProject || !projet || !currentUser) {
       return { type: "error", message: "UNAUTHORIZED", updatedProjet: null };
+    }
+
+    const parseParamResult = PartageUserInvitationSchema.safeParse({ email, role });
+    if (!parseParamResult.success) {
+      captureError("inviteMemberAction format errors", parseParamResult.error.flatten());
+      return { type: "error", message: "PARSING_ERROR", updatedProjet: null };
     }
 
     const existingUser = await getUserByEmail(email);

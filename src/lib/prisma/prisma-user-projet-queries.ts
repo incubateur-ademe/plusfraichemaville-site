@@ -77,6 +77,7 @@ export const getOtherAdmins = async (currentUserId: string, projectId: number): 
       projet_id: projectId,
       role: RoleProjet.ADMIN,
       user_id: { not: currentUserId },
+      invitation_status: InvitationStatus.ACCEPTED,
       deleted_at: null,
     },
   });
@@ -299,6 +300,8 @@ export const renewOrCreateProjectJoinRequest = async (
       invitation_status: InvitationStatus.REQUESTED,
     },
     update: {
+      // Un ancien membre ne doit pas retrouver son ancien rôle en refaisant une demande.
+      role: RoleProjet.LECTEUR,
       invitation_status: InvitationStatus.REQUESTED,
       deleted_at: null,
       deleted_by: null,

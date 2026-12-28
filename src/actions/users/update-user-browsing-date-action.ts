@@ -4,6 +4,7 @@ import { auth } from "@/src/lib/next-auth/auth";
 import { updateUserBrowsingDate } from "@/src/lib/prisma/prismaUserQueries";
 import { ResponseAction } from "../actions-types";
 import { PermissionManager } from "@/src/helpers/permission-manager";
+import { customCaptureException } from "@/src/lib/sentry/sentryCustomMessage";
 import { UserWithCollectivite } from "@/src/lib/prisma/prismaCustomTypes";
 
 export const updateUserBrowsingDateAction = async (
@@ -22,7 +23,7 @@ export const updateUserBrowsingDateAction = async (
     const updatedUser = await updateUserBrowsingDate(userId);
     return { type: "success", message: "USER_UPDATED", updatedUser };
   } catch (e) {
-    console.error("Error in updateUserBrowsingDateAction", e);
+    customCaptureException("Error in updateUserBrowsingDateAction", e);
     return { type: "error", message: "TECHNICAL_ERROR" };
   }
 };

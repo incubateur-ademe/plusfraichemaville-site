@@ -15,7 +15,9 @@ export async function POST(request: NextRequest) {
   const authorization = (await headers()).get("authorization");
   const tag = request.nextUrl.searchParams.get("tag");
 
-  if (authorization !== `Bearer ${process.env.CACHE_REVALIDATION_TOKEN}`) {
+  const token = process.env.CACHE_REVALIDATION_TOKEN;
+
+  if (!token || authorization !== `Bearer ${token}`) {
     return NextResponse.json({ message: "Invalid token" }, { status: 401 });
   }
 

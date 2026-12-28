@@ -4,9 +4,10 @@ import { auth } from "@/src/lib/next-auth/auth";
 import { ResponseAction } from "../actions-types";
 import { captureError, customCaptureException } from "@/src/lib/sentry/sentryCustomMessage";
 import { EstimationFormData, EstimationFormSchema } from "@/src/forms/estimation/EstimationFormSchema";
-import { addFichesSolutionsToEstimation } from "@/src/lib/prisma/prismaEstimationQueries";
+import { addFichesSolutionsToEstimation, getEstimationById } from "@/src/lib/prisma/prismaEstimationQueries";
 import { EstimationWithAides } from "@/src/lib/prisma/prismaCustomTypes";
 import { getFicheSolutionByIdsComplete } from "@/src/lib/strapi/queries/fichesSolutionsQueries";
+import { PermissionManager } from "@/src/helpers/permission-manager";
 import { createAnalytic } from "@/src/lib/prisma/prisma-analytics-queries";
 import { UPDATE_PROJET_CONTEXT_ACTIONS } from "@/src/components/analytics/helpers";
 import { EventType, ReferenceType } from "@/src/generated/prisma/client";
@@ -18,6 +19,13 @@ export const addFichesSolutionsToEstimationAction = async (
   const session = await auth();
   if (!session) {
     return { type: "error", message: "UNAUTHENTICATED" };
+  }
+
+  const currentEstimation = await getEstimationById(estimationId);
+  const permission = new PermissionManager(session);
+
+  if (!currentEstimation || !(await permission.canEditProject(currentEstimation.projet_id))) {
+    return { type: "error", message: "PROJET_UPDATE_UNAUTHORIZED" };
   }
 
   const parseParamResult = EstimationFormSchema.safeParse(data);
