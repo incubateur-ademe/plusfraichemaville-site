@@ -1,3 +1,4 @@
+import { Hidden } from "@/src/components/common/hidden";
 import { strapiJsonToStringArray } from "@/src/lib/strapi/helpers/strapiArrayUtils";
 import Badge from "@codegouvfr/react-dsfr/Badge";
 import { getRegionLabelFromCode } from "@/src/helpers/regions";
@@ -48,12 +49,13 @@ export const AnnuaireRexContent = ({ data }: { data: RetourExperienceWithContact
         <div className="mb-2 mt-2 text-lg font-bold">{retourExperienceAttributes.titre}</div>
         {nomCollectivite && (
           <section className="mb-1 text-sm">
-            <i className="ri-map-pin-line fr-icon--sm mr-1" />
+            <i className="ri-map-pin-line fr-icon--sm mr-1" aria-hidden="true" />
+            <Hidden accessible>Localisation : </Hidden>
             {nomCollectivite}
           </section>
         )}
         <section className="mb-6">
-          <i className="ri-money-euro-circle-line fr-icon--sm mr-1 " />
+          <i className="ri-money-euro-circle-line fr-icon--sm mr-1 " aria-hidden="true" />
           <span className="text-sm">
             {retourExperienceAttributes.cout_euro != null && retourExperienceAttributes.cout_euro >= 0
               ? `${formatNumberWithSpaces(retourExperienceAttributes.cout_euro)} €`

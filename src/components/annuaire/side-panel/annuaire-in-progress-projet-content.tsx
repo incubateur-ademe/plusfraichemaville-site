@@ -1,3 +1,4 @@
+import { Hidden } from "@/src/components/common/hidden";
 import clsx from "clsx";
 import { ProjetWithPublicRelations } from "@/src/lib/prisma/prismaCustomTypes";
 import Badge from "@codegouvfr/react-dsfr/Badge";
@@ -39,7 +40,8 @@ export const AnnuaireInProgressProjetContent = ({ data }: { data: ProjetWithPubl
         </div>
         <div className="mb-2 mt-2 text-lg font-bold">{data.nom}</div>
         <section className="mb-10 flex flex-row gap-1 text-sm">
-          <i className="ri-map-pin-line fr-icon--sm mr-1" />
+          <i className="ri-map-pin-line fr-icon--sm mr-1" aria-hidden="true" />
+          <Hidden accessible>Localisation : </Hidden>
           {data.collectivite.nom}
         </section>
         <div className="mt-auto flex flex-row items-center justify-between gap-1">

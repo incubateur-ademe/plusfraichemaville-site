@@ -1,3 +1,4 @@
+import { Hidden } from "@/src/components/common/hidden";
 import { strapiJsonToStringArray } from "@/src/lib/strapi/helpers/strapiArrayUtils";
 import Badge from "@codegouvfr/react-dsfr/Badge";
 import { getRegionLabelFromCode } from "@/src/helpers/regions";
@@ -44,12 +45,13 @@ export const AnnuaireRexCardContent = ({
         </Button>
         {nomCollectivite && (
           <section className="mb-1 text-sm">
-            <i className="ri-map-pin-line fr-icon--sm mr-1" />
+            <i className="ri-map-pin-line fr-icon--sm mr-1" aria-hidden="true" />
+            <Hidden accessible>Localisation : </Hidden>
             {nomCollectivite}
           </section>
         )}
         <section className="mb-8">
-          <i className="ri-money-euro-circle-line fr-icon--sm mr-1 " />
+          <i className="ri-money-euro-circle-line fr-icon--sm mr-1 " aria-hidden="true" />
           <span className="text-sm">
             {retourExperienceAttributes.cout_euro != null && retourExperienceAttributes.cout_euro >= 0
               ? `${formatNumberWithSpaces(retourExperienceAttributes.cout_euro)} €`
@@ -61,7 +63,7 @@ export const AnnuaireRexCardContent = ({
             {getRegionLabelFromCode(retourExperienceAttributes.region?.code)}
           </Tag>
           <div className="text-nowrap font-bold text-pfmv-navy group-hover:underline">
-            Voir les contacts <i className="ri-arrow-right-line ml-1" />
+            Voir les contacts <i className="ri-arrow-right-line ml-1" aria-hidden="true" />
           </div>
         </div>
       </div>

@@ -17,6 +17,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "prettier": "npx prettier --check . --ignore-path .prettierignore",
     "fixPrettier": "prettier . --write",
     "csm-mail-batch": "npx tsx --env-file-if-exists=.env ./scripts/csm-mail-batch.ts",
@@ -95,7 +97,8 @@
     "tailwindcss": "^3.4.19",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.75.0"
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": "26.15.1",

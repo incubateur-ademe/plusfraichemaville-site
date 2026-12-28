@@ -33,7 +33,7 @@ export const SplideController = ({ arrow, className }: SplideControllerProps) =>
         className,
       )}
     >
-      <i className={clsx(`ri-arrow-right-line text-white group-hover:text-black`)}></i>
+      <i className={clsx(`ri-arrow-right-line text-white group-hover:text-black`)} aria-hidden="true" />
     </button>
   );
 };

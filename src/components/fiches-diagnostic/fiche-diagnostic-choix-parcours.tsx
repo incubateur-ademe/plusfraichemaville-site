@@ -71,7 +71,7 @@ export const FicheDiagnosticChoixParcours = () => {
           {parcoursIndicateursProgress}
           <Image
             src="/images/fiches-diagnostic/parcours-indicateurs-environnementaux.svg"
-            alt="Parcours indicateurs thermiques"
+            alt=""
             width={250}
             height={250}
             className="mx-auto mt-12 h-40"

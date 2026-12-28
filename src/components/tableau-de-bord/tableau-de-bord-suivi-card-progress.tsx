@@ -37,7 +37,7 @@ export const TableauDeBordSuiviCardProgress = ({ progress }: TableauDeBordSuiviC
         <div className={`relative h-2 w-full rounded-3xl bg-dsfr-border-default-grey`}></div>
       </div>
       {progressValue == "100" && (
-        <i className="ri-checkbox-circle-fill ml-2 text-dsfr-background-action-high-success-hover"></i>
+        <i className="ri-checkbox-circle-fill ml-2 text-dsfr-background-action-high-success-hover" aria-hidden="true" />
       )}
       <span
         className={clsx(

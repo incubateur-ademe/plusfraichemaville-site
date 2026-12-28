@@ -72,12 +72,18 @@ export const EstimationOverviewCard = ({
 
         {isEstimationCompleted ? (
           <div className="text-right text-xs text-dsfr-text-default-grey">
-            <i className="fr-icon-success-fill mr-1 text-dsfr-background-action-high-success-hover" />
+            <i
+              className="fr-icon-success-fill mr-1 text-dsfr-background-action-high-success-hover"
+              aria-hidden="true"
+            />
             Complétée
           </div>
         ) : (
           <div className="text-right text-xs text-dsfr-text-default-grey">
-            <i className="fr-icon--sm ri-circle-fill mr-1 text-dsfr-background-action-high-success-hover" />
+            <i
+              className="fr-icon--sm ri-circle-fill mr-1 text-dsfr-background-action-high-success-hover"
+              aria-hidden="true"
+            />
             En cours
           </div>
         )}
@@ -103,7 +109,7 @@ export const EstimationOverviewCard = ({
               "self-center",
             )}
           >
-            <i className="ri-add-circle-fill mb-2 text-sm text-white"></i>
+            <i className="ri-add-circle-fill mb-2 text-sm text-white" aria-hidden="true" />
             <span className="text-center text-white">Ajouter une solution</span>
           </button>
         )}

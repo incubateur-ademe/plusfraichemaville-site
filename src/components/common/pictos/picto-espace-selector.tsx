@@ -45,12 +45,7 @@ export const PictoEspaceSelector = ({
         <div className="-z-1 absolute inset-0 h-full w-full rounded-lg bg-dsfr-background-action-low-blue-france"></div>
       )}
       <div className="z-10">
-        <Image
-          fill
-          alt={`pictogramme ${pictoId}`}
-          src={`/images/espaces/${selectedPicto}`}
-          className={clsx("p-1", pictoClassName)}
-        />
+        <Image fill alt="" src={`/images/espaces/${selectedPicto}`} className={clsx("p-1", pictoClassName)} />
       </div>
     </div>
   );

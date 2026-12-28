@@ -26,7 +26,7 @@ Ils sont conservés au cas où ils auraient à être relancés.
 
 ### [fill-commune-coordinates.ts](fill-commune-coordinates.ts)
 
-Remplit les colonnes `latitude` / `longitude` de la table "commune" avec le centre de chaque commune, récupéré via l'API Découpage administratif ([geo.api.gouv.fr](https://geo.api.gouv.fr/decoupage-administratif)).
+Remplit les colonnes `latitude` / `longitude` de la table "referentiel_commune" avec le centre de chaque commune, récupéré via l'API Découpage administratif ([geo.api.gouv.fr](https://geo.api.gouv.fr/decoupage-administratif)).
 Les communes sont rapprochées par code INSEE. Option `--only-missing` pour ne traiter que les communes sans coordonnées.
 
 `pnpm run fill-commune-coordinates`

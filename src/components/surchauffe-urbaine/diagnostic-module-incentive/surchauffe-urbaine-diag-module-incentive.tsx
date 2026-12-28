@@ -48,7 +48,7 @@ export const SurchauffeUrbaineDiagModuleIncentive = ({ className }: { className?
             >
               <Image
                 src="/images/fiches-diagnostic/parcours-indicateurs-environnementaux.svg"
-                alt="Parcours indicateurs thermiques"
+                alt=""
                 width={200}
                 height={200}
                 className="mx-auto mt-6 h-40"
@@ -93,7 +93,7 @@ export const SurchauffeUrbaineDiagModuleIncentive = ({ className }: { className?
             >
               <Image
                 src="/images/fiches-diagnostic/parcours-prestation.svg"
-                alt="Parcours prestation"
+                alt=""
                 width={200}
                 height={200}
                 className="mx-auto mt-6 h-40"
@@ -121,7 +121,7 @@ export const SurchauffeUrbaineDiagModuleIncentive = ({ className }: { className?
             <div className="pfmv-flat-card bg-white p-3">
               <Image
                 src="/images/espace-projet-incentive/apercu-prestation-diag.jpg"
-                alt="Aperçu du résultat d'une analyse simplifiée"
+                alt="Aperçu de la liste des méthodes de diagnostic"
                 width={500}
                 height={400}
                 className="mx-auto mt-6 h-[23rem]"

@@ -7,6 +7,7 @@ import { getUserProjet, updateLastAccessToProjetByUser } from "@/src/lib/prisma/
 import { PermissionManager } from "@/src/helpers/permission-manager";
 import { getProjetWithRelationsById } from "@/src/lib/prisma/prismaProjetQueries";
 import { ProjetWithRelations } from "@/src/lib/prisma/prismaCustomTypes";
+import { InvitationStatus } from "@/src/generated/prisma/client";
 
 export const updateUserProjetLastViewedAction = async (
   userId: string,
@@ -29,7 +30,7 @@ export const updateUserProjetLastViewedAction = async (
     }
 
     const projectLink = await getUserProjet(userId, projectId);
-    if (!projectLink) {
+    if (projectLink?.invitation_status !== InvitationStatus.ACCEPTED) {
       return { type: "error", message: "UNAUTHORIZED" };
     }
     await updateLastAccessToProjetByUser(projectLink);

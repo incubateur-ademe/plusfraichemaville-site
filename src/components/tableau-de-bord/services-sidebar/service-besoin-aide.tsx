@@ -25,7 +25,7 @@ export const ServiceBesoinAide = () => {
           <p className="text-dsfr-text-default-grey">Contactez-nous pour que nous puissions vous aider au mieux.</p>
           <div className="flex justify-between text-sm text-dsfr-text-default-grey group-hover:underline">
             <span>En savoir plus</span>
-            <i className="ri-arrow-right-line fr-icon--sm"></i>
+            <i className="ri-arrow-right-line fr-icon--sm" aria-hidden="true" />
           </div>
         </div>
       </div>

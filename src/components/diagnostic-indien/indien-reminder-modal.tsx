@@ -26,7 +26,7 @@ export default function IndienReminderModal({ projetId }: { projetId: number }) 
         Commencer le calcul
       </Button>
       <div>
-        <i className={clsx("ri-timer-line", "fr-icon--sm mr-1 mt-4 text-dsfr-text-mention-grey")} />
+        <i className={clsx("ri-timer-line", "fr-icon--sm mr-1 mt-4 text-dsfr-text-mention-grey")} aria-hidden="true" />
         <span className="text-sm text-dsfr-text-mention-grey">
           <strong>10 min</strong>, si le métré est déjà réalisé.{" "}
           <span className="cursor-pointer underline hover:decoration-1" role="button" onClick={() => modal.open()}>
@@ -45,7 +45,7 @@ export default function IndienReminderModal({ projetId }: { projetId: number }) 
           <div>
             <Image
               src="/images/fiches-diagnostic/indicateurs-environnementaux/tribu-exemple-plan.jpg"
-              alt="exemple de plan de masse"
+              alt=""
               width={1033}
               height={628}
               className="max-w-[30rem] "
@@ -55,23 +55,38 @@ export default function IndienReminderModal({ projetId }: { projetId: number }) 
           <div className="flex flex-col gap-3">
             <div className="font-bold">Liste des éléments :</div>
             <div className=" mb-2">
-              <i className="fr-icon-success-fill mr-2 text-dsfr-background-action-high-success-hover" />
+              <i
+                className="fr-icon-success-fill mr-2 text-dsfr-background-action-high-success-hover"
+                aria-hidden="true"
+              />
               Nombre et maturité des arbres
             </div>
             <div className=" mb-2">
-              <i className="fr-icon-success-fill mr-2 text-dsfr-background-action-high-success-hover" />
+              <i
+                className="fr-icon-success-fill mr-2 text-dsfr-background-action-high-success-hover"
+                aria-hidden="true"
+              />
               Surface végétaliseé au sol
             </div>
             <div className=" mb-2">
-              <i className="fr-icon-success-fill mr-2 text-dsfr-background-action-high-success-hover" />
+              <i
+                className="fr-icon-success-fill mr-2 text-dsfr-background-action-high-success-hover"
+                aria-hidden="true"
+              />
               Surface et types de revêtement au sol
             </div>
             <div className=" mb-2">
-              <i className="fr-icon-success-fill mr-2 text-dsfr-background-action-high-success-hover" />
+              <i
+                className="fr-icon-success-fill mr-2 text-dsfr-background-action-high-success-hover"
+                aria-hidden="true"
+              />
               Surface de fontaine et de bassins d’eau
             </div>
             <div className=" mb-2">
-              <i className="fr-icon-success-fill mr-2 text-dsfr-background-action-high-success-hover" />
+              <i
+                className="fr-icon-success-fill mr-2 text-dsfr-background-action-high-success-hover"
+                aria-hidden="true"
+              />
               Surface et type de toiture
             </div>
           </div>

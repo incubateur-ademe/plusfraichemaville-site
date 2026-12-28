@@ -29,13 +29,11 @@ export type AggregateProjet = {
 export type ProjetAvgAggregateOutputType = {
   id: number | null
   collectiviteId: number | null
-  budget: number | null
 }
 
 export type ProjetSumAggregateOutputType = {
   id: number | null
   collectiviteId: number | null
-  budget: number | null
 }
 
 export type ProjetMinAggregateOutputType = {
@@ -46,13 +44,10 @@ export type ProjetMinAggregateOutputType = {
   nom: string | null
   type_espace: string | null
   adresse: string | null
-  niveau_maturite: string | null
-  date_echeance: Date | null
   collectiviteId: number | null
   deleted_at: Date | null
   deleted_by: string | null
   is_public: boolean | null
-  budget: number | null
   statut: $Enums.StatutProjet | null
   statut_updated_at: Date | null
 }
@@ -65,13 +60,10 @@ export type ProjetMaxAggregateOutputType = {
   nom: string | null
   type_espace: string | null
   adresse: string | null
-  niveau_maturite: string | null
-  date_echeance: Date | null
   collectiviteId: number | null
   deleted_at: Date | null
   deleted_by: string | null
   is_public: boolean | null
-  budget: number | null
   statut: $Enums.StatutProjet | null
   statut_updated_at: Date | null
 }
@@ -84,15 +76,12 @@ export type ProjetCountAggregateOutputType = {
   nom: number
   type_espace: number
   adresse: number
-  niveau_maturite: number
   adresse_all_infos: number
-  date_echeance: number
   collectiviteId: number
   recommandations_viewed_by: number
   deleted_at: number
   deleted_by: number
   is_public: number
-  budget: number
   sourcing_rex: number
   statut: number
   statut_updated_at: number
@@ -103,13 +92,11 @@ export type ProjetCountAggregateOutputType = {
 export type ProjetAvgAggregateInputType = {
   id?: true
   collectiviteId?: true
-  budget?: true
 }
 
 export type ProjetSumAggregateInputType = {
   id?: true
   collectiviteId?: true
-  budget?: true
 }
 
 export type ProjetMinAggregateInputType = {
@@ -120,13 +107,10 @@ export type ProjetMinAggregateInputType = {
   nom?: true
   type_espace?: true
   adresse?: true
-  niveau_maturite?: true
-  date_echeance?: true
   collectiviteId?: true
   deleted_at?: true
   deleted_by?: true
   is_public?: true
-  budget?: true
   statut?: true
   statut_updated_at?: true
 }
@@ -139,13 +123,10 @@ export type ProjetMaxAggregateInputType = {
   nom?: true
   type_espace?: true
   adresse?: true
-  niveau_maturite?: true
-  date_echeance?: true
   collectiviteId?: true
   deleted_at?: true
   deleted_by?: true
   is_public?: true
-  budget?: true
   statut?: true
   statut_updated_at?: true
 }
@@ -158,15 +139,12 @@ export type ProjetCountAggregateInputType = {
   nom?: true
   type_espace?: true
   adresse?: true
-  niveau_maturite?: true
   adresse_all_infos?: true
-  date_echeance?: true
   collectiviteId?: true
   recommandations_viewed_by?: true
   deleted_at?: true
   deleted_by?: true
   is_public?: true
-  budget?: true
   sourcing_rex?: true
   statut?: true
   statut_updated_at?: true
@@ -267,15 +245,12 @@ export type ProjetGroupByOutputType = {
   nom: string
   type_espace: string | null
   adresse: string | null
-  niveau_maturite: string | null
   adresse_all_infos: runtime.JsonValue | null
-  date_echeance: Date | null
   collectiviteId: number
   recommandations_viewed_by: string[]
   deleted_at: Date | null
   deleted_by: string | null
   is_public: boolean | null
-  budget: number | null
   sourcing_rex: runtime.JsonValue | null
   statut: $Enums.StatutProjet | null
   statut_updated_at: Date | null
@@ -312,15 +287,12 @@ export type projetWhereInput = {
   nom?: Prisma.StringFilter<"projet"> | string
   type_espace?: Prisma.StringNullableFilter<"projet"> | string | null
   adresse?: Prisma.StringNullableFilter<"projet"> | string | null
-  niveau_maturite?: Prisma.StringNullableFilter<"projet"> | string | null
   adresse_all_infos?: Prisma.JsonNullableFilter<"projet">
-  date_echeance?: Prisma.DateTimeNullableFilter<"projet"> | Date | string | null
   collectiviteId?: Prisma.IntFilter<"projet"> | number
   recommandations_viewed_by?: Prisma.StringNullableListFilter<"projet">
   deleted_at?: Prisma.DateTimeNullableFilter<"projet"> | Date | string | null
   deleted_by?: Prisma.StringNullableFilter<"projet"> | string | null
   is_public?: Prisma.BoolNullableFilter<"projet"> | boolean | null
-  budget?: Prisma.IntNullableFilter<"projet"> | number | null
   sourcing_rex?: Prisma.JsonNullableFilter<"projet">
   statut?: Prisma.EnumStatutProjetNullableFilter<"projet"> | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.DateTimeNullableFilter<"projet"> | Date | string | null
@@ -343,15 +315,12 @@ export type projetOrderByWithRelationInput = {
   nom?: Prisma.SortOrder
   type_espace?: Prisma.SortOrderInput | Prisma.SortOrder
   adresse?: Prisma.SortOrderInput | Prisma.SortOrder
-  niveau_maturite?: Prisma.SortOrderInput | Prisma.SortOrder
   adresse_all_infos?: Prisma.SortOrderInput | Prisma.SortOrder
-  date_echeance?: Prisma.SortOrderInput | Prisma.SortOrder
   collectiviteId?: Prisma.SortOrder
   recommandations_viewed_by?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
   deleted_by?: Prisma.SortOrderInput | Prisma.SortOrder
   is_public?: Prisma.SortOrderInput | Prisma.SortOrder
-  budget?: Prisma.SortOrderInput | Prisma.SortOrder
   sourcing_rex?: Prisma.SortOrderInput | Prisma.SortOrder
   statut?: Prisma.SortOrderInput | Prisma.SortOrder
   statut_updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -378,15 +347,12 @@ export type projetWhereUniqueInput = Prisma.AtLeast<{
   nom?: Prisma.StringFilter<"projet"> | string
   type_espace?: Prisma.StringNullableFilter<"projet"> | string | null
   adresse?: Prisma.StringNullableFilter<"projet"> | string | null
-  niveau_maturite?: Prisma.StringNullableFilter<"projet"> | string | null
   adresse_all_infos?: Prisma.JsonNullableFilter<"projet">
-  date_echeance?: Prisma.DateTimeNullableFilter<"projet"> | Date | string | null
   collectiviteId?: Prisma.IntFilter<"projet"> | number
   recommandations_viewed_by?: Prisma.StringNullableListFilter<"projet">
   deleted_at?: Prisma.DateTimeNullableFilter<"projet"> | Date | string | null
   deleted_by?: Prisma.StringNullableFilter<"projet"> | string | null
   is_public?: Prisma.BoolNullableFilter<"projet"> | boolean | null
-  budget?: Prisma.IntNullableFilter<"projet"> | number | null
   sourcing_rex?: Prisma.JsonNullableFilter<"projet">
   statut?: Prisma.EnumStatutProjetNullableFilter<"projet"> | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.DateTimeNullableFilter<"projet"> | Date | string | null
@@ -409,15 +375,12 @@ export type projetOrderByWithAggregationInput = {
   nom?: Prisma.SortOrder
   type_espace?: Prisma.SortOrderInput | Prisma.SortOrder
   adresse?: Prisma.SortOrderInput | Prisma.SortOrder
-  niveau_maturite?: Prisma.SortOrderInput | Prisma.SortOrder
   adresse_all_infos?: Prisma.SortOrderInput | Prisma.SortOrder
-  date_echeance?: Prisma.SortOrderInput | Prisma.SortOrder
   collectiviteId?: Prisma.SortOrder
   recommandations_viewed_by?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
   deleted_by?: Prisma.SortOrderInput | Prisma.SortOrder
   is_public?: Prisma.SortOrderInput | Prisma.SortOrder
-  budget?: Prisma.SortOrderInput | Prisma.SortOrder
   sourcing_rex?: Prisma.SortOrderInput | Prisma.SortOrder
   statut?: Prisma.SortOrderInput | Prisma.SortOrder
   statut_updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -439,15 +402,12 @@ export type projetScalarWhereWithAggregatesInput = {
   nom?: Prisma.StringWithAggregatesFilter<"projet"> | string
   type_espace?: Prisma.StringNullableWithAggregatesFilter<"projet"> | string | null
   adresse?: Prisma.StringNullableWithAggregatesFilter<"projet"> | string | null
-  niveau_maturite?: Prisma.StringNullableWithAggregatesFilter<"projet"> | string | null
   adresse_all_infos?: Prisma.JsonNullableWithAggregatesFilter<"projet">
-  date_echeance?: Prisma.DateTimeNullableWithAggregatesFilter<"projet"> | Date | string | null
   collectiviteId?: Prisma.IntWithAggregatesFilter<"projet"> | number
   recommandations_viewed_by?: Prisma.StringNullableListFilter<"projet">
   deleted_at?: Prisma.DateTimeNullableWithAggregatesFilter<"projet"> | Date | string | null
   deleted_by?: Prisma.StringNullableWithAggregatesFilter<"projet"> | string | null
   is_public?: Prisma.BoolNullableWithAggregatesFilter<"projet"> | boolean | null
-  budget?: Prisma.IntNullableWithAggregatesFilter<"projet"> | number | null
   sourcing_rex?: Prisma.JsonNullableWithAggregatesFilter<"projet">
   statut?: Prisma.EnumStatutProjetNullableWithAggregatesFilter<"projet"> | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"projet"> | Date | string | null
@@ -460,13 +420,10 @@ export type projetCreateInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -489,15 +446,12 @@ export type projetUncheckedCreateInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   collectiviteId: number
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   deleted_by?: string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -516,13 +470,10 @@ export type projetUpdateInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -545,15 +496,12 @@ export type projetUncheckedUpdateInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectiviteId?: Prisma.IntFieldUpdateOperationsInput | number
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -573,15 +521,12 @@ export type projetCreateManyInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   collectiviteId: number
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   deleted_by?: string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -594,13 +539,10 @@ export type projetUpdateManyMutationInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -614,15 +556,12 @@ export type projetUncheckedUpdateManyInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectiviteId?: Prisma.IntFieldUpdateOperationsInput | number
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -657,15 +596,12 @@ export type projetCountOrderByAggregateInput = {
   nom?: Prisma.SortOrder
   type_espace?: Prisma.SortOrder
   adresse?: Prisma.SortOrder
-  niveau_maturite?: Prisma.SortOrder
   adresse_all_infos?: Prisma.SortOrder
-  date_echeance?: Prisma.SortOrder
   collectiviteId?: Prisma.SortOrder
   recommandations_viewed_by?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrder
   deleted_by?: Prisma.SortOrder
   is_public?: Prisma.SortOrder
-  budget?: Prisma.SortOrder
   sourcing_rex?: Prisma.SortOrder
   statut?: Prisma.SortOrder
   statut_updated_at?: Prisma.SortOrder
@@ -674,7 +610,6 @@ export type projetCountOrderByAggregateInput = {
 export type projetAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   collectiviteId?: Prisma.SortOrder
-  budget?: Prisma.SortOrder
 }
 
 export type projetMaxOrderByAggregateInput = {
@@ -685,13 +620,10 @@ export type projetMaxOrderByAggregateInput = {
   nom?: Prisma.SortOrder
   type_espace?: Prisma.SortOrder
   adresse?: Prisma.SortOrder
-  niveau_maturite?: Prisma.SortOrder
-  date_echeance?: Prisma.SortOrder
   collectiviteId?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrder
   deleted_by?: Prisma.SortOrder
   is_public?: Prisma.SortOrder
-  budget?: Prisma.SortOrder
   statut?: Prisma.SortOrder
   statut_updated_at?: Prisma.SortOrder
 }
@@ -704,13 +636,10 @@ export type projetMinOrderByAggregateInput = {
   nom?: Prisma.SortOrder
   type_espace?: Prisma.SortOrder
   adresse?: Prisma.SortOrder
-  niveau_maturite?: Prisma.SortOrder
-  date_echeance?: Prisma.SortOrder
   collectiviteId?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrder
   deleted_by?: Prisma.SortOrder
   is_public?: Prisma.SortOrder
-  budget?: Prisma.SortOrder
   statut?: Prisma.SortOrder
   statut_updated_at?: Prisma.SortOrder
 }
@@ -718,7 +647,6 @@ export type projetMinOrderByAggregateInput = {
 export type projetSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   collectiviteId?: Prisma.SortOrder
-  budget?: Prisma.SortOrder
 }
 
 export type projetCreateNestedManyWithoutCreatorInput = {
@@ -955,13 +883,10 @@ export type projetCreateWithoutCreatorInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -982,15 +907,12 @@ export type projetUncheckedCreateWithoutCreatorInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   collectiviteId: number
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   deleted_by?: string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -1019,13 +941,10 @@ export type projetCreateWithoutDeleterInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -1047,14 +966,11 @@ export type projetUncheckedCreateWithoutDeleterInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   collectiviteId: number
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -1103,15 +1019,12 @@ export type projetScalarWhereInput = {
   nom?: Prisma.StringFilter<"projet"> | string
   type_espace?: Prisma.StringNullableFilter<"projet"> | string | null
   adresse?: Prisma.StringNullableFilter<"projet"> | string | null
-  niveau_maturite?: Prisma.StringNullableFilter<"projet"> | string | null
   adresse_all_infos?: Prisma.JsonNullableFilter<"projet">
-  date_echeance?: Prisma.DateTimeNullableFilter<"projet"> | Date | string | null
   collectiviteId?: Prisma.IntFilter<"projet"> | number
   recommandations_viewed_by?: Prisma.StringNullableListFilter<"projet">
   deleted_at?: Prisma.DateTimeNullableFilter<"projet"> | Date | string | null
   deleted_by?: Prisma.StringNullableFilter<"projet"> | string | null
   is_public?: Prisma.BoolNullableFilter<"projet"> | boolean | null
-  budget?: Prisma.IntNullableFilter<"projet"> | number | null
   sourcing_rex?: Prisma.JsonNullableFilter<"projet">
   statut?: Prisma.EnumStatutProjetNullableFilter<"projet"> | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.DateTimeNullableFilter<"projet"> | Date | string | null
@@ -1140,13 +1053,10 @@ export type projetCreateWithoutCollectiviteInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -1168,14 +1078,11 @@ export type projetUncheckedCreateWithoutCollectiviteInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   deleted_by?: string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -1220,13 +1127,10 @@ export type projetCreateWithoutUsersInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -1248,15 +1152,12 @@ export type projetUncheckedCreateWithoutUsersInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   collectiviteId: number
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   deleted_by?: string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -1290,13 +1191,10 @@ export type projetUpdateWithoutUsersInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1318,15 +1216,12 @@ export type projetUncheckedUpdateWithoutUsersInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectiviteId?: Prisma.IntFieldUpdateOperationsInput | number
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1344,13 +1239,10 @@ export type projetCreateWithoutFichesInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -1372,15 +1264,12 @@ export type projetUncheckedCreateWithoutFichesInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   collectiviteId: number
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   deleted_by?: string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -1414,13 +1303,10 @@ export type projetUpdateWithoutFichesInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1442,15 +1328,12 @@ export type projetUncheckedUpdateWithoutFichesInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectiviteId?: Prisma.IntFieldUpdateOperationsInput | number
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1468,13 +1351,10 @@ export type projetCreateWithoutSourcing_user_projetsInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -1496,15 +1376,12 @@ export type projetUncheckedCreateWithoutSourcing_user_projetsInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   collectiviteId: number
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   deleted_by?: string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -1538,13 +1415,10 @@ export type projetUpdateWithoutSourcing_user_projetsInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1566,15 +1440,12 @@ export type projetUncheckedUpdateWithoutSourcing_user_projetsInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectiviteId?: Prisma.IntFieldUpdateOperationsInput | number
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1592,13 +1463,10 @@ export type projetCreateWithoutEstimationsInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -1620,15 +1488,12 @@ export type projetUncheckedCreateWithoutEstimationsInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   collectiviteId: number
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   deleted_by?: string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -1662,13 +1527,10 @@ export type projetUpdateWithoutEstimationsInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1690,15 +1552,12 @@ export type projetUncheckedUpdateWithoutEstimationsInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectiviteId?: Prisma.IntFieldUpdateOperationsInput | number
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1716,13 +1575,10 @@ export type projetCreateWithoutProjetAidesInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -1744,15 +1600,12 @@ export type projetUncheckedCreateWithoutProjetAidesInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   collectiviteId: number
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   deleted_by?: string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -1786,13 +1639,10 @@ export type projetUpdateWithoutProjetAidesInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1814,15 +1664,12 @@ export type projetUncheckedUpdateWithoutProjetAidesInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectiviteId?: Prisma.IntFieldUpdateOperationsInput | number
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1840,13 +1687,10 @@ export type projetCreateWithoutDiagnostic_simulationsInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -1868,15 +1712,12 @@ export type projetUncheckedCreateWithoutDiagnostic_simulationsInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   collectiviteId: number
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   deleted_by?: string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -1910,13 +1751,10 @@ export type projetUpdateWithoutDiagnostic_simulationsInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1938,15 +1776,12 @@ export type projetUncheckedUpdateWithoutDiagnostic_simulationsInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectiviteId?: Prisma.IntFieldUpdateOperationsInput | number
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1964,15 +1799,12 @@ export type projetCreateManyCreatorInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   collectiviteId: number
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   deleted_by?: string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -1986,14 +1818,11 @@ export type projetCreateManyDeleterInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   collectiviteId: number
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -2006,13 +1835,10 @@ export type projetUpdateWithoutCreatorInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2033,15 +1859,12 @@ export type projetUncheckedUpdateWithoutCreatorInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectiviteId?: Prisma.IntFieldUpdateOperationsInput | number
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2060,15 +1883,12 @@ export type projetUncheckedUpdateManyWithoutCreatorInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectiviteId?: Prisma.IntFieldUpdateOperationsInput | number
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2081,13 +1901,10 @@ export type projetUpdateWithoutDeleterInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2109,14 +1926,11 @@ export type projetUncheckedUpdateWithoutDeleterInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectiviteId?: Prisma.IntFieldUpdateOperationsInput | number
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2136,14 +1950,11 @@ export type projetUncheckedUpdateManyWithoutDeleterInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectiviteId?: Prisma.IntFieldUpdateOperationsInput | number
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2157,14 +1968,11 @@ export type projetCreateManyCollectiviteInput = {
   nom: string
   type_espace?: string | null
   adresse?: string | null
-  niveau_maturite?: string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Date | string | null
   recommandations_viewed_by?: Prisma.projetCreaterecommandations_viewed_byInput | string[]
   deleted_at?: Date | string | null
   deleted_by?: string | null
   is_public?: boolean | null
-  budget?: number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: $Enums.StatutProjet | null
   statut_updated_at?: Date | string | null
@@ -2177,13 +1985,10 @@ export type projetUpdateWithoutCollectiviteInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2205,14 +2010,11 @@ export type projetUncheckedUpdateWithoutCollectiviteInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2232,14 +2034,11 @@ export type projetUncheckedUpdateManyWithoutCollectiviteInput = {
   nom?: Prisma.StringFieldUpdateOperationsInput | string
   type_espace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  niveau_maturite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adresse_all_infos?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  date_echeance?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recommandations_viewed_by?: Prisma.projetUpdaterecommandations_viewed_byInput | string[]
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  budget?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sourcing_rex?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   statut?: Prisma.NullableEnumStatutProjetFieldUpdateOperationsInput | $Enums.StatutProjet | null
   statut_updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2329,15 +2128,12 @@ export type projetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   nom?: boolean
   type_espace?: boolean
   adresse?: boolean
-  niveau_maturite?: boolean
   adresse_all_infos?: boolean
-  date_echeance?: boolean
   collectiviteId?: boolean
   recommandations_viewed_by?: boolean
   deleted_at?: boolean
   deleted_by?: boolean
   is_public?: boolean
-  budget?: boolean
   sourcing_rex?: boolean
   statut?: boolean
   statut_updated_at?: boolean
@@ -2361,15 +2157,12 @@ export type projetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   nom?: boolean
   type_espace?: boolean
   adresse?: boolean
-  niveau_maturite?: boolean
   adresse_all_infos?: boolean
-  date_echeance?: boolean
   collectiviteId?: boolean
   recommandations_viewed_by?: boolean
   deleted_at?: boolean
   deleted_by?: boolean
   is_public?: boolean
-  budget?: boolean
   sourcing_rex?: boolean
   statut?: boolean
   statut_updated_at?: boolean
@@ -2386,15 +2179,12 @@ export type projetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   nom?: boolean
   type_espace?: boolean
   adresse?: boolean
-  niveau_maturite?: boolean
   adresse_all_infos?: boolean
-  date_echeance?: boolean
   collectiviteId?: boolean
   recommandations_viewed_by?: boolean
   deleted_at?: boolean
   deleted_by?: boolean
   is_public?: boolean
-  budget?: boolean
   sourcing_rex?: boolean
   statut?: boolean
   statut_updated_at?: boolean
@@ -2411,21 +2201,18 @@ export type projetSelectScalar = {
   nom?: boolean
   type_espace?: boolean
   adresse?: boolean
-  niveau_maturite?: boolean
   adresse_all_infos?: boolean
-  date_echeance?: boolean
   collectiviteId?: boolean
   recommandations_viewed_by?: boolean
   deleted_at?: boolean
   deleted_by?: boolean
   is_public?: boolean
-  budget?: boolean
   sourcing_rex?: boolean
   statut?: boolean
   statut_updated_at?: boolean
 }
 
-export type projetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "created_by" | "created_at" | "updated_at" | "nom" | "type_espace" | "adresse" | "niveau_maturite" | "adresse_all_infos" | "date_echeance" | "collectiviteId" | "recommandations_viewed_by" | "deleted_at" | "deleted_by" | "is_public" | "budget" | "sourcing_rex" | "statut" | "statut_updated_at", ExtArgs["result"]["projet"]>
+export type projetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "created_by" | "created_at" | "updated_at" | "nom" | "type_espace" | "adresse" | "adresse_all_infos" | "collectiviteId" | "recommandations_viewed_by" | "deleted_at" | "deleted_by" | "is_public" | "sourcing_rex" | "statut" | "statut_updated_at", ExtArgs["result"]["projet"]>
 export type projetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   estimations?: boolean | Prisma.projet$estimationsArgs<ExtArgs>
@@ -2470,15 +2257,12 @@ export type $projetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     nom: string
     type_espace: string | null
     adresse: string | null
-    niveau_maturite: string | null
     adresse_all_infos: runtime.JsonValue | null
-    date_echeance: Date | null
     collectiviteId: number
     recommandations_viewed_by: string[]
     deleted_at: Date | null
     deleted_by: string | null
     is_public: boolean | null
-    budget: number | null
     sourcing_rex: runtime.JsonValue | null
     statut: $Enums.StatutProjet | null
     statut_updated_at: Date | null
@@ -2921,15 +2705,12 @@ export interface projetFieldRefs {
   readonly nom: Prisma.FieldRef<"projet", 'String'>
   readonly type_espace: Prisma.FieldRef<"projet", 'String'>
   readonly adresse: Prisma.FieldRef<"projet", 'String'>
-  readonly niveau_maturite: Prisma.FieldRef<"projet", 'String'>
   readonly adresse_all_infos: Prisma.FieldRef<"projet", 'Json'>
-  readonly date_echeance: Prisma.FieldRef<"projet", 'DateTime'>
   readonly collectiviteId: Prisma.FieldRef<"projet", 'Int'>
   readonly recommandations_viewed_by: Prisma.FieldRef<"projet", 'String[]'>
   readonly deleted_at: Prisma.FieldRef<"projet", 'DateTime'>
   readonly deleted_by: Prisma.FieldRef<"projet", 'String'>
   readonly is_public: Prisma.FieldRef<"projet", 'Boolean'>
-  readonly budget: Prisma.FieldRef<"projet", 'Int'>
   readonly sourcing_rex: Prisma.FieldRef<"projet", 'Json'>
   readonly statut: Prisma.FieldRef<"projet", 'StatutProjet'>
   readonly statut_updated_at: Prisma.FieldRef<"projet", 'DateTime'>

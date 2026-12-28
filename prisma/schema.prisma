@@ -67,7 +67,6 @@ model User {
   canal_acquisition                 String?
   user_projet_deleted               user_projet[]             @relation(name: "user_projet_deleter")
   discardedInformation              String[]
-  conversations                     conversation[]
   Analytics                         Analytics[]
   sourcing_contacts_created         projet_sourcing_contact[]
   accept_communication_produit      Boolean                   @default(true)
@@ -248,9 +247,7 @@ model projet {
   nom                       String
   type_espace               String?
   adresse                   String?
-  niveau_maturite           String?
   adresse_all_infos         Json?
-  date_echeance             DateTime?
   estimations               estimation[]
   collectiviteId            Int
   collectivite              collectivite              @relation(fields: [collectiviteId], references: [id])
@@ -260,7 +257,6 @@ model projet {
   deleter                   User?                     @relation(name: "projet_deleter", fields: [deleted_by], references: [id])
   users                     user_projet[]
   is_public                 Boolean?
-  budget                    Int?
   sourcing_rex              Json?
   sourcing_user_projets     projet_sourcing_contact[] @relation("sourcing_projet")
   fiches                    projet_fiche[]
@@ -427,16 +423,6 @@ model estimation_fiche_solution {
   @@schema("pfmv")
 }
 
-model conversation {
-  id         String   @id @default(cuid())
-  userId     String?
-  ragtimeId  String   @unique
-  created_at DateTime @default(now())
-  user       User?    @relation(fields: [userId], references: [id])
-
-  @@schema("pfmv")
-}
-
 model diagnostic_simulation {
   id             String   @id @default(cuid())
   user_id        String?
@@ -510,15 +496,15 @@ enum TypeEpci {
   @@schema("pfmv")
 }
 
-model epci {
-  id               String    @id @default(cuid())
-  siren            String    @unique
+model referentiel_epci {
+  id               String                @id @default(cuid())
+  siren            String                @unique
   nom              String
   code_departement String
   type             TypeEpci
   population       Int
-  created_at       DateTime  @default(now())
-  communes         commune[]
+  created_at       DateTime              @default(now())
+  communes         referentiel_commune[]
 
   @@index([code_departement])
   @@index([nom])
@@ -527,17 +513,17 @@ model epci {
   @@schema("pfmv")
 }
 
-model commune {
-  id         String   @id @default(cuid())
-  insee      String   @unique
-  siren      String   @unique
+model referentiel_commune {
+  id         String           @id @default(cuid())
+  insee      String           @unique
+  siren      String           @unique
   epci_id    String
   nom        String
   population Int
-  created_at DateTime @default(now())
+  created_at DateTime         @default(now())
   latitude   Float?
   longitude  Float?
-  epci       epci     @relation(fields: [epci_id], references: [id])
+  epci       referentiel_epci @relation(fields: [epci_id], references: [id])
 
   @@index([epci_id])
   @@index([nom])

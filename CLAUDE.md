@@ -41,6 +41,10 @@ pnpm run lint                # ESLint
 pnpm run prettier            # Check formatting
 pnpm run fixPrettier         # Fix formatting
 
+# Tests
+pnpm run test                # Run all tests once (Vitest)
+pnpm run test:watch          # Run tests in watch mode
+
 # Build
 pnpm run build               # Production build
 pnpm run start               # Start production server
@@ -233,6 +237,17 @@ Create one component per file.
 - **Server Actions** are the primary data mutation pattern (not API routes)
 - **Proxy** (`src/proxy.ts`, formerly middleware) handles both authentication and CSP headers
 - Always run icon updates before build: `react-dsfr optimize-css`
+
+## Automated Tests
+
+- Tests use Vitest and live in a `tests/` subfolder next to the code they cover: `src/helpers/permission-manager.ts` / `src/helpers/tests/permission-manager.test.ts`. They run in CI and need no database, network or env variables.
+- Every bug fix comes with a test that reproduces the bug.
+- Every new Server Action that requires a session has at least an "unauthenticated" and an "unauthorized" test. Mock `auth` and the query functions, but keep the real `PermissionManager`.
+- Every Server Action must be declared in `src/actions/tests/server-actions-authorization.test.ts`, and every API route in `src/app/api/tests/api-routes-access.test.ts`: these tests check who can access them, and fail if one is missing. Business behavior is tested in the domain's own `tests/` folder.
+- `src/tests/setup.ts` mocks the session, database client, Sentry and `fetch` for all tests. Use the helpers of `src/tests/auth-helpers.ts` to set the session and the user's role.
+- `it.fails` marks a known bug: when you fix the bug, replace it with `it`.
+- Project permissions go through `PermissionManager`, which only grants rights to members whose `invitation_status` is `ACCEPTED`. `getUserProjet` alone is not a permission check.
+- Test business rules (permissions, calculations, mappings, validation) rather than display.
 
 ## Testing Locally
 

@@ -20,9 +20,9 @@ export const COUT_CHEAP: CoutFicheSolution = {
   shortLabel: "Peu coûteux",
   icons: ({ highlightClass, fadedClass }) => (
     <>
-      <span className={clsx("fr-icon-money-euro-circle-fill fr-icon--sm", highlightClass)} />
-      <span className={clsx("fr-icon-money-euro-circle-fill fr-icon--sm", fadedClass)} />
-      <span className={clsx("fr-icon-money-euro-circle-fill fr-icon--sm", fadedClass)} />
+      <span className={clsx("fr-icon-money-euro-circle-fill fr-icon--sm", highlightClass)} aria-hidden="true" />
+      <span className={clsx("fr-icon-money-euro-circle-fill fr-icon--sm", fadedClass)} aria-hidden="true" />
+      <span className={clsx("fr-icon-money-euro-circle-fill fr-icon--sm", fadedClass)} aria-hidden="true" />
     </>
   ),
 };
@@ -32,9 +32,9 @@ export const COUT_AVERAGE: CoutFicheSolution = {
   shortLabel: "Peu coûteux",
   icons: ({ highlightClass, fadedClass }) => (
     <>
-      <span className={clsx("fr-icon-money-euro-circle-fill fr-icon--sm", highlightClass)} />
-      <span className={clsx("fr-icon-money-euro-circle-fill fr-icon--sm", highlightClass)} />
-      <span className={clsx("fr-icon-money-euro-circle-fill fr-icon--sm", fadedClass)} />
+      <span className={clsx("fr-icon-money-euro-circle-fill fr-icon--sm", highlightClass)} aria-hidden="true" />
+      <span className={clsx("fr-icon-money-euro-circle-fill fr-icon--sm", highlightClass)} aria-hidden="true" />
+      <span className={clsx("fr-icon-money-euro-circle-fill fr-icon--sm", fadedClass)} aria-hidden="true" />
     </>
   ),
 };
@@ -44,9 +44,9 @@ export const COUT_EXPENSIVE: CoutFicheSolution = {
   shortLabel: "Coûteux",
   icons: ({ highlightClass }) => (
     <>
-      <span className={clsx("fr-icon-money-euro-circle-fill fr-icon--sm", highlightClass)} />
-      <span className={clsx("fr-icon-money-euro-circle-fill fr-icon--sm", highlightClass)} />
-      <span className={clsx("fr-icon-money-euro-circle-fill fr-icon--sm", highlightClass)} />
+      <span className={clsx("fr-icon-money-euro-circle-fill fr-icon--sm", highlightClass)} aria-hidden="true" />
+      <span className={clsx("fr-icon-money-euro-circle-fill fr-icon--sm", highlightClass)} aria-hidden="true" />
+      <span className={clsx("fr-icon-money-euro-circle-fill fr-icon--sm", highlightClass)} aria-hidden="true" />
     </>
   ),
 };

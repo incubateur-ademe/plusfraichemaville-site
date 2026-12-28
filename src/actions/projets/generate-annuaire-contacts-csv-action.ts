@@ -11,6 +11,7 @@ import {
 } from "@/src/components/annuaire/helpers";
 import { RexContactId, AnnuaireContact, StrapiAnnuaireContact } from "@/src/components/annuaire/types";
 import { getRetoursExperiencesWithContactsById } from "@/src/lib/strapi/queries/retoursExperienceQueries";
+import { PermissionManager } from "@/src/helpers/permission-manager";
 import { escapeCsvField } from "@/src/helpers/csv-utils";
 
 export const generateAnnuaireContactsCsvAction = async (
@@ -19,6 +20,10 @@ export const generateAnnuaireContactsCsvAction = async (
   const session = await auth();
   if (!session) {
     return { type: "error", message: "UNAUTHENTICATED", csv: null };
+  }
+
+  if (!(await new PermissionManager(session).canViewProject(projetId))) {
+    return { type: "error", message: "UNAUTHORIZED", csv: null };
   }
 
   try {

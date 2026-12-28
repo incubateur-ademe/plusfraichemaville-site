@@ -13,13 +13,7 @@ export const IndienResultCombinaisonAdvice = ({
   return (
     <div className="flex w-full items-center rounded-2xl bg-dsfr-background-default-grey">
       <div className="hidden h-full w-80 shrink-0 grow-0 md:flex">
-        <Image
-          width={450}
-          height={300}
-          src={typeSolution.cardImage}
-          alt={typeSolution.label}
-          className={"h-full w-full rounded-l-2xl"}
-        />
+        <Image width={450} height={300} src={typeSolution.cardImage} alt="" className={"h-full w-full rounded-l-2xl"} />
       </div>
       <div className="mx-8 my-2">
         <h3 className={`text-xl font-bold ${typeSolution.colorClass}`}>

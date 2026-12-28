@@ -59,7 +59,10 @@ export const PartageOverviewMemberStatusAcceptedAdmin = (props: PartageOverviewM
   return (
     <div className="relative flex items-center justify-between">
       <div>
-        <i className="ri-checkbox-circle-fill mr-2 size-6 text-dsfr-background-action-high-success-hover"></i>
+        <i
+          className="ri-checkbox-circle-fill mr-2 size-6 text-dsfr-background-action-high-success-hover"
+          aria-hidden="true"
+        />
         activé
       </div>
       {!props.isCurrentUser && props.member.role !== RoleProjet.ADMIN && canEditProjet && <PopupMenu links={links} />}

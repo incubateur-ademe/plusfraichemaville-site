@@ -66,7 +66,7 @@ export const ServiceRecommandations = () => {
                   </ul>
                   <div className="flex justify-between text-sm text-dsfr-text-default-grey group-hover:underline">
                     <span>Voir le détail</span>
-                    <i className="ri-arrow-right-line fr-icon--sm"></i>
+                    <i className="ri-arrow-right-line fr-icon--sm" aria-hidden="true" />
                   </div>
                 </>
               ) : (
@@ -74,7 +74,7 @@ export const ServiceRecommandations = () => {
                   <p>Votre choix de solutions est complet, nous n'avons plus de recommandations.</p>
                   <div className="flex justify-between text-sm text-dsfr-text-default-grey group-hover:underline">
                     <span>Voir mes solutions</span>
-                    <i className="ri-arrow-right-line fr-icon--sm"></i>
+                    <i className="ri-arrow-right-line fr-icon--sm" aria-hidden="true" />
                   </div>
                 </>
               )}
@@ -87,7 +87,7 @@ export const ServiceRecommandations = () => {
               </p>
               <div className="flex justify-between text-sm text-dsfr-text-default-grey group-hover:underline">
                 <span>Choisir des solutions</span>
-                <i className="ri-arrow-right-line fr-icon--sm"></i>
+                <i className="ri-arrow-right-line fr-icon--sm" aria-hidden="true" />
               </div>
             </>
           )}

@@ -29,6 +29,7 @@ export const AideProjetCardWarningRemainingDays = ({
           size === "small" && "fr-icon--sm",
           daysUntilSubmissionDate < 0 ? "ri-close-circle-line" : "ri-error-warning-line",
         )}
+        aria-hidden="true"
       />
       {daysUntilSubmissionDate < 0 ? <span>Expiré</span> : <span>J-{daysUntilDate(submissionDeadline)}</span>}
     </div>

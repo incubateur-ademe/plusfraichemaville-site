@@ -25,7 +25,7 @@ export const AnnuaireMapFocus = ({ coordinates }: { coordinates: LatLngTuple | n
       onClick={handleFocus}
     >
       <span>
-        <i className="ri-home-7-line mr-2 !text-dsfr-action-high-red-hover"></i>
+        <i className="ri-home-7-line mr-2 !text-dsfr-action-high-red-hover" aria-hidden="true" />
         <span className="text-black">Recentrer sur mon projet</span>
       </span>
     </Button>

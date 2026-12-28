@@ -46,7 +46,7 @@ export const ClimadiagIndicateursLine = ({
             width={100}
             height={100}
             className="hidden h-[100px] w-[100px] md:block"
-            alt="jour très chaud picto"
+            alt=""
           />
           <div className={clsx("max-w-[300px] pt-4", !isPDF && "lg:max-w-[420px]")}>
             <TitleHeadingTag

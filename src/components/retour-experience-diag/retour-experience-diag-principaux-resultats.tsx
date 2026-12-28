@@ -56,9 +56,9 @@ export const RetourExperienceDiagPrincipauxResultats = ({
                     <Button
                       className="flex w-10 items-center justify-center  rounded-full bg-black/60"
                       onClick={() => setZoomedImage(image)}
-                      aria-label="Agrandir"
+                      aria-label={image.caption ? `Agrandir l'image : ${image.caption}` : "Agrandir l'image"}
                     >
-                      <i className="ri-search-line size-5 text-white before:!mb-2 before:!size-5"></i>
+                      <i className="ri-search-line size-5 text-white before:!mb-2 before:!size-5" aria-hidden="true" />
                     </Button>
                   </div>
                 </SplideSlide>

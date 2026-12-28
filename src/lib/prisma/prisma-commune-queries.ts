@@ -1,7 +1,7 @@
 import { prismaClient } from "@/src/lib/prisma/prismaClient";
 
 export const getCommuneSirensForEpci = async (sirenEpci: string): Promise<string[]> => {
-  const communes = await prismaClient.commune.findMany({
+  const communes = await prismaClient.referentiel_commune.findMany({
     where: {
       epci: {
         siren: sirenEpci,
@@ -16,7 +16,7 @@ export const getCommuneSirensForEpci = async (sirenEpci: string): Promise<string
 };
 
 export const getCommuneByInsee = async (insee: string) => {
-  return prismaClient.commune.findUnique({
+  return prismaClient.referentiel_commune.findUnique({
     where: {
       insee,
     },

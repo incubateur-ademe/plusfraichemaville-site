@@ -35,7 +35,7 @@ export const ClimadiagDownloader = ({ data }: ClimadiagDownloaderProps) => {
         {loading ? (
           <Spinner className="ml-3 !size-6" />
         ) : (
-          <i className="fr-icon--sm ri-download-2-line ml-2 mt-[1px]"></i>
+          <i className="fr-icon--sm ri-download-2-line ml-2 mt-[1px]" aria-hidden="true" />
         )}
       </button>
       {viewer && <LazyClimadiagViewer data={data} close={close} />}

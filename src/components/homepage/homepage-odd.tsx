@@ -6,16 +6,16 @@ export const HomepageOdd = () => (
     <div className={"flex flex-row"}>
       <Image
         src={`/images/odd/odd3.svg`}
-        alt="Bonne santé et bien être"
-        title="Bonne santé et bien être"
+        alt="3. Bonne santé et bien-être"
+        title="3. Bonne santé et bien-être"
         width={70}
         height={70}
         className={"mr-2"}
       />
       <Image
         src={`/images/odd/odd13.svg`}
-        alt="Mesure relatives à la lutte contre les changements climatiques"
-        title="Mesure relatives à la lutte contre les changements climatiques"
+        alt="13. Mesures relatives à la lutte contre les changements climatiques"
+        title="13. Mesures relatives à la lutte contre les changements climatiques"
         width={70}
         height={70}
         className={"mr-2"}

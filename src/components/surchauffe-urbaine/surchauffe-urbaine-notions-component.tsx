@@ -87,7 +87,7 @@ export const SurchauffeUrbaineNotionsComponent = ({ className }: { className?: s
           href="https://cdn.plusfraichemaville.fr/Guide_diagnostic_Surchauffe_Urbaine_202406.pdf"
         >
           Télécharger le recueil de l’Ademe « Diagnostic de la surchauffe urbaine »
-          <i className="ri-download-2-line size-4 before:!mb-1 before:ml-2 before:!size-4" />
+          <i className="ri-download-2-line size-4 before:!mb-1 before:ml-2 before:!size-4" aria-hidden="true" />
         </LinkWithoutPrefetch>
       </div>
     </div>

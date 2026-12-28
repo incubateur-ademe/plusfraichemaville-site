@@ -35,7 +35,7 @@ export const FilterDropdown = ({ label, iconId, children, className }: FilterDro
         )}
         label={
           <>
-            <i className={clsx(iconId, "!mb-4 mr-2 size-4 before:!size-4")} />
+            <i className={clsx(iconId, "!mb-4 mr-2 size-4 before:!size-4")} aria-hidden="true" />
             {label}
           </>
         }
