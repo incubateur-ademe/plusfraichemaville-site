@@ -14,7 +14,7 @@ import { TypeFiche, TypeUpdate } from "@/src/helpers/common";
 import { generateSyntheseProjetPptx } from "@/src/lib/pptx-automizer/generate-synthese-projet-pptx";
 import { createAnalytic } from "@/src/lib/prisma/prisma-analytics-queries";
 import { addProjetFiche, deleteProjetFiche } from "@/src/lib/prisma/prisma-projet-fiche-queries";
-import { deleteContactFromProjet } from "@/src/lib/prisma/prisma-projet-sourcing-contact-queries";
+import { addContactToProjet, deleteContactFromProjet } from "@/src/lib/prisma/prisma-projet-sourcing-contact-queries";
 import { getOtherAdmins, getUserProjetById } from "@/src/lib/prisma/prisma-user-projet-queries";
 import {
   createOrUpdateProjet,
@@ -233,9 +233,44 @@ describe("updateRexContactInProjetAction", () => {
 });
 
 describe("updateUserContactInProjetAction", () => {
+  const OTHER_PROJET_ID = 2;
+  const mockContact = (contact: object) =>
+    vi.mocked(getUserProjetById).mockResolvedValue({ id: 20, ...contact } as never);
+
   beforeEach(() => {
     vi.mocked(getProjetWithRelationsById).mockResolvedValue({ id: PROJET_ID } as never);
-    vi.mocked(getUserProjetById).mockResolvedValue({ id: 20 } as never);
+    mockContact({ projet_id: OTHER_PROJET_ID, projet: { is_public: true, deleted_at: null } });
+  });
+
+  it.each([
+    {
+      label: "d'un projet public",
+      contact: { projet_id: OTHER_PROJET_ID, projet: { is_public: true, deleted_at: null } },
+    },
+    { label: "du projet lui-même", contact: { projet_id: PROJET_ID, projet: { is_public: false, deleted_at: null } } },
+  ])("ajoute un contact $label", async ({ contact }) => {
+    mockContact(contact);
+    expect((await updateUserContactInProjetAction(PROJET_ID, 20, TypeUpdate.add)).type).toBe("success");
+    expect(addContactToProjet).toHaveBeenCalledWith(PROJET_ID, 20, CURRENT_USER_ID);
+  });
+
+  it.each([
+    { label: "privé", projet: { is_public: false, deleted_at: null } },
+    { label: "sans visibilité définie", projet: { is_public: null, deleted_at: null } },
+    { label: "public mais supprimé", projet: { is_public: true, deleted_at: new Date() } },
+  ])("refuse d'ajouter un contact d'un autre projet $label", async ({ projet }) => {
+    mockContact({ projet_id: OTHER_PROJET_ID, projet });
+    expect(await updateUserContactInProjetAction(PROJET_ID, 20, TypeUpdate.add)).toEqual({
+      type: "error",
+      message: "PROJET_UPDATE_UNAUTHORIZED",
+    });
+    expect(addContactToProjet).not.toHaveBeenCalled();
+  });
+
+  it("permet de retirer un contact dont le projet est devenu privé", async () => {
+    mockContact({ projet_id: OTHER_PROJET_ID, projet: { is_public: false, deleted_at: null } });
+    expect((await updateUserContactInProjetAction(PROJET_ID, 20, TypeUpdate.delete)).type).toBe("success");
+    expect(deleteContactFromProjet).toHaveBeenCalledWith(PROJET_ID, 20);
   });
 
   it("considère un contact déjà retiré comme un succès", async () => {

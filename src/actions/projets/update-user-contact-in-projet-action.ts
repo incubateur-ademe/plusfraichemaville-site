@@ -32,6 +32,13 @@ export const updateUserContactInProjetAction = async (
       return { type: "error", message: "PROJET_UPDATE_UNAUTHORIZED" };
     }
     if (typeUpdate === TypeUpdate.add) {
+      // Les coordonnées d'un membre ne sont accessibles que si son projet est public.
+      const { projet: contactProjet, projet_id: contactProjetId } = userProjetToUse;
+      const isContactAccessible =
+        contactProjetId === projetId || (contactProjet.is_public && !contactProjet.deleted_at);
+      if (!isContactAccessible) {
+        return { type: "error", message: "PROJET_UPDATE_UNAUTHORIZED" };
+      }
       await addContactToProjet(projetId, userProjetId, session.user.id);
       await createAnalytic({
         context: { action: UPDATE_PROJET_CONTEXT_ACTIONS.ADD_CONTACT },
