@@ -575,12 +575,14 @@ export type RetourExperienceDiagnosticFiltersInput = {
   financements?: StringFilterInput | null | undefined;
   lien_rex_diagnostics?: LienRexDiagnosticFiltersInput | null | undefined;
   lieu?: StringFilterInput | null | undefined;
+  location?: JsonFilterInput | null | undefined;
   not?: RetourExperienceDiagnosticFiltersInput | null | undefined;
   or?: Array<RetourExperienceDiagnosticFiltersInput | null | undefined> | null | undefined;
   points_vigilance?: StringFilterInput | null | undefined;
   publishedAt?: DateTimeFilterInput | null | undefined;
   resultats?: StringFilterInput | null | undefined;
   resultats_images?: ComponentCommonImageWithCaptionFiltersInput | null | undefined;
+  retour_experience_diagnostics?: RetourExperienceDiagnosticFiltersInput | null | undefined;
   slug?: StringFilterInput | null | undefined;
   titre?: StringFilterInput | null | undefined;
   updatedAt?: DateTimeFilterInput | null | undefined;
@@ -756,13 +758,22 @@ export type GetRetoursExperienceDiagListQueryVariables = Exact<{
 
 export type GetRetoursExperienceDiagListQuery = { retourExperienceDiagnostics: Array<{ documentId: string, titre: string, lieu: string, slug: string, image_principale: { url: string, formats: unknown, caption: string | null } | null, lien_rex_diagnostics: Array<{ documentId: string, description: string | null, fiche_diagnostic: { documentId: string, titre: string, nom_scientifique: string | null, image_icone: { url: string, formats: unknown, caption: string | null } | null } | null } | null> } | null> };
 
-export type GetRetoursExperienceDiagCompleteQueryVariables = Exact<{
+export type GetRetoursExperienceDiagListWithContactsQueryVariables = Exact<{
   status?: PublicationStatus | null | undefined;
-  slug?: string | null | undefined;
+  sort?: Array<string | null | undefined> | string | null | undefined;
 }>;
 
 
-export type GetRetoursExperienceDiagCompleteQuery = { retourExperienceDiagnostics: Array<{ documentId: string, publishedAt: string | null, updatedAt: string | null, titre: string, lieu: string, description: string, slug: string, collectivite_info: string | null, climat_actuel: string | null, climat_futur: string | null, annee_realisation: string | null, cout_description: string | null, financements: string | null, besoin: string | null, resultats: string | null, points_vigilance: string | null, apres: string | null, credits: string | null, image_principale: { url: string, formats: unknown, caption: string | null } | null, citations: { auteur: string, texte: string } | null, resultats_images: Array<{ caption: string | null, image: { url: string, formats: unknown, caption: string | null } } | null> | null, lien_rex_diagnostics: Array<{ documentId: string, description: string | null, fiche_diagnostic: { documentId: string, titre: string, nom_scientifique: string | null, echelle_thermique: unknown, delai_min: number | null, delai_max: number | null, cout_min: number | null, cout_max: number | null, slug: string, image_icone: { url: string, formats: unknown, caption: string | null } | null } | null } | null>, contacts: Array<{ id: string, label: string | null, email: string | null, telephone: string | null, site_internet: string | null, type_de_contact: Enum_Componentretourexperiencecontact_Type_De_Contact | null, sous_type_de_contact: Enum_Componentretourexperiencecontact_Sous_Type_De_Contact | null, nom: string | null } | null> | null, guide_pdf: { url: string, formats: unknown, caption: string | null } | null } | null> };
+export type GetRetoursExperienceDiagListWithContactsQuery = { retourExperienceDiagnostics: Array<{ documentId: string, titre: string, lieu: string, description: string, slug: string, image_principale: { url: string, formats: unknown, caption: string | null } | null, contacts: Array<{ id: string, label: string | null, email: string | null, telephone: string | null, site_internet: string | null, type_de_contact: Enum_Componentretourexperiencecontact_Type_De_Contact | null, sous_type_de_contact: Enum_Componentretourexperiencecontact_Sous_Type_De_Contact | null, nom: string | null } | null> | null, lien_rex_diagnostics: Array<{ documentId: string, fiche_diagnostic: { documentId: string, nom_scientifique: string | null, image_icone: { url: string, formats: unknown, caption: string | null } | null } | null } | null> } | null> };
+
+export type GetRetoursExperienceDiagCompleteQueryVariables = Exact<{
+  status?: PublicationStatus | null | undefined;
+  slug?: string | null | undefined;
+  publishedRetourExperienceDiagnosticFilters?: RetourExperienceDiagnosticFiltersInput | null | undefined;
+}>;
+
+
+export type GetRetoursExperienceDiagCompleteQuery = { retourExperienceDiagnostics: Array<{ documentId: string, publishedAt: string | null, updatedAt: string | null, titre: string, lieu: string, description: string, slug: string, collectivite_info: string | null, climat_actuel: string | null, climat_futur: string | null, annee_realisation: string | null, cout_description: string | null, financements: string | null, besoin: string | null, resultats: string | null, points_vigilance: string | null, apres: string | null, credits: string | null, image_principale: { url: string, formats: unknown, caption: string | null } | null, citations: { auteur: string, texte: string } | null, resultats_images: Array<{ caption: string | null, image: { url: string, formats: unknown, caption: string | null } } | null> | null, lien_rex_diagnostics: Array<{ documentId: string, description: string | null, fiche_diagnostic: { documentId: string, titre: string, nom_scientifique: string | null, echelle_thermique: unknown, delai_min: number | null, delai_max: number | null, cout_min: number | null, cout_max: number | null, slug: string, image_icone: { url: string, formats: unknown, caption: string | null } | null } | null } | null>, contacts: Array<{ id: string, label: string | null, email: string | null, telephone: string | null, site_internet: string | null, type_de_contact: Enum_Componentretourexperiencecontact_Type_De_Contact | null, sous_type_de_contact: Enum_Componentretourexperiencecontact_Sous_Type_De_Contact | null, nom: string | null } | null> | null, guide_pdf: { url: string, formats: unknown, caption: string | null } | null, retour_experience_diagnostics: Array<{ documentId: string, titre: string, lieu: string, description: string, slug: string, image_principale: { url: string, formats: unknown, caption: string | null } | null, contacts: Array<{ id: string, label: string | null, email: string | null, telephone: string | null, site_internet: string | null, type_de_contact: Enum_Componentretourexperiencecontact_Type_De_Contact | null, sous_type_de_contact: Enum_Componentretourexperiencecontact_Sous_Type_De_Contact | null, nom: string | null } | null> | null, lien_rex_diagnostics: Array<{ documentId: string, fiche_diagnostic: { documentId: string, nom_scientifique: string | null, image_icone: { url: string, formats: unknown, caption: string | null } | null } | null } | null> } | null> } | null> };
 
 export type GetRetoursExperienceCompleteQueryVariables = Exact<{
   status?: PublicationStatus | null | undefined;
@@ -1536,8 +1547,52 @@ export const GetRetoursExperienceDiagListDocument = new TypedDocumentString(`
   formats
   caption
 }`) as unknown as TypedDocumentString<GetRetoursExperienceDiagListQuery, GetRetoursExperienceDiagListQueryVariables>;
+export const GetRetoursExperienceDiagListWithContactsDocument = new TypedDocumentString(`
+    query GetRetoursExperienceDiagListWithContacts($status: PublicationStatus, $sort: [String]) {
+  retourExperienceDiagnostics(status: $status, sort: $sort) {
+    ...RetourExperienceDiagnosticCardInfo
+  }
+}
+    fragment ImageInfo on UploadFile {
+  url
+  formats
+  caption
+}
+fragment ContactInfo on ComponentRetourExperienceContact {
+  id
+  label
+  email
+  telephone
+  site_internet
+  type_de_contact
+  sous_type_de_contact
+  nom
+}
+fragment RetourExperienceDiagnosticCardInfo on RetourExperienceDiagnostic {
+  documentId
+  titre
+  lieu
+  description
+  slug
+  image_principale {
+    ...ImageInfo
+  }
+  contacts {
+    ...ContactInfo
+  }
+  lien_rex_diagnostics {
+    documentId
+    fiche_diagnostic {
+      documentId
+      nom_scientifique
+      image_icone {
+        ...ImageInfo
+      }
+    }
+  }
+}`) as unknown as TypedDocumentString<GetRetoursExperienceDiagListWithContactsQuery, GetRetoursExperienceDiagListWithContactsQueryVariables>;
 export const GetRetoursExperienceDiagCompleteDocument = new TypedDocumentString(`
-    query GetRetoursExperienceDiagComplete($status: PublicationStatus, $slug: String) {
+    query GetRetoursExperienceDiagComplete($status: PublicationStatus, $slug: String, $publishedRetourExperienceDiagnosticFilters: RetourExperienceDiagnosticFiltersInput) {
   retourExperienceDiagnostics(status: $status, filters: { slug: { eq: $slug } }) {
     documentId
     publishedAt
@@ -1594,6 +1649,11 @@ export const GetRetoursExperienceDiagCompleteDocument = new TypedDocumentString(
     guide_pdf {
       ...ImageInfo
     }
+    retour_experience_diagnostics(
+      filters: $publishedRetourExperienceDiagnosticFilters
+    ) {
+      ...RetourExperienceDiagnosticCardInfo
+    }
   }
 }
     fragment ImageInfo on UploadFile {
@@ -1610,6 +1670,29 @@ fragment ContactInfo on ComponentRetourExperienceContact {
   type_de_contact
   sous_type_de_contact
   nom
+}
+fragment RetourExperienceDiagnosticCardInfo on RetourExperienceDiagnostic {
+  documentId
+  titre
+  lieu
+  description
+  slug
+  image_principale {
+    ...ImageInfo
+  }
+  contacts {
+    ...ContactInfo
+  }
+  lien_rex_diagnostics {
+    documentId
+    fiche_diagnostic {
+      documentId
+      nom_scientifique
+      image_icone {
+        ...ImageInfo
+      }
+    }
+  }
 }`) as unknown as TypedDocumentString<GetRetoursExperienceDiagCompleteQuery, GetRetoursExperienceDiagCompleteQueryVariables>;
 export const GetRetoursExperienceCompleteDocument = new TypedDocumentString(`
     query GetRetoursExperienceComplete($status: PublicationStatus, $filters: RetourExperienceFiltersInput, $publishedRetourExperienceFilters: RetourExperienceFiltersInput, $solutionRetourExperienceFilters: SolutionRetourExperienceFiltersInput) {

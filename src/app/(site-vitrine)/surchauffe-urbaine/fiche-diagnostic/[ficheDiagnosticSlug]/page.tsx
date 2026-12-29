@@ -6,6 +6,7 @@ import { BREADCRUMB_SURCHAUFFE_URBAINE_FICHE_DIAG } from "@/src/components/commo
 import { Metadata } from "next";
 import { computeMetadata } from "@/src/helpers/metadata/helpers";
 import { getStrapiImageUrl, STRAPI_IMAGE_KEY_SIZE } from "@/src/lib/strapi/strapiClient";
+import { removeContactsFromFicheDiagnostic } from "@/src/helpers/retour-experience-diag";
 import { customCaptureException } from "@/src/lib/sentry/sentryCustomMessage";
 
 type PageProps = {
@@ -47,7 +48,7 @@ export default async function FicheDiagnosticSiteVitrinePage({ params }: PagePro
       <div className="fr-container">
         <SiteVitrineBreadcrumb step={BREADCRUMB_SURCHAUFFE_URBAINE_FICHE_DIAG} />
       </div>
-      <FicheDiagnosticComponent ficheDiagnostic={ficheDiagnostic} />
+      <FicheDiagnosticComponent ficheDiagnostic={removeContactsFromFicheDiagnostic(ficheDiagnostic)} />
     </>
   );
 }

@@ -1,17 +1,7 @@
-"use client";
-import Button from "@codegouvfr/react-dsfr/Button";
-import { useProjetsStore } from "@/src/stores/projets/provider";
-import { PFMV_ROUTES } from "@/src/helpers/routes";
+import { GenericLink } from "@/src/components/common/generic-links/generic-link";
 
-export const FicheDiagnosticVoirPlusRexButton = () => {
-  const setCurrentProjetId = useProjetsStore((state) => state.setCurrentProjetId);
-
-  return (
-    <Button
-      className="mt-6"
-      linkProps={{ href: PFMV_ROUTES.RETOURS_EXPERIENCE_DIAGNOSTIC, onClick: () => setCurrentProjetId(null) }}
-    >
-      Voir plus de diagnostics réalisés
-    </Button>
-  );
-};
+export const FicheDiagnosticVoirPlusRexButton = () => (
+  <GenericLink page="retoursExperienceDiagnostic" className="fr-btn mt-6">
+    Voir plus de diagnostics réalisés
+  </GenericLink>
+);
