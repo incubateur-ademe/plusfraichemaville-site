@@ -3,15 +3,20 @@
 import { graphql } from "@/src/generated/strapi/gql";
 import { strapiTypedGraphQLCall } from "@/src/lib/strapi/strapiClient";
 import { safeReturnStrapiEntities, safeReturnStrapiEntity } from "@/src/lib/strapi/helpers/strapiArrayUtils";
-import { getStrapiPublicationStatus } from "@/src/lib/strapi/queries/commonStrapiFilters";
+import {
+  getStrapiPublicationStatus,
+  getStrapiPublishedRelationFilter,
+} from "@/src/lib/strapi/queries/commonStrapiFilters";
 import {
   RetourExperienceDiagnostic,
+  RetourExperienceDiagnosticCardData,
   RetourExperienceDiagnosticListData,
   RetourExperienceDiagnosticStory,
 } from "@/src/lib/strapi/types/api/retour-experience-diagnostic";
 
 // Après toute modification d'une requête de ce fichier : `pnpm run strapi:codegen`.
-// Les fragments utilisés (`ImageInfo`, `ContactInfo`) sont définis dans `strapiFragments.ts`.
+// Les fragments utilisés (`ImageInfo`, `ContactInfo`, `RetourExperienceDiagnosticCardInfo`)
+// sont définis dans `strapiFragments.ts`.
 const GET_RETOURS_EXPERIENCE_DIAG_STORY = graphql(`
   query GetRetoursExperienceDiagStory($status: PublicationStatus, $slugs: [String]) {
     retourExperienceDiagnostics(status: $status, filters: { slug: { in: $slugs } }) {
@@ -52,8 +57,21 @@ const GET_RETOURS_EXPERIENCE_DIAG_LIST = graphql(`
   }
 `);
 
+const GET_RETOURS_EXPERIENCE_DIAG_LIST_WITH_CONTACTS = graphql(`
+  query GetRetoursExperienceDiagListWithContacts($status: PublicationStatus, $sort: [String]) {
+    retourExperienceDiagnostics(status: $status, sort: $sort) {
+      ...RetourExperienceDiagnosticCardInfo
+    }
+  }
+`);
+
+// Les REX liés contiennent leurs contacts : à retirer avec `removeContactsFromRexDiag` sur le site vitrine.
 const GET_RETOURS_EXPERIENCE_DIAG_COMPLETE = graphql(`
-  query GetRetoursExperienceDiagComplete($status: PublicationStatus, $slug: String) {
+  query GetRetoursExperienceDiagComplete(
+    $status: PublicationStatus
+    $slug: String
+    $publishedRetourExperienceDiagnosticFilters: RetourExperienceDiagnosticFiltersInput
+  ) {
     retourExperienceDiagnostics(status: $status, filters: { slug: { eq: $slug } }) {
       documentId
       publishedAt
@@ -110,6 +128,9 @@ const GET_RETOURS_EXPERIENCE_DIAG_COMPLETE = graphql(`
       guide_pdf {
         ...ImageInfo
       }
+      retour_experience_diagnostics(filters: $publishedRetourExperienceDiagnosticFilters) {
+        ...RetourExperienceDiagnosticCardInfo
+      }
     }
   }
 `);
@@ -122,10 +143,23 @@ export async function getRetoursExperiencesDiag(): Promise<RetourExperienceDiagn
   return safeReturnStrapiEntities(apiResponse?.retourExperienceDiagnostics);
 }
 
+// Contient les contacts des collectivités et prestataires : à n'utiliser que dans l'espace projet.
+export async function getRetoursExperiencesDiagWithContacts(): Promise<RetourExperienceDiagnosticCardData[]> {
+  const apiResponse = await strapiTypedGraphQLCall(GET_RETOURS_EXPERIENCE_DIAG_LIST_WITH_CONTACTS, {
+    tag: "get-rex-diag-with-contacts",
+    variables: { status: getStrapiPublicationStatus(), sort: ["updatedAt:desc"] },
+  });
+  return safeReturnStrapiEntities(apiResponse?.retourExperienceDiagnostics);
+}
+
 export const getRetourExperienceDiagBySlug = async (slug: string): Promise<RetourExperienceDiagnostic | null> => {
   const apiResponse = await strapiTypedGraphQLCall(GET_RETOURS_EXPERIENCE_DIAG_COMPLETE, {
     tag: `get-rex-diag-by-slug-${slug}`,
-    variables: { status: getStrapiPublicationStatus(), slug },
+    variables: {
+      status: getStrapiPublicationStatus(),
+      slug,
+      publishedRetourExperienceDiagnosticFilters: getStrapiPublishedRelationFilter(),
+    },
   });
   return safeReturnStrapiEntity(apiResponse?.retourExperienceDiagnostics);
 };

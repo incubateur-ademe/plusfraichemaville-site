@@ -24,7 +24,7 @@ export const SurchauffeUrbaineClimadiag = ({
         <div>
           <Badge className="!mb-3 !bg-dsfr-background-open-blue-france !text-pfmv-navy">climat futur (TRACC*)</Badge>
           <div className="mb-4 mt-2 text-xl font-bold text-dsfr-text-label-blue-france">
-            <i className="ri-map-pin-line mr-1  " aria-hidden="true" />
+            <i className="ri-map-pin-line mr-1" aria-hidden="true" />
             <Hidden accessible>Localisation : </Hidden>
             {climadiagInfo.nom} - {climadiagInfo.code_postal}
           </div>
@@ -68,10 +68,7 @@ export const SurchauffeUrbaineClimadiag = ({
         * Ces projections tiennent compte de la Trajectoire de Réchauffement et d’Adaptation au Changement Climatique
         (TRACC) correspondant à une hausse des températures en France métropolitaine de +2°C en 2030.
       </div>
-      <div
-        className="mt-8 flex w-full flex-wrap items-center justify-between gap-4
-      rounded-2xl bg-dsfr-background-default-grey-hover px-6 py-4 text-xl font-bold text-black"
-      >
+      <div className="mt-8 flex w-full flex-wrap items-center justify-between gap-4 rounded-2xl bg-dsfr-background-default-grey-hover px-6 py-4 text-xl font-bold text-black">
         <div>Pour connaître les estimations pour 2050 et 2100, accédez à l’espace projet.</div>
         <Button className="text-center" linkProps={{ href: PFMV_ROUTES.ESPACE_PROJET }}>
           {"Accéder à l'espace projet !"}

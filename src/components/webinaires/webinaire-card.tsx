@@ -56,16 +56,13 @@ export const WebinaireCard = ({ webinaire, className }: { webinaire: Webinaire; 
           <Default>
             <div className="mt-4 flex flex-col items-center gap-4 text-center">
               {webinaire.lien_replay && (
-                <Button
-                  className=" !w-36 !justify-center"
-                  linkProps={{ href: webinaire.lien_replay, target: "_blank" }}
-                >
+                <Button className="!w-36 !justify-center" linkProps={{ href: webinaire.lien_replay, target: "_blank" }}>
                   {"Replay"}
                 </Button>
               )}
               {webinaire.lien_btn_secondaire && (
                 <Button
-                  className=" !w-36 !justify-center"
+                  className="!w-36 !justify-center"
                   linkProps={{ href: webinaire.lien_btn_secondaire, target: "_blank" }}
                   priority={webinaire.lien_replay ? "secondary" : "primary"}
                 >

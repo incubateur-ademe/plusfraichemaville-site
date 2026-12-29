@@ -46,7 +46,7 @@ export const AideCard = ({ aide, withSaveButton, projetId }: AideCardProps) => {
       >
         <div
           className={clsx(
-            "rounded-t-2xl px-5 py-4 ",
+            "rounded-t-2xl px-5 py-4",
             isAideFinanciere ? "bg-dsfr-background-alt-blue-france" : "bg-dsfr-background-alt-brown-cafe-creme",
           )}
         >

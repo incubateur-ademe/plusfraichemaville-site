@@ -1594,10 +1594,13 @@ type RetourExperienceDiagnostic {
   lien_rex_diagnostics(filters: LienRexDiagnosticFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [LienRexDiagnostic]!
   lien_rex_diagnostics_connection(filters: LienRexDiagnosticFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): LienRexDiagnosticRelationResponseCollection
   lieu: String!
+  location: JSON
   points_vigilance: String
   publishedAt: DateTime
   resultats: String
   resultats_images(filters: ComponentCommonImageWithCaptionFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentCommonImageWithCaption]
+  retour_experience_diagnostics(filters: RetourExperienceDiagnosticFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [RetourExperienceDiagnostic]!
+  retour_experience_diagnostics_connection(filters: RetourExperienceDiagnosticFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): RetourExperienceDiagnosticRelationResponseCollection
   slug: String!
   titre: String!
   updatedAt: DateTime
@@ -1636,12 +1639,14 @@ input RetourExperienceDiagnosticFiltersInput {
   financements: StringFilterInput
   lien_rex_diagnostics: LienRexDiagnosticFiltersInput
   lieu: StringFilterInput
+  location: JSONFilterInput
   not: RetourExperienceDiagnosticFiltersInput
   or: [RetourExperienceDiagnosticFiltersInput]
   points_vigilance: StringFilterInput
   publishedAt: DateTimeFilterInput
   resultats: StringFilterInput
   resultats_images: ComponentCommonImageWithCaptionFiltersInput
+  retour_experience_diagnostics: RetourExperienceDiagnosticFiltersInput
   slug: StringFilterInput
   titre: StringFilterInput
   updatedAt: DateTimeFilterInput
@@ -1666,10 +1671,12 @@ input RetourExperienceDiagnosticInput {
   lien_rex_diagnostics: [ID]
   lieu: String
   locale: String
+  location: JSON
   points_vigilance: String
   publishedAt: DateTime
   resultats: String
   resultats_images: [ComponentCommonImageWithCaptionInput]
+  retour_experience_diagnostics: [ID]
   slug: String
   titre: String
 }

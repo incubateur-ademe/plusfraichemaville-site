@@ -106,9 +106,9 @@ type RecapFicheSolutionData = {
 const shouldDisplayEstimationMateriau = (estimationMateriau?: EstimationMateriau) =>
   Boolean(
     estimationMateriau &&
-      (estimationMateriau.quantite > 0 ||
-        estimationMateriau.cout_entretien_override != null ||
-        estimationMateriau.cout_investissement_override != null),
+    (estimationMateriau.quantite > 0 ||
+      estimationMateriau.cout_entretien_override != null ||
+      estimationMateriau.cout_investissement_override != null),
   );
 
 const getMateriauRow = (materiau: Materiau, estimationMateriau: EstimationMateriau): RecapMateriauRow => {

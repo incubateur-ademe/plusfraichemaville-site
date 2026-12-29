@@ -137,8 +137,7 @@ export const TYPE_SOLUTION_DOUCE: TypeFicheSolution = {
     <Tag
       small
       iconId="fr-icon-leaf-fill"
-      className="bg-dsfr-background-alt-brown-cafe-creme text-dsfr-text-title-grey
-      before:text-dsfr-border-action-low-brown-cafe-creme"
+      className="bg-dsfr-background-alt-brown-cafe-creme text-dsfr-text-title-grey before:text-dsfr-border-action-low-brown-cafe-creme"
     >
       Solution douce
     </Tag>

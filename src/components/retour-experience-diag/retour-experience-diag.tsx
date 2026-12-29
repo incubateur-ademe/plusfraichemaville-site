@@ -15,6 +15,8 @@ import { getFullUrl, PFMV_ROUTES } from "@/src/helpers/routes";
 import { PublishInformation } from "@/src/components/common/publish-information";
 import { DiagnosticBadge } from "../fiche-diagnostic/diagnostic-badge";
 import { RetourExperienceDiagRealises } from "@/src/components/retour-experience-diag/retour-experience-diag-realises";
+import { RetourExperienceDiagLies } from "@/src/components/retour-experience-diag/retour-experience-diag-lies";
+import { isEmpty } from "@/src/helpers/listUtils";
 import CallOut from "@codegouvfr/react-dsfr/CallOut";
 
 type RetourExperienceDiagProps = {
@@ -37,6 +39,7 @@ export const RetourExperienceDiag = ({ rex, showContacts }: RetourExperienceDiag
     resultats_images,
     updatedAt,
     slug,
+    retour_experience_diagnostics,
   } = rex;
 
   return (
@@ -48,6 +51,7 @@ export const RetourExperienceDiag = ({ rex, showContacts }: RetourExperienceDiag
           height={415}
           className="max-h-[22rem] border-2 border-solid border-dsfr-yellow-moutarde-diagnostic object-cover"
           src={getStrapiImageUrl(rex.image_principale, STRAPI_IMAGE_KEY_SIZE.large)}
+          mobileSrc={getStrapiImageUrl(rex.image_principale, STRAPI_IMAGE_KEY_SIZE.medium)}
           alt=""
           unoptimized
         />
@@ -112,6 +116,11 @@ export const RetourExperienceDiag = ({ rex, showContacts }: RetourExperienceDiag
         )}
         {!!credits && <CreditsComponent label="Crédits" credits={credits} />}
       </section>
+      {!isEmpty(retour_experience_diagnostics) && (
+        <section className="fr-py-7w bg-dsfr-background-alt-yellow-tournesol">
+          <RetourExperienceDiagLies retoursExperienceDiag={retour_experience_diagnostics} showContacts={showContacts} />
+        </section>
+      )}
     </div>
   );
 };

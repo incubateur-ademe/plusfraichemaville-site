@@ -61,6 +61,16 @@ export const BREADCRUMB_DIAG_REX: EspaceProjetBreadcrumbStep = {
       BREADCRUMB_SEGMENT_DIAG_PRESTATION_LISTE(projetId),
     ].flat(1),
 };
+export const BREADCRUMB_DIAG_REX_LISTE: EspaceProjetBreadcrumbStep = {
+  currentPageLabel: "Tous les diagnostics réalisés",
+  breadcrumbSegments: (projetId: number, projetName: string) =>
+    [
+      BREADCRUMB_SEGMENT_DASHBOARD(projetId, projetName),
+      BREADCRUMB_SEGMENT_DIAG_CHOIX_PARCOURS(projetId),
+      BREADCRUMB_SEGMENT_DIAG_MES_PRESTATIONS(projetId),
+      BREADCRUMB_SEGMENT_DIAG_PRESTATION_LISTE(projetId),
+    ].flat(1),
+};
 export const BREADCRUMB_DIAG_PRESTATION_SELECTION: EspaceProjetBreadcrumbStep = {
   currentPageLabel: BREADCRUMB_SEGMENT_DIAG_MES_PRESTATIONS(0).label,
   breadcrumbSegments: (projetId: number, projetName: string) =>

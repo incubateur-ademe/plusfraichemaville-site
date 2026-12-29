@@ -41,7 +41,10 @@ export const getCurrentUserRole = (users?: UserProjetWithUserInfos[], userId?: s
   users?.find((user) => user.user_id === userId)?.role;
 
 export const getFirstCreatedProjet = (userProjet?: user_projet[]) =>
-  sortBy(userProjet?.filter((up) => up.role === RoleProjet.ADMIN), "created_at")[0];
+  sortBy(
+    userProjet?.filter((up) => up.role === RoleProjet.ADMIN),
+    "created_at",
+  )[0];
 
 export const getFirstJoinedProjet = (userProjet?: user_projet[]) =>
   sortBy(

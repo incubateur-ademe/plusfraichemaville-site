@@ -1,7 +1,10 @@
 "use client";
 
-import posthog from "posthog-js";
-import { PostHogProvider as PHProvider } from "posthog-js/react";
+// Version allégée du SDK : chaque extension utilisée (ici les sondages et leurs feature flags) doit être déclarée.
+import posthog from "posthog-js/dist/module.slim";
+import { SurveysExtensions } from "posthog-js/dist/extension-bundles";
+import type { PostHog } from "posthog-js";
+import { PostHogProvider as PHProvider } from "posthog-js/react/slim";
 import { useEffect } from "react";
 import { useConsent } from "@/src/components/cookie/consentManagement";
 
@@ -15,6 +18,8 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
         persistence: finalityConsent?.posthog || finalityConsent?.isFullConsent ? "localStorage+cookie" : "memory",
         capture_pageview: false,
         capture_pageleave: true,
+        autocapture: false,
+        __extensionClasses: SurveysExtensions,
       });
     }
     const handleSurveyCompleted = (event: Event) => {
@@ -30,5 +35,6 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  return <PHProvider client={posthog}>{children}</PHProvider>;
+  // Le provider `slim` est typé avec la classe du SDK complet, dont le type diffère de celui de `module.slim`.
+  return <PHProvider client={posthog as unknown as PostHog}>{children}</PHProvider>;
 }

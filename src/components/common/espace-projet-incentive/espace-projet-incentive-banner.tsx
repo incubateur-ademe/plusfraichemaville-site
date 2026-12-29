@@ -26,7 +26,7 @@ export default function EspaceProjetIncentiveBanner({
     <div
       className={clsx(
         "w-full rounded-2xl bg-dsfr-background-contrast-info text-center md:text-start",
-        "grid gap-4 md:auto-cols-max md:grid-flow-col md:gap-16 ",
+        "grid gap-4 md:auto-cols-max md:grid-flow-col md:gap-16",
         "bg-[url(/images/espace-projet-incentive/background.svg)] bg-right-bottom bg-no-repeat",
         className,
       )}

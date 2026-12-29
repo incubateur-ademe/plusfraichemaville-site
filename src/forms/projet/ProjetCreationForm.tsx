@@ -212,7 +212,7 @@ export const ProjetCreationForm = ({ showCancelButton = false }: { showCancelBut
             </p>
             <p className="mb-8 text-sm italic">Exemple : Végétalisation de la cour d'école Marie Curie.</p>
             <div className="flex flex-col gap-4 md:flex-row">
-              <div className="  ">
+              <div className=" ">
                 <MandatoryFieldsMention />
                 <InputFormField
                   control={form.control}

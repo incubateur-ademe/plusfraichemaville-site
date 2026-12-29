@@ -159,8 +159,10 @@ export interface ProjetWithRelations extends projet {
   projetAides: ProjetAideWithAide[];
 }
 
-export interface ProjetWithPublicRelations
-  extends Pick<projet, "id" | "nom" | "collectiviteId" | "type_espace" | "adresse_all_infos"> {
+export interface ProjetWithPublicRelations extends Pick<
+  projet,
+  "id" | "nom" | "collectiviteId" | "type_espace" | "adresse_all_infos"
+> {
   collectivite: collectivite;
   users: UserProjetWithUserInfos[];
 }

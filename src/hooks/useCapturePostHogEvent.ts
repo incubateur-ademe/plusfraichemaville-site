@@ -1,6 +1,6 @@
 "use client";
 
-import { usePostHog } from "posthog-js/react";
+import { usePostHog } from "posthog-js/react/slim";
 import { useCallback } from "react";
 import { PosthogEvent } from "@/src/helpers/posthog/posthog-events";
 

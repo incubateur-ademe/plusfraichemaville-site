@@ -5,18 +5,16 @@ import { RetourExperienceDiagCardEspaceProjet } from "@/src/components/retour-ex
 import { RetourExperienceDiagCardSiteVitrine } from "@/src/components/retour-experience-diag/retour-experience-diag-card-site-vitrine";
 
 type RetourExperienceDiagCardProps = {
-  flatStyle?: boolean;
   rex?: RetourExperienceDiagnosticCardFields | null;
   className?: string;
-  onClickButton?(): void;
 };
 
-export const RetourExperienceDiagCard = ({ rex, className, onClickButton }: RetourExperienceDiagCardProps) => {
+export const RetourExperienceDiagCard = ({ rex, className }: RetourExperienceDiagCardProps) => {
   const projetId = useProjetsStore((state) => state.currentProjetId);
   if (!rex) return null;
 
   return projetId ? (
-    <RetourExperienceDiagCardEspaceProjet rex={rex} className={className} onClickButton={onClickButton} />
+    <RetourExperienceDiagCardEspaceProjet rex={rex} className={className} />
   ) : (
     <RetourExperienceDiagCardSiteVitrine rex={rex} className={className} />
   );

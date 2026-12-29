@@ -17,7 +17,7 @@ export default function AideDecisionIncentiveBanner({ className }: { className?:
   });
 
   return (
-    <div className={clsx("bg-dsfr-background-contrast-info py-6", "flex gap-4 md:flex-row md:gap-16 ", className)}>
+    <div className={clsx("bg-dsfr-background-contrast-info py-6", "flex gap-4 md:flex-row md:gap-16", className)}>
       <div className="my-auto md:ml-8">
         <Image
           src="/images/espace-projet-incentive/apercu-aide-decision.png"
@@ -28,7 +28,7 @@ export default function AideDecisionIncentiveBanner({ className }: { className?:
         />
       </div>
       <div className="flex flex-col justify-between gap-6">
-        <div className="text-wrap text-lg font-bold ">
+        <div className="text-wrap text-lg font-bold">
           Rechercher des solutions par type d'espace
           <br />
           Composez votre combinaison de solutions en répondant à quelques questions sur votre espace.

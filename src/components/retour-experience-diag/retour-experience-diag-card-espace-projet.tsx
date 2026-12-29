@@ -14,14 +14,9 @@ import { DiagnosticBadge } from "@/src/components/fiche-diagnostic/diagnostic-ba
 type RetourExperienceDiagCardEspaceProjetProps = {
   rex?: RetourExperienceDiagnosticCardFields;
   className?: string;
-  onClickButton?: () => void;
 };
 
-export const RetourExperienceDiagCardEspaceProjet = ({
-  rex,
-  className,
-  onClickButton,
-}: RetourExperienceDiagCardEspaceProjetProps) => {
+export const RetourExperienceDiagCardEspaceProjet = ({ rex, className }: RetourExperienceDiagCardEspaceProjetProps) => {
   if (!rex) return null;
 
   const { titre, image_principale, contacts, slug, lieu } = rex;
@@ -35,13 +30,13 @@ export const RetourExperienceDiagCardEspaceProjet = ({
         <Image
           width={462}
           height={267}
-          className="h-full w-full rounded-t-2xl object-cover"
+          className="h-full w-full object-cover"
           src={getStrapiImageUrl(image_principale, STRAPI_IMAGE_KEY_SIZE.medium)}
           alt=""
           unoptimized
         />
         <DiagnosticBadge className="fr-badge--sm absolute left-4 top-4" />
-        <div className="absolute bottom-2 left-4 flex  gap-2 text-white">
+        <div className="absolute bottom-2 left-4 flex gap-2 text-white">
           <RetourExperienceDiagLabel>
             <i className="ri-map-pin-line mr-2 before:!mb-1 before:!size-4" aria-hidden="true" />
             <Hidden accessible>Localisation : </Hidden>
@@ -70,9 +65,8 @@ export const RetourExperienceDiagCardEspaceProjet = ({
       </div>
       <div className="mt-auto">
         <GenericFicheLink
-          onClick={onClickButton}
           href={PFMV_ROUTES.ESPACE_PROJET_REX_DIAGNOSTIC(slug)}
-          className={clsx("fr-btn fr-btn--tertiary mb-8 ml-8 !text-dsfr-text-title-grey ")}
+          className={clsx("fr-btn fr-btn--tertiary mb-8 ml-8 !text-dsfr-text-title-grey")}
         >
           {"Lire le retour d’expérience"}
         </GenericFicheLink>

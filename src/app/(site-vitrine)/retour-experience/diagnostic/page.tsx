@@ -12,14 +12,14 @@ export default async function SurchauffeUrbaineListeRetourExperiencePage() {
   return (
     <div className="fr-container">
       <h1 className="fr-h3 !mb-2 mt-8">Diagnostics réalisés par les collectivités</h1>
-      <div className=" text-lg">
+      <div className="text-lg">
         Découvrez les retours d’expérience des collectivités qui ont réalisé des diagnostics
       </div>
       <div className="mt-8">
         <ul className="flex grow list-none flex-wrap justify-center gap-6 p-0 !pl-0 md:justify-normal">
           {allRetoursExperiences.map((retourExperience) => (
             <li key={retourExperience.documentId} className="flex">
-              <RetourExperienceDiagCard rex={retourExperience} className="w-80" flatStyle={false} />
+              <RetourExperienceDiagCard rex={retourExperience} className="w-80" />
             </li>
           ))}
         </ul>

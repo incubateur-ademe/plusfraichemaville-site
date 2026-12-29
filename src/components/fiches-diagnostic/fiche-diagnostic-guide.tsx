@@ -33,7 +33,7 @@ export const FicheDiagnosticGuide = async () => {
         btnTextPadding="!pt-6 !pb-10 !py-5"
         picto={<Image src="/images/fiches-diagnostic/guide-icone.svg" alt="" width={36} height={58} className="mr-5" />}
       >
-        <div className="px-8 ">
+        <div className="px-8">
           <Image
             src="/images/fiches-diagnostic/guide-ville.svg"
             alt=""
