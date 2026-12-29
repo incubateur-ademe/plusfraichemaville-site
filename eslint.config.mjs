@@ -2,10 +2,12 @@ import { defineConfig } from "eslint/config";
 import pluginNext from "@next/eslint-plugin-next";
 import js from "@eslint/js";
 import tseslint from "typescript-eslint";
+import creedengo from "@creedengo/eslint-plugin";
 
 export default defineConfig([
   js.configs.recommended,
   tseslint.configs.recommended,
+  creedengo.configs.recommended,
   {
     plugins: {
       "@next/next": pluginNext,
@@ -19,6 +21,7 @@ export default defineConfig([
   {
     files: ["**/*.ts", "**/*.tsx"],
     rules: {
+      "@creedengo/provide-print-css": "off",
       ...pluginNext.configs.recommended.rules,
       "@typescript-eslint/no-explicit-any": "off",
       "@next/next/no-html-link-for-pages": "off",
