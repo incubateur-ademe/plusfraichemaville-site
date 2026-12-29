@@ -38,7 +38,7 @@ export const RetourExperienceDiagCardSiteVitrine = ({ rex, className }: RetourEx
           alt=""
           width={462}
           height={267}
-          className="h-auto w-full object-cover"
+          className="h-40 w-full object-cover"
           unoptimized
         />
       }

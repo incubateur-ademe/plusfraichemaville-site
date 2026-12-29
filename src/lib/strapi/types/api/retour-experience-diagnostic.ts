@@ -20,7 +20,7 @@ export type RetourExperienceDiagnostic = StrapiRetourExperienceDiagnostic<GetRet
 export type RetourExperienceDiagnosticListData = StrapiRetourExperienceDiagnostic<GetRetoursExperienceDiagListQuery>;
 // REX diagnostic mis en avant (« stories »).
 export type RetourExperienceDiagnosticStory = StrapiRetourExperienceDiagnostic<GetRetoursExperienceDiagStoryQuery>;
-// REX diagnostic tel que lié depuis une fiche diagnostic.
+// REX diagnostic avec ses contacts, lié depuis une fiche diagnostic ou listé dans l'espace projet.
 export type RetourExperienceDiagnosticCardData = WithoutNullListItems<RetourExperienceDiagnosticCardInfoFragment>;
 
 // Champs utilisés par les cartes de REX diagnostic, qui reçoivent aussi bien la liste que les REX liés à une fiche.
