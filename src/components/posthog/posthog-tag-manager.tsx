@@ -1,6 +1,6 @@
 "use client";
 
-import { usePostHog } from "posthog-js/react";
+import { usePostHog } from "posthog-js/react/slim";
 import { useEffect } from "react";
 import { useProjetsStore } from "@/src/stores/projets/provider";
 import { getFirstCreatedProjet, getFirstJoinedProjet } from "../espace-projet/utilisateurs-projet/helpers";
