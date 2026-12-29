@@ -14,14 +14,9 @@ import { DiagnosticBadge } from "@/src/components/fiche-diagnostic/diagnostic-ba
 type RetourExperienceDiagCardEspaceProjetProps = {
   rex?: RetourExperienceDiagnosticCardFields;
   className?: string;
-  onClickButton?: () => void;
 };
 
-export const RetourExperienceDiagCardEspaceProjet = ({
-  rex,
-  className,
-  onClickButton,
-}: RetourExperienceDiagCardEspaceProjetProps) => {
+export const RetourExperienceDiagCardEspaceProjet = ({ rex, className }: RetourExperienceDiagCardEspaceProjetProps) => {
   if (!rex) return null;
 
   const { titre, image_principale, contacts, slug, lieu } = rex;
@@ -70,7 +65,6 @@ export const RetourExperienceDiagCardEspaceProjet = ({
       </div>
       <div className="mt-auto">
         <GenericFicheLink
-          onClick={onClickButton}
           href={PFMV_ROUTES.ESPACE_PROJET_REX_DIAGNOSTIC(slug)}
           className={clsx("fr-btn fr-btn--tertiary mb-8 ml-8 !text-dsfr-text-title-grey")}
         >

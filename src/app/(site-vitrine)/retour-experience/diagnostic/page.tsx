@@ -19,7 +19,7 @@ export default async function SurchauffeUrbaineListeRetourExperiencePage() {
         <ul className="flex grow list-none flex-wrap justify-center gap-6 p-0 !pl-0 md:justify-normal">
           {allRetoursExperiences.map((retourExperience) => (
             <li key={retourExperience.documentId} className="flex">
-              <RetourExperienceDiagCard rex={retourExperience} className="w-80" flatStyle={false} />
+              <RetourExperienceDiagCard rex={retourExperience} className="w-80" />
             </li>
           ))}
         </ul>
