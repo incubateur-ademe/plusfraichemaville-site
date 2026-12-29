@@ -45,7 +45,7 @@ export default function ListeEstimationPageClient() {
       <BannerProjetBreadcrumb step={BREADCRUMB_MES_ESTIMATIONS} />
       <div className="fr-container pt-8">
         <div className="mb-10">
-          <h1 className="text-2xl ">Je fais une estimation de budget pour mon projet</h1>
+          <h1 className="text-2xl">Je fais une estimation de budget pour mon projet</h1>
           <div className="text-lg">Mes solutions sélectionnées pour mon projet {currentProjet.nom}.</div>
           <div className="text-lg">
             Vous pouvez estimer une fourchette de prix en fonction des matériaux et systèmes choisis.

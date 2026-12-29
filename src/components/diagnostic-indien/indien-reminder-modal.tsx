@@ -48,41 +48,41 @@ export default function IndienReminderModal({ projetId }: { projetId: number }) 
               alt=""
               width={1033}
               height={628}
-              className="max-w-[30rem] "
+              className="max-w-[30rem]"
             />
             <div className="mt-2 text-xs italic text-dsfr-text-mention-grey">Plan de masse des éléments à métrer</div>
           </div>
           <div className="flex flex-col gap-3">
             <div className="font-bold">Liste des éléments :</div>
-            <div className=" mb-2">
+            <div className="mb-2">
               <i
                 className="fr-icon-success-fill mr-2 text-dsfr-background-action-high-success-hover"
                 aria-hidden="true"
               />
               Nombre et maturité des arbres
             </div>
-            <div className=" mb-2">
+            <div className="mb-2">
               <i
                 className="fr-icon-success-fill mr-2 text-dsfr-background-action-high-success-hover"
                 aria-hidden="true"
               />
               Surface végétaliseé au sol
             </div>
-            <div className=" mb-2">
+            <div className="mb-2">
               <i
                 className="fr-icon-success-fill mr-2 text-dsfr-background-action-high-success-hover"
                 aria-hidden="true"
               />
               Surface et types de revêtement au sol
             </div>
-            <div className=" mb-2">
+            <div className="mb-2">
               <i
                 className="fr-icon-success-fill mr-2 text-dsfr-background-action-high-success-hover"
                 aria-hidden="true"
               />
               Surface de fontaine et de bassins d’eau
             </div>
-            <div className=" mb-2">
+            <div className="mb-2">
               <i
                 className="fr-icon-success-fill mr-2 text-dsfr-background-action-high-success-hover"
                 aria-hidden="true"

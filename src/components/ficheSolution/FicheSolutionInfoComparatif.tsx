@@ -37,7 +37,7 @@ export default function FicheSolutionInfoComparatif({
           <div className="float-right text-right">
             <div
               className={`fr-text--bold text-dsfr-text-label-blue-france ${
-                temperatureFormat === "large" ? "text-[2.5rem] leading-[2.5rem] " : "text-[2rem] leading-8"
+                temperatureFormat === "large" ? "text-[2.5rem] leading-[2.5rem]" : "text-[2rem] leading-8"
               }`}
             >
               {`-${ficheAttributes.baisse_temperature?.toLocaleString("fr")}°C`}
@@ -53,7 +53,7 @@ export default function FicheSolutionInfoComparatif({
           </div>
         </div>
       )}
-      <div className={`${!delaiTravaux ? " invisible " : ""}`}>
+      <div className={`${!delaiTravaux ? "invisible" : ""}`}>
         <hr className="mt-3 pb-2" />
         <div className="text-dsfr-text-mention-grey">Délai des travaux</div>
         <div className="inline-block w-full">

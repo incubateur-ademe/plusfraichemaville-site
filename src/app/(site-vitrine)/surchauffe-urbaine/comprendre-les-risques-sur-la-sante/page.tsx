@@ -20,7 +20,7 @@ export default function SurchauffeUrbaineComprendreLesRisquesPage() {
         </h1>
         <div className="mt-12 flex flex-col gap-6">
           <section className="fr-text--lg rounded-xl bg-dsfr-background-alt-blue-france p-6">
-            <div className="flex flex-col gap-12 md:flex-row ">
+            <div className="flex flex-col gap-12 md:flex-row">
               <div className="flex flex-col md:basis-[65%]">
                 <h2>Ce qu’il faut retenir</h2>
                 <ul className="ml-4 mt-2 list-disc">

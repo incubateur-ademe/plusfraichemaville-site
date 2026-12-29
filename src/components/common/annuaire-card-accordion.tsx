@@ -18,7 +18,7 @@ export default function AnnuaireCardAccordion({
           className={clsx(
             "annuaireCardAccordionBtn fr-accordion__btn !text-[1.375rem] !text-dsfr-text-title-grey",
             "!bg-dsfr-background-alt-blue-france !p-6 !font-bold",
-            "fr-icon-arrow-down-s-line  fr-btn--icon-left !mb-4",
+            "fr-icon-arrow-down-s-line fr-btn--icon-left !mb-4",
           )}
           aria-expanded={"false"}
           aria-controls={ariaId}

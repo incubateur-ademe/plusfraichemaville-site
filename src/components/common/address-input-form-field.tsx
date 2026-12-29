@@ -85,7 +85,7 @@ const AddressInputFormField = <T extends FieldValues>({
               <ComboboxInput
                 id={id}
                 aria-describedby={ariaDescribedBy}
-                className=" fr-input w-full "
+                className="fr-input w-full"
                 displayValue={(address: AddressProjet) => address?.label ?? ""}
                 onChange={(event) => throttledFetchAddress(event.target.value)}
                 onBlur={onBlur}
@@ -101,10 +101,7 @@ const AddressInputFormField = <T extends FieldValues>({
               leaveTo="opacity-0"
               afterLeave={() => setQuery("")}
             >
-              <ComboboxOptions
-                className="shadow-lg absolute z-30 mt-1 max-h-60 w-full list-none overflow-auto
-                rounded-md bg-white p-0 text-base ring-1 ring-black/5"
-              >
+              <ComboboxOptions className="shadow-lg absolute z-30 mt-1 max-h-60 w-full list-none overflow-auto rounded-md bg-white p-0 text-base ring-1 ring-black/5">
                 {fetchedAddresses.length === 0 && query !== "" && !loading ? (
                   <div className="relative cursor-default select-none px-4 py-2">Aucun résultat.</div>
                 ) : (
@@ -113,7 +110,7 @@ const AddressInputFormField = <T extends FieldValues>({
                       key={address.label}
                       className={({ focus }) =>
                         `relative cursor-default select-none py-2 pl-4 pr-4 ${
-                          focus ? "bg-dsfr-background-alt-grey " : ""
+                          focus ? "bg-dsfr-background-alt-grey" : ""
                         }`
                       }
                       value={address}
@@ -126,7 +123,7 @@ const AddressInputFormField = <T extends FieldValues>({
                           {selected ? (
                             <span
                               className={`absolute inset-y-0 left-0 flex items-center pl-3 ${
-                                focus ? "bg-dsfr-background-alt-grey " : ""
+                                focus ? "bg-dsfr-background-alt-grey" : ""
                               }`}
                             />
                           ) : null}

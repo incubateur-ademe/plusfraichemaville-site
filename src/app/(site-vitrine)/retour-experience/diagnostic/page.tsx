@@ -12,7 +12,7 @@ export default async function SurchauffeUrbaineListeRetourExperiencePage() {
   return (
     <div className="fr-container">
       <h1 className="fr-h3 !mb-2 mt-8">Diagnostics réalisés par les collectivités</h1>
-      <div className=" text-lg">
+      <div className="text-lg">
         Découvrez les retours d’expérience des collectivités qui ont réalisé des diagnostics
       </div>
       <div className="mt-8">

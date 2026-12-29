@@ -20,7 +20,7 @@ export const AideFichePanelLine = ({ line, pictoClassname, classname, showMore }
         aria-hidden="true"
       />
       <div>
-        <span className=" font-bold">{line.title}</span>
+        <span className="font-bold">{line.title}</span>
         {description ? (
           Array.isArray(line.description) ? (
             <AideInfoLineShowMore text={line.description} showMore={showMore} />

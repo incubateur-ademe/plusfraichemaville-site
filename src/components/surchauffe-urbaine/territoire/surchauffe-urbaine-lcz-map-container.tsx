@@ -29,7 +29,7 @@ const LCZMapContainer = ({ climadiagInfo, className }: LCZMapContainerProps) => 
         <div>
           <Badge className="!mb-3 !bg-dsfr-background-open-blue-france !text-pfmv-navy">climat actuel</Badge>
           <div className="mb-2 mt-2 text-xl font-bold text-dsfr-text-label-blue-france">
-            <i className="ri-map-pin-line mr-1  " aria-hidden="true" />
+            <i className="ri-map-pin-line mr-1" aria-hidden="true" />
             <Hidden accessible>Localisation : </Hidden>
             {climadiagInfo.nom} - {climadiagInfo.code_postal}
           </div>

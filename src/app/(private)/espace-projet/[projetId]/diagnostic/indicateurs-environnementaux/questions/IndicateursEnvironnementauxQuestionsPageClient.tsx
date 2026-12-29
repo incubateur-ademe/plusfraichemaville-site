@@ -13,7 +13,7 @@ export default function IndicateursEnvironnementauxQuestionsPageClient() {
   return (
     <>
       <BannerProjetBreadcrumb step={BREADCRUMB_DIAG_INDICATEURS_QUESTIONS} />
-      <div className="fr-container ">
+      <div className="fr-container">
         <IndicateursEnvironnementauxForm projet={currentProjet} />
       </div>
     </>

@@ -119,7 +119,7 @@ export default function BudgetPage() {
         </section>
         <section className="mb-20 mt-10">
           <h2>Budget consommé</h2>
-          <div className=" overflow-x-auto text-nowrap">
+          <div className="overflow-x-auto text-nowrap">
             <table className="border-collaps table-auto">
               <thead>
                 <tr className="bg-dsfr-background-contrast-blue-france">

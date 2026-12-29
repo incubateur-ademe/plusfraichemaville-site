@@ -48,7 +48,7 @@ export default function FicheSolutionTabMateriaux({ ficheSolution: ficheSolution
                         )} € `}</b>
                         HT / {getUniteCoutFromCode(mat.cout_unite).unitLabel}
                       </div>
-                      <div className="text-sm ">(fourniture et pose)</div>
+                      <div className="text-sm">(fourniture et pose)</div>
                     </>
                   ) : (
                     <div className="text-sm">Information de coût non disponible</div>

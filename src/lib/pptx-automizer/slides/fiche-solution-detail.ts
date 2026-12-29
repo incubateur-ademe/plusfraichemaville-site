@@ -85,7 +85,7 @@ export const addFicheSolutionDetailSlide = ({
         by: {
           text: hasBaisseTemperature
             ? getPorteeBaisseTemperatureLabelFromCode(ficheSolution.portee_baisse_temperature)
-            : ficheSolution.libelle_avantage_solution ?? "",
+            : (ficheSolution.libelle_avantage_solution ?? ""),
         },
       },
       {

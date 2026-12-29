@@ -24,7 +24,7 @@ export const RetourExperienceExtraInfoPanel = ({
   return (
     <div
       className={clsx(
-        "flex flex-col divide-y divide-dsfr-border-default-grey border  border-dsfr-border-default-grey",
+        "flex flex-col divide-y divide-dsfr-border-default-grey border border-dsfr-border-default-grey",
         "fr-text--sm divide-x py-6 lg:flex-row lg:divide-x lg:divide-y-0",
         className,
       )}

@@ -5,7 +5,7 @@ import { PFMV_ROUTES } from "@/src/helpers/routes";
 export const SurchauffeUrbaineTimingSante = ({ className }: { className?: string }) => {
   return (
     <div className={className}>
-      <h1 className="text-center text-[1.375rem] font-bold ">
+      <h1 className="text-center text-[1.375rem] font-bold">
         Et si vous croisiez votre diagnostic de surchauffe avec la santé des habitants ?
       </h1>
       <p>

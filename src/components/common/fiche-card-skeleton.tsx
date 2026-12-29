@@ -4,7 +4,7 @@ export const FicheCardSkeleton = ({ horizontal }: { horizontal?: boolean }) => {
   return (
     <div
       className={clsx(
-        "pfmv-card  bg-white",
+        "pfmv-card bg-white",
         horizontal ? "h-52 lg:w-full lg:max-w-[53rem]" : "h-[40.3125rem] w-[17.5rem]",
       )}
     >

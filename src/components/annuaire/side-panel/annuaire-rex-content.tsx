@@ -55,7 +55,7 @@ export const AnnuaireRexContent = ({ data }: { data: RetourExperienceWithContact
           </section>
         )}
         <section className="mb-6">
-          <i className="ri-money-euro-circle-line fr-icon--sm mr-1 " aria-hidden="true" />
+          <i className="ri-money-euro-circle-line fr-icon--sm mr-1" aria-hidden="true" />
           <span className="text-sm">
             {retourExperienceAttributes.cout_euro != null && retourExperienceAttributes.cout_euro >= 0
               ? `${formatNumberWithSpaces(retourExperienceAttributes.cout_euro)} €`

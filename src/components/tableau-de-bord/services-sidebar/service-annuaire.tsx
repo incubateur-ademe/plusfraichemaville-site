@@ -13,7 +13,7 @@ export const ServiceAnnuaire = () => {
     <div
       className={clsx(
         "max-w-[21rem] p-6",
-        cardDisabled ? "pfmv-flat-card bg-white" : "pfmv-card fr-enlarge-link group ",
+        cardDisabled ? "pfmv-flat-card bg-white" : "pfmv-card fr-enlarge-link group",
       )}
     >
       <div className="flex items-start gap-4">
@@ -52,7 +52,7 @@ export const ServiceAnnuaire = () => {
                   "flex justify-between",
                   cardDisabled
                     ? "text-dsfr-text-disabled-grey"
-                    : " text-sm text-dsfr-text-default-grey group-hover:underline",
+                    : "text-sm text-dsfr-text-default-grey group-hover:underline",
                 )}
               >
                 <span>Voir la carte</span>

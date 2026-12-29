@@ -10,7 +10,7 @@ export const BesoinAidePage = () => {
             Écrivez-nous !
           </h1>
           <p>Notre équipe vous répondra dans les plus brefs délais. À vous de jouer.</p>
-          <section className="rounded-2xl bg-white  pt-4">
+          <section className="rounded-2xl bg-white pt-4">
             <ContactIframe className="!h-[79rem] md:!h-[70rem]" objetContact="Demander de l’aide" />
           </section>
         </div>

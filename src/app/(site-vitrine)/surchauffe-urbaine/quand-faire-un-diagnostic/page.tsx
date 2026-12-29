@@ -14,7 +14,7 @@ export default async function SurchauffeUrbaineTimingPage() {
         <h1 className="mt-8 text-center text-[1.75rem] font-bold text-dsfr-text-title-grey">
           Pourquoi et quand faire un diagnostic ?
         </h1>
-        <div className="mx-auto max-w-[43rem] text-center  text-lg">
+        <div className="mx-auto max-w-[43rem] text-center text-lg">
           Le diagnostic de la surchauffe urbaine est une étape essentielle, quelle que soit l’échelle de votre projet.
         </div>
       </div>

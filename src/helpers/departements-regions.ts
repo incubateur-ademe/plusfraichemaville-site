@@ -130,7 +130,7 @@ const normalizeDepartementCode = (departementCode: string) => {
 };
 
 export const getRegionCodeFromDepartementCode = (departementCode?: string | null): string | null =>
-  departementCode ? DEPARTEMENT_TO_REGION_CODE[normalizeDepartementCode(departementCode)] ?? null : null;
+  departementCode ? (DEPARTEMENT_TO_REGION_CODE[normalizeDepartementCode(departementCode)] ?? null) : null;
 
 export const getRegionLabelFromDepartementCode = (departementCode?: string | null): string | null =>
   getRegionLabelFromCode(getRegionCodeFromDepartementCode(departementCode)) ?? null;

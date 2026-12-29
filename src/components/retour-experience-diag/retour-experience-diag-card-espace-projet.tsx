@@ -41,7 +41,7 @@ export const RetourExperienceDiagCardEspaceProjet = ({
           unoptimized
         />
         <DiagnosticBadge className="fr-badge--sm absolute left-4 top-4" />
-        <div className="absolute bottom-2 left-4 flex  gap-2 text-white">
+        <div className="absolute bottom-2 left-4 flex gap-2 text-white">
           <RetourExperienceDiagLabel>
             <i className="ri-map-pin-line mr-2 before:!mb-1 before:!size-4" aria-hidden="true" />
             <Hidden accessible>Localisation : </Hidden>
@@ -72,7 +72,7 @@ export const RetourExperienceDiagCardEspaceProjet = ({
         <GenericFicheLink
           onClick={onClickButton}
           href={PFMV_ROUTES.ESPACE_PROJET_REX_DIAGNOSTIC(slug)}
-          className={clsx("fr-btn fr-btn--tertiary mb-8 ml-8 !text-dsfr-text-title-grey ")}
+          className={clsx("fr-btn fr-btn--tertiary mb-8 ml-8 !text-dsfr-text-title-grey")}
         >
           {"Lire le retour d’expérience"}
         </GenericFicheLink>
