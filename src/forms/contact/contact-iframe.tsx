@@ -17,6 +17,10 @@ export const ContactIframe = ({ objetContact, className }: { objetContact?: stri
   const searchParams = new URLSearchParams(queryParams);
 
   return (
-    <iframe className={clsx("w-full", className)} src={`https://cloud.contact.ademe.fr/contact-pfmv?${searchParams}`} />
+    <iframe
+      title="Formulaire de contact"
+      className={clsx("w-full", className)}
+      src={`https://cloud.contact.ademe.fr/contact-pfmv?${searchParams}`}
+    />
   );
 };

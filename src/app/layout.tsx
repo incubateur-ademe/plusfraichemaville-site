@@ -49,7 +49,7 @@ export default async function RootLayout(props: PropsWithChildren) {
         <DsfrHead
           doDisableFavicon={true}
           nonce={nonce}
-          preloadFonts={["Marianne-Regular", "Marianne-Regular_Italic", "Marianne-Medium", "Marianne-Bold"]}
+          preloadFonts={["Marianne-Regular", "Marianne-Medium", "Marianne-Bold"]}
         />
       </head>
       <body>

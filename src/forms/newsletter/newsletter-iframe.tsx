@@ -15,6 +15,7 @@ export const NewsletterIframe = ({ className }: { className?: string }) => {
 
   return (
     <iframe
+      title="Formulaire d'inscription à la newsletter"
       className={clsx("h-[40rem] w-full", className)}
       src={`https://cloud.contact.ademe.fr/inscription-PFMV?${searchParams}`}
     />

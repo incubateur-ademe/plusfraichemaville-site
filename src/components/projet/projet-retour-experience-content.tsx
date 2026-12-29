@@ -37,6 +37,7 @@ export const RetourExperienceContent = ({ retourExperience, isModal }: RetourExp
           height={415}
           className="max-h-[22rem] border-2 border-solid border-dsfr-border-default-blue-cumulus object-cover"
           src={getStrapiImageUrl(retourExperience.image_principale, STRAPI_IMAGE_KEY_SIZE.large)}
+          mobileSrc={getStrapiImageUrl(retourExperience.image_principale, STRAPI_IMAGE_KEY_SIZE.medium)}
           alt=""
           unoptimized
         />

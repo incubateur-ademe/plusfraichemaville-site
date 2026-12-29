@@ -8,6 +8,13 @@
 }
 
 @layer base {
+  /* Icônes : sans cette règle, l'italique par défaut de <i> fait télécharger les polices Marianne italiques pour rien */
+  i[class*="fr-icon-"],
+  i[class^="ri-"],
+  i[class*=" ri-"] {
+    font-style: normal;
+  }
+
   input[type="number"]::-webkit-outer-spin-button,
   input[type="number"]::-webkit-inner-spin-button,
   input[type="number"] {
