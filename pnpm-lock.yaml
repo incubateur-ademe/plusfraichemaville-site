@@ -56,8 +56,8 @@ importers:
         specifier: ^7.5.0
         version: 7.5.0
       html-to-image:
-        specifier: ^2.2.4
-        version: 2.2.4
+        specifier: ^2.3.0
+        version: 2.3.0
       jspdf:
         specifier: ^4.2.1
         version: 4.2.1
@@ -74,8 +74,8 @@ importers:
         specifier: ^4.24.15
         version: 4.24.15(next@16.5.3(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       posthog-js:
-        specifier: ^1.467.3
-        version: 1.467.3(@types/react@19.3.4)(preact-render-to-string@5.2.6)(react@19.3.1)
+        specifier: ^1.467.4
+        version: 1.467.4(@types/react@19.3.4)(preact-render-to-string@5.2.6)(react@19.3.1)
       pptx-automizer:
         specifier: ^0.9.4
         version: 0.9.4
@@ -3549,8 +3549,8 @@ packages:
     resolution: {integrity: sha512-ORUEDMQ9CkwDKKg4hAwMiCQ4famgD9kSsVzpfsDlyviBRWJ1As3M9yaJvpIH702Ru7MJGFnOLeabeHKxwqE/5A==}
     engines: {node: '>=22.18.0'}
 
-  html-to-image@2.2.4:
-    resolution: {integrity: sha512-MaFQOZjJL8SvjKkFsTap1oC2uy9WJaEGl56SwjGcC5ZkQ8+sIdFGo4cJNE4ntrGeXf9/sF5yste6vLdGx3RG+Q==}
+  html-to-image@2.3.0:
+    resolution: {integrity: sha512-L9wsRCwN7/P48ggTxveKDE/JYBNDIP6SqzvWHphJP+Fb+zBaCbcIAUmLNd8H7XSpdvNimXbgfWlAVxFL3Fytcw==}
 
   html-url-attributes@3.0.1:
     resolution: {integrity: sha512-ol6UPyBWqsrO6EJySPz2O7ZSr856WDrEzM5zMqp+FJJLGMW35cLYmmZnl0vztAZxRUoNZJFTCohfjuIJ8I4QBQ==}
@@ -4605,8 +4605,8 @@ packages:
     resolution: {integrity: sha512-Jtc2612XINuBjIl/QTWsV5UvE8UHuNblcO3vVADSrKsrc6RqGX6lOW1cEo3CM2v0XG4Nat8nI+YM7/f26VxXLw==}
     engines: {node: '>=12'}
 
-  posthog-js@1.467.3:
-    resolution: {integrity: sha512-zE64XV3YNgP1fYL5caY4f/bW//GaGTSaCJn6rSj5RSE5OIzszriFHoAd+QNTg8AWfYgWQ0O7SGgKef66YLnFag==}
+  posthog-js@1.467.4:
+    resolution: {integrity: sha512-CjUN9jlLuStimyljg0WUIB8Y27NS8+OHhwsRzcZEKFoH4GCYqM7uPfXXQcTcgLMc2DvBBQtqAjTPFVH7TxquCQ==}
     peerDependencies:
       '@types/react': 19.3.4
       react: '>=16.8.0'
@@ -9266,7 +9266,7 @@ snapshots:
 
   hookified@3.3.1: {}
 
-  html-to-image@2.2.4: {}
+  html-to-image@2.3.0: {}
 
   html-url-attributes@3.0.1: {}
 
@@ -10351,7 +10351,7 @@ snapshots:
 
   postgres@3.4.7: {}
 
-  posthog-js@1.467.3(@types/react@19.3.4)(preact-render-to-string@5.2.6)(react@19.3.1):
+  posthog-js@1.467.4(@types/react@19.3.4)(preact-render-to-string@5.2.6)(react@19.3.1):
     dependencies:
       '@posthog/browser-common': 0.16.15(preact-render-to-string@5.2.6)
       '@posthog/core': 1.74.1
