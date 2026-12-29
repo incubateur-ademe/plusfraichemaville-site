@@ -50,7 +50,7 @@ export const TableauDeBordSuiviCard = ({
         <div
           className={clsx(
             "relative flex h-1/2 items-center justify-center !rounded-t-2xl",
-            disabledValue ? "bg-dsfr-background-disabled-grey" : " bg-dsfr-border-default-blue-france",
+            disabledValue ? "bg-dsfr-background-disabled-grey" : "bg-dsfr-border-default-blue-france",
           )}
         >
           <div className={clsx(disabledValue && "contrast-[40%]")}>{picto}</div>

@@ -50,7 +50,7 @@ export default function IndienResultRange({
                 width={large ? 33 : 22}
                 height={30}
                 alt=""
-                className="absolute bottom-[0.75rem] ml-[-16px] "
+                className="absolute bottom-[0.75rem] ml-[-16px]"
                 style={{ left: coefficientValue * 100 + "%" }}
               />
               <div className="top-10 text-dsfr-text-mention-grey">

@@ -26,7 +26,7 @@ export default function CreateEstimationPageClient() {
         {!isEmpty(fichesSolutionsIds) ? (
           <>
             <div className="text-lg">{`Mes solutions sélectionnées pour mon projet ${currentProjet?.nom}.`}</div>
-            <div className="mb-10  text-lg">
+            <div className="mb-10 text-lg">
               {`Vous pouvez estimer une fourchette de prix en fonction des matériaux et systèmes choisis.`}
             </div>
             <EstimationInfoForm projet={currentProjet} />

@@ -10,7 +10,7 @@ export const ClimadiagIndicateursLineJour = ({ withBackground, valeur, jour }: C
     <div
       className={clsx(
         withBackground && "bg-dsfr-background-default-grey-hover",
-        "flex h-[125px]  w-[130px] flex-col justify-center rounded-2xl pl-4",
+        "flex h-[125px] w-[130px] flex-col justify-center rounded-2xl pl-4",
       )}
     >
       <div
@@ -23,10 +23,10 @@ export const ClimadiagIndicateursLineJour = ({ withBackground, valeur, jour }: C
         )}
       >
         {!jour && jour !== 0 ? (
-          <span className="text-4xl ">N.R.</span>
+          <span className="text-4xl">N.R.</span>
         ) : (
           <>
-            <span className="text-4xl ">{Math.round(jour)} </span>
+            <span className="text-4xl">{Math.round(jour)} </span>
             {Math.round(jour) > 1 ? "jours" : "jour"}
           </>
         )}

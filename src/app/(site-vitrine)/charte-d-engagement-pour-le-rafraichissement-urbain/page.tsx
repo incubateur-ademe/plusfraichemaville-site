@@ -30,7 +30,7 @@ export default async function CharteEngagementIntroPage() {
         <h1 className="fr-h1 mx-auto mb-12 mt-8 max-w-xl text-center font-bold text-dsfr-text-title-grey">
           Charte d'engagement pour le rafraîchissement urbain
         </h1>
-        <section className="fr-text--lg fr-mb-7w bg-dsfr-background-alt-blue-france ">
+        <section className="fr-text--lg fr-mb-7w bg-dsfr-background-alt-blue-france">
           <div className="fr-container mx-auto flex w-full flex-row gap-12">
             <div>
               <p className="mb-12 mt-12">
@@ -53,7 +53,7 @@ export default async function CharteEngagementIntroPage() {
                   </LinkWithoutPrefetch>
                 </div>
               </div>
-              <div className="mt-12 flex flex-wrap gap-x-14 gap-y-6  py-8">
+              <div className="mt-12 flex flex-wrap gap-x-14 gap-y-6 py-8">
                 <div>
                   <div className="text-5xl font-extrabold text-dsfr-text-label-blue-france">
                     {nombreCollectivitesSignataires}
@@ -149,7 +149,7 @@ export default async function CharteEngagementIntroPage() {
             <Button
               linkProps={{ href: PFMV_ROUTES.ESPACE_PROJET, prefetch: false }}
               size="large"
-              className="bg-dsfr-text-inverted-grey text-pfmv-navy "
+              className="bg-dsfr-text-inverted-grey text-pfmv-navy"
               priority="secondary"
             >
               Créer mon projet

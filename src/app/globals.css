@@ -482,7 +482,8 @@
 }
 
 .conic-gradient {
-  background-image: conic-gradient(
+  background-image:
+    conic-gradient(
       from -33.69deg at 50% 100%,
       transparent 0deg,
       var(--background-overlap-grey) 0deg,
@@ -507,7 +508,7 @@
 }
 
 .custom-marker-cluster {
-  @apply !flex  !items-center !justify-center rounded-full border-[6px] border-dsfr-border-action-low-blue-france !bg-white text-base font-bold text-pfmv-navy;
+  @apply !flex !items-center !justify-center rounded-full border-[6px] border-dsfr-border-action-low-blue-france !bg-white text-base font-bold text-pfmv-navy;
 }
 
 .annuaireCardAccordionBtn.fr-accordion__btn::after {

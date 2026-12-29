@@ -30,7 +30,7 @@ export const TableauDeBordSuiviCardProgress = ({ progress }: TableauDeBordSuiviC
         <div
           className={clsx(
             "absolute left-0 h-2 bg-dsfr-background-action-high-success-hover",
-            " text-dsfr-background-action-low-blue-france",
+            "text-dsfr-background-action-low-blue-france",
             `z-10 origin-top-left rounded-3xl ${widthClass}`,
           )}
         ></div>

@@ -8,7 +8,7 @@ type RechercheResultatsSkeletonProps = {
 
 export const RechercheResultatsSkeleton = ({ className }: RechercheResultatsSkeletonProps) => {
   return (
-    <div className={clsx(" animate-pulse", className)}>
+    <div className={clsx("animate-pulse", className)}>
       <div className="h-10 w-[82%] rounded-t-xl bg-dsfr-contrast-grey" />
       <div className="flex flex-wrap gap-8 p-6">
         <FicheCardSkeleton />

@@ -52,9 +52,9 @@ export const RetourExperienceDiagPrincipauxResultats = ({
                     unoptimized
                   />
                   <div className="mt-4 text-xs text-dsfr-text-mention-grey">{image.caption}</div>
-                  <div className={clsx("absolute right-2 top-2 z-20 ", "")}>
+                  <div className={clsx("absolute right-2 top-2 z-20", "")}>
                     <Button
-                      className="flex w-10 items-center justify-center  rounded-full bg-black/60"
+                      className="flex w-10 items-center justify-center rounded-full bg-black/60"
                       onClick={() => setZoomedImage(image)}
                       aria-label={image.caption ? `Agrandir l'image : ${image.caption}` : "Agrandir l'image"}
                     >

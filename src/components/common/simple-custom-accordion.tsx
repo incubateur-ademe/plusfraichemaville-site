@@ -25,7 +25,7 @@ export default function SimpleCustomAccordion({
           {title}
         </button>
       </h3>
-      <div className={clsx("fr-collapse !m-0 !mt-[-1rem] w-full rounded-b-2xl !px-0 ")} id={ariaId}>
+      <div className={clsx("fr-collapse !m-0 !mt-[-1rem] w-full rounded-b-2xl !px-0")} id={ariaId}>
         {children}
       </div>
     </section>

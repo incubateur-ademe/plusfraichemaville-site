@@ -34,7 +34,7 @@ export const AideDecisionStep = ({ currentStep }: { currentStep: string }) => {
             }))}
           />
         )}
-        <div className="flex flex-row justify-items-center ">
+        <div className="flex flex-row justify-items-center">
           <div className="grow">
             <h2 className={"mb-10 text-center text-xl"}>{etape.question_suivante}</h2>
             <ul className="flex list-none flex-wrap justify-center !p-0">

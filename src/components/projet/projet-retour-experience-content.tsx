@@ -121,7 +121,7 @@ export const RetourExperienceContent = ({ retourExperience, isModal }: RetourExp
         </CallOut>
       </section>
 
-      <div className="fr-container flex-1  md:pl-12">
+      <div className="fr-container flex-1 md:pl-12">
         {(retourExperience.partenaires ||
           retourExperience.ressources ||
           retourExperience.credits ||
