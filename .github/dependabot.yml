@@ -4,7 +4,7 @@ updates:
   - package-ecosystem: "npm"
     directory: "/" # Location of package.json
     schedule:
-      interval: daily
+      interval: monthly
     cooldown:
       default-days: 7
     open-pull-requests-limit: 10
@@ -16,6 +16,10 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    # Major versions are upgraded manually (security updates are not affected)
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     versioning-strategy: increase
     commit-message:
       prefix: "chore"
@@ -25,6 +29,14 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: daily
+      interval: monthly
     cooldown:
       default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    # Major versions are upgraded manually (security updates are not affected)
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
